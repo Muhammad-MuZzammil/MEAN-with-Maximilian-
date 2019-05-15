@@ -7,11 +7,7 @@ const p = path.join(
 );
 
 const getProductsFromFile = cb => {
-    const p = path.join(
-      path.dirname(process.mainModule.filename),
-      "data",
-      "products.json"
-    );
+    
     fs.readFile(p, (err, fileContent) => {
       if (err) {
         cb([]);
@@ -30,7 +26,7 @@ module.exports = class Product {
     getProductsFromFile(products => {
       products.push(this);
       fs.writeFile(p, JSON.stringify(products), err => {
-        console.log(err);
+        // console.log(err);
       });
     });
   }
