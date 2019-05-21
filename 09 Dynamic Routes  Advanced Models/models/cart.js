@@ -21,10 +21,10 @@ module.exports = class Cart {
       let updatedProduct;
       // Add new product/ increase quantity
       if (existingProduct) {
+        
         // console.log(existingProduct);
         updatedProduct = { ...existingProduct };
-      console.log("26",cart.products[existingProductIndex])
-        
+        console.log(updatedProduct)
         updatedProduct.qty = updatedProduct.qty + 1;
         cart.products = [...cart.products]
         cart.products[existingProductIndex] = updatedProduct
