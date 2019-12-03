@@ -9,18 +9,16 @@
 
 const mongodb = require("mongodb");
 const MongoClient = mongodb.MongoClient;
-
 const mongoConnect = callback => {
 
-  MongoClient.connect(
-    "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/test?retryWrites=true&w=majority",
+  MongoClient.connect("mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/test?retryWrites=true&w=majority",
     { useNewUrlParser: true }
   )
     .then(client => {
 
       console.log("Connected");
        _db = client.db();
-      callback();
+      callback(client);
     })
     .catch(err => {
       console.log("Not connected",err);

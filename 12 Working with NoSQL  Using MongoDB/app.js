@@ -23,6 +23,7 @@ app.use(errorController.get404);
 //   console.log("Error found")
 // });
 
-mongoConnect(() => {
+mongoConnect((client) => {
   app.listen(3000);
+  // console.log("client=============>",client)
 });
