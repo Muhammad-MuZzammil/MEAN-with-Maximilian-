@@ -7,17 +7,30 @@ const errorController = require("./controllers/error");
 const mongoConnect = require("./util/database").mongoConnect;
 const app = express();
 
+const User = require("./models/user");
+
 app.set("view engine", "ejs");
 app.set("views", "views");
 
 const adminRoutes = require("./routes/admin");
 const shopRoutes = require("./routes/shop");
-const userRoutes = require("./routes/user");
+// const userRoutes = require("./routes/user");
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
-app.use(userRoutes)
+app.use((req, res, next) => {
+  User.findById("5de7f28d97a38d1b80e30ee6")
+    .then(user => {
+      req.user = user;
+      next();
+    })
+    .catch(err => {
+      console.log(err);
+    });
+});
+
+// app.use(userRoutes)
 app.use("/admin", adminRoutes);
 app.use(shopRoutes);
 app.use(errorController.get404);
@@ -25,7 +38,7 @@ app.use(errorController.get404);
 //   console.log("Error found")
 // });
 
-mongoConnect((client) => {
+mongoConnect(client => {
   app.listen(3000);
   // console.log("client=============>",client)
 });

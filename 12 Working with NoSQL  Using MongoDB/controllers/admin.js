@@ -12,7 +12,14 @@ exports.postAddProduct = (req, res, next) => {
   const imageUrl = req.body.imageUrl;
   const price = req.body.price;
   const description = req.body.description;
-  const product = new Product(title, imageUrl,price, description);
+  const product = new Product(
+    title,
+    imageUrl,
+    price,
+    description,
+    null,
+    req.user._id
+  );
   product
     .save()
     .then(() => {
@@ -61,12 +68,14 @@ exports.postEditProduct = (req, res, next) => {
   );
 
   // Product.updateById(prodId,req.body)
-  updatedProduct.save()
-  .then(result=>{
-    res.redirect("/admin/products");
-  }).catch(err=>{
-    console.log(err)
-  });
+  updatedProduct
+    .save()
+    .then(result => {
+      res.redirect("/admin/products");
+    })
+    .catch(err => {
+      console.log(err);
+    });
 };
 
 exports.getProducts = (req, res, next) => {
