@@ -15,7 +15,7 @@ class User {
   }
 
   addToCart(product) {
-    console.log(this.cart)
+    console.log(this.cart);
     const cartProductIndex = this.cart.items.findIndex(cp => {
       return cp.productId.toString() === product._id.toString();
     });
@@ -31,8 +31,6 @@ class User {
         productId: new ObjectId(product._id),
         quantity: newQuantity
       });
-
-
     }
     const updateCart = {
       items: updatedCarttItems
@@ -54,6 +52,30 @@ class User {
   //     { $set: { cart: updateCart } }
   //   );
   // }
+
+  getCart() {
+    let db = getDb();
+    const productIds = this.cart.items.map(i => {
+      console.log("this.cart.items.maps kane",i)
+      return i.productId;
+    });
+    return db.collection("products")
+      .find({ _id: { $in: productIds } })
+      .toArray()
+      .then(products => {
+        console.log("products.find", products);
+        return products.map(p => {
+          console.log("products.map", p);
+          return {
+            ...p,
+            quantity: this.cart.items.find(i => {
+              console.log("this.cart.items.find",i)
+              return i.productId.toString() === p._id.toString();
+            }).quantity
+          };
+        });
+      });
+  }
 
   static findById(userId) {
     const db = getDb();
