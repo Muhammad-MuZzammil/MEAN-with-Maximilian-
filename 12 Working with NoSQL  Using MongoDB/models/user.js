@@ -15,13 +15,45 @@ class User {
   }
 
   addToCart(product) {
-    const updateCart = { items: [{ productId:new ObjectId(product._id), quantity: 1 }] };
+    console.log(this.cart)
+    const cartProductIndex = this.cart.items.findIndex(cp => {
+      return cp.productId.toString() === product._id.toString();
+    });
+
+    let newQuantity = 1;
+    const updatedCarttItems = [...this.cart.items];
+
+    if (cartProductIndex >= 0) {
+      newQuantity = this.cart.items[cartProductIndex].quantity + 1;
+      updatedCarttItems[cartProductIndex].quantity = newQuantity;
+    } else {
+      updatedCarttItems.push({
+        productId: new ObjectId(product._id),
+        quantity: newQuantity
+      });
+
+
+    }
+    const updateCart = {
+      items: updatedCarttItems
+    };
     const db = getDb();
-    return db.collection("users").updateOne(
-      { _id: new ObjectId(this._id) },
-      { $set: { cart: updateCart } }
-    );
+    return db
+      .collection("users")
+      .updateOne(
+        { _id: new ObjectId(this._id) },
+        { $set: { cart: updateCart } }
+      );
   }
+
+  // addToCart(product) {
+  //   const updateCart = { items: [{ productId:new ObjectId(product._id), quantity: 1 }] };
+  //   const db = getDb();
+  //   return db.collection("users").updateOne(
+  //     { _id: new ObjectId(this._id) },
+  //     { $set: { cart: updateCart } }
+  //   );
+  // }
 
   static findById(userId) {
     const db = getDb();
