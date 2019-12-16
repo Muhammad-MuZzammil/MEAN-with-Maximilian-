@@ -47,7 +47,7 @@ exports.getCart = (req, res, next) => {
   req.user
     .getCart()
     .then(products => {
-      console.log("getCart", products);
+      // console.log("getCart", products);
       res.render("shop/cart", {
         path: "/cart",
         pageTitle: "Your Cart",
@@ -64,16 +64,17 @@ exports.postCart = (req, res, next) => {
       return req.user.addToCart(product);
     })
     .then(result => {
-      console.log(result);
+      res.redirect("/cart");
+
+      // console.log(result);
     });
 };
 
 exports.postCartDeleteProduct = (req, res, next) => {
   const prodId = req.body.productId;
-  Product.findById(prodId, product => {
-    Cart.deleteProduct(prodId, product.price);
-    res.redirect("/cart");
-  });
+  // console.log(prodId,"prodId shop.js")
+   req.user.deleteUserCartProduct(prodId)
+   res.redirect("/cart");
 };
 
 exports.getOrders = (req, res, next) => {

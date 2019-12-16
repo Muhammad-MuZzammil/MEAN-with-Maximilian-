@@ -16,7 +16,6 @@ class Product {
   save() {
     const db = getDb();
     let dbOp;
-    console.log(this, "product Model line 18");
     if (this._id) {
       dbOp = db
         .collection("products")

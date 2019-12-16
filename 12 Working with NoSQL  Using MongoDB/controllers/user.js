@@ -2,7 +2,7 @@ const User = require("../models/user");
 
 exports.getUser = (req, res, next) => {
   let userId = req.params.userId;
-  console.log(userId)
+  // console.log(userId)
   User.findById(userId)
   .then(result=>{
     res.send(result)
