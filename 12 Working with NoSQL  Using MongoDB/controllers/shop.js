@@ -73,9 +73,19 @@ exports.postCart = (req, res, next) => {
 exports.postCartDeleteProduct = (req, res, next) => {
   const prodId = req.body.productId;
   // console.log(prodId,"prodId shop.js")
-   req.user.deleteUserCartProduct(prodId)
-   res.redirect("/cart");
+  req.user.deleteItemFromCart(prodId).then(result => {
+    res.redirect("/cart");
+  });
 };
+
+exports.postOrders = (req, res, next) => {
+// console.log(req.user)
+req.user.addOrder()
+.then(result=>{
+  res.redirect("/order")
+})
+};
+
 
 exports.getOrders = (req, res, next) => {
   res.render("shop/orders", {

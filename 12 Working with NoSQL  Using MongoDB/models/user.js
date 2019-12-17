@@ -78,22 +78,48 @@ class User {
       });
   }
 
-  deleteUserCartProduct(prodId) {
+  deleteItemFromCart(prodId) {
+    // User.findById(this._id).then(res => {
+    //   const cartItemIndex = res.cart.items.findIndex(i => {
+    //     return i.productId.toString() === prodId.toString();
+    //   });
+    //   res.cart.items.splice(cartItemIndex, 1);
+    //   // console.log(res, "updateCart");
 
-    User.findById(this._id).then(res => {
-      const cartItemIndex = res.cart.items.findIndex(i => {
-        return i.productId.toString() === prodId.toString();
-      });
-      res.cart.items.splice(cartItemIndex, 1);
-      // console.log(res, "updateCart");
-      let db = getDb();
-      return db
-        .collection("users")
-        .updateOne({ _id: new ObjectId(this._id) }, { $set: { cart:res.cart } })
-        
+    // });
+
+    let updatedCartItems = this.cart.items.filter(item => {
+      return item.productId.toString() !== prodId.toString();
     });
+
+    let db = getDb();
+    return db
+      .collection("users")
+      .updateOne(
+        { _id: new ObjectId(this._id) },
+        { $set: { cart: { items: updatedCartItems } } }
+      );
   }
 
+
+
+  addOrder(){
+    let db = getDb();
+      return db.collection("orders").insertOne(this.cart).then(result=>{
+        this.cart = {items:[]}
+        return db
+        .collection("users")
+        .updateOne(
+          { _id: new ObjectId(this._id) },
+          { $set: { cart: { items: [] } } }
+        );
+      })
+      
+
+     
+
+
+  }
   static findById(userId) {
     const db = getDb();
     return db
