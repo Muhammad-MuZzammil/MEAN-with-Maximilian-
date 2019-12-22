@@ -55,21 +55,28 @@ class User {
 
   getCart() {
     let db = getDb();
+
     const productIds = this.cart.items.map(i => {
       // console.log("this.cart.items.maps kane",i)
-      return i.productId;
+      return i.productId
     });
     return db
       .collection("products")
       .find({ _id: { $in: productIds } })
       .toArray()
       .then(products => {
-        // console.log("products.find", products);
+        
         return products.map(p => {
+          const resetCart = this.cart.items.filter(cartIem=>{
+            return cartIem.productId.toString() === p._id.toString();
+          })
+          console.log("resetCart", resetCart);
+  
+          console.log("products", p._id);
           // console.log("products.map", p);
           return {
             ...p,
-            quantity: this.cart.items.find(i => {
+            quantity: resetCart.find(i => {
               // console.log("this.cart.items.find",i)
               return i.productId.toString() === p._id.toString();
             }).quantity
@@ -101,24 +108,39 @@ class User {
       );
   }
 
-
-
-  addOrder(){
+  addOrder() {
     let db = getDb();
-      return db.collection("orders").insertOne(this.cart).then(result=>{
-        this.cart = {items:[]}
-        return db
-        .collection("users")
-        .updateOne(
-          { _id: new ObjectId(this._id) },
-          { $set: { cart: { items: [] } } }
-        );
-      })
+    // console.log("this",this);
+    return this.getCart().then(products => {
+      let order = {
+        items: products,
+        user: {
+          _id: new ObjectId(this._id),
+          name: this.name
+        }
+      };
+      // console.log(orders);
+      return db
+        .collection("orders")
+        .insertOne(order)
+        .then(result => {
+          this.cart = { items: [] };
+          return db
+            .collection("users")
+            .updateOne(
+              { _id: new ObjectId(this._id) },
+              { $set: { cart: { items: [] } } }
+            );
+        });
+    });
+  }
+  getOrder() {
+    let db = getDb();
+    return db
+      .collection("orders")
+      .find({'user._id': new ObjectId(this._id)})
+      .toArray()
       
-
-     
-
-
   }
   static findById(userId) {
     const db = getDb();

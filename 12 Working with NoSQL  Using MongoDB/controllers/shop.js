@@ -79,18 +79,22 @@ exports.postCartDeleteProduct = (req, res, next) => {
 };
 
 exports.postOrders = (req, res, next) => {
-// console.log(req.user)
-req.user.addOrder()
-.then(result=>{
-  res.redirect("/order")
-})
+  // console.log(req.user)
+  req.user.addOrder().then(result => {
+    res.redirect("/order");
+  });
 };
 
-
 exports.getOrders = (req, res, next) => {
-  res.render("shop/orders", {
-    path: "/orders",
-    pageTitle: "Your Orders"
+  req.user.getOrder()
+  .then(orders => {
+    console.log("Saad")
+    console.log(orders)
+    res.render("shop/orders", {
+      path: "/orders",
+      pageTitle: "Your Orders",
+      orders:orders
+    })
   });
 };
 
