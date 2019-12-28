@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const Schema = mongoose.Schema();
+const Schema = mongoose.Schema;
 
 const productSchema = new Schema({
   title: {
@@ -21,6 +21,7 @@ const productSchema = new Schema({
   }
 });
 
+module.exports = mongoose.model("Product",productSchema);
 // const db = require("../util/database");
 // const Cart = require("./cart");
 // const mongodb = require("mongodb");
