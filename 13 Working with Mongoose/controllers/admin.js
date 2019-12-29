@@ -17,14 +17,15 @@ exports.postAddProduct = (req, res, next) => {
     title: title,
     price: price,
     imageUrl: imageUrl,
-    description: description
+    description: description,
+    userId: req.user
   });
 
   product
     .save()
     .then(result => {
       console.log("Created Product");
-      console.log(result);
+      // console.log(result);
 
       res.redirect("/admin/products");
     })
@@ -71,7 +72,7 @@ exports.postEditProduct = (req, res, next) => {
       return product.save();
     })
     .then(result => {
-      console.log(result)
+      console.log(result);
       res.redirect("/admin/products");
     })
     .catch(err => console.log(err));
@@ -104,7 +105,10 @@ exports.postEditProduct = (req, res, next) => {
 
 exports.getProducts = (req, res, next) => {
   Product.find()
+  // .select("title price ")
+  // .populate("userId",'username')
     .then(products => {
+      // console.log(products)
       res.render("admin/products", {
         prods: products,
         pageTitle: "Admin Products",
@@ -118,8 +122,10 @@ exports.getProducts = (req, res, next) => {
 
 exports.postDeleteProduct = (req, res, next) => {
   const prodId = req.body.productId;
-  Product.findByIdAndRemove(prodId).then(result=>{
-    console.log(result)
-    res.redirect("/admin/products");
-  }).catch(err=>console.log(err))
+  Product.findByIdAndRemove(prodId)
+    .then(result => {
+      console.log(result);
+      res.redirect("/admin/products");
+    })
+    .catch(err => console.log(err));
 };

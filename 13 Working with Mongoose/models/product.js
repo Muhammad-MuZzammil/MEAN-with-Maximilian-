@@ -18,10 +18,13 @@ const productSchema = new Schema({
   imageUrl: {
     type: String,
     required: true
+  },
+  userId: {
+    type: Schema.Types.ObjectId,
+    ref: "User"
   }
 });
 
-module.exports = mongoose.model("Product",productSchema);
 // const db = require("../util/database");
 // const Cart = require("./cart");
 // const mongodb = require("mongodb");
@@ -118,3 +121,4 @@ module.exports = mongoose.model("Product",productSchema);
 //   }
 // }
 // module.exports = Product;
+module.exports = mongoose.model("Product", productSchema);

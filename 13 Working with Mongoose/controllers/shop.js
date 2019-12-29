@@ -44,10 +44,11 @@ exports.getIndex = (req, res, next) => {
 };
 
 exports.getCart = (req, res, next) => {
-  req.user
-    .getCart()
-    .then(products => {
-      // console.log("getCart", products);
+  req.user.populate("cart.items.productId") // cart.items exist in req.user see app.js line 25
+  .execPopulate()
+    .then(user => {
+      // console.log("user", user.cart.items)
+      const products = user.cart.items
       res.render("shop/cart", {
         path: "/cart",
         pageTitle: "Your Cart",
@@ -61,13 +62,14 @@ exports.postCart = (req, res, next) => {
   const prodId = req.body.productId;
   Product.findById(prodId)
     .then(product => {
+      console.log(req.user);
       return req.user.addToCart(product);
     })
     .then(result => {
+      console.log(result);
       res.redirect("/cart");
-
-      // console.log(result);
-    });
+    })
+    .catch(err => console.log(err));
 };
 
 exports.postCartDeleteProduct = (req, res, next) => {
@@ -86,15 +88,14 @@ exports.postOrders = (req, res, next) => {
 };
 
 exports.getOrders = (req, res, next) => {
-  req.user.getOrder()
-  .then(orders => {
-    console.log("Saad")
-    console.log(orders)
+  req.user.getOrder().then(orders => {
+    console.log("Saad");
+    console.log(orders);
     res.render("shop/orders", {
       path: "/orders",
       pageTitle: "Your Orders",
-      orders:orders
-    })
+      orders: orders
+    });
   });
 };
 
