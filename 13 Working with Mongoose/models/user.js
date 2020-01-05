@@ -42,10 +42,11 @@ const userSchema = new Schema({
 //   }
 
 userSchema.methods.addToCart = function(product) {
-  // console.log(this.cart);
   const cartProductIndex = this.cart.items.findIndex(cp => {
+    console.log(cp,"cp");
     return cp.productId.toString() === product._id.toString();
   });
+  console.log(cartProductIndex,"Index");
 
   let newQuantity = 1;
   const updatedCarttItems = [...this.cart.items];
@@ -100,28 +101,36 @@ userSchema.methods.addToCart = function(product) {
 //   });
 // };
 
-//   deleteItemFromCart(prodId) {
-//     // User.findById(this._id).then(res => {
-//     //   const cartItemIndex = res.cart.items.findIndex(i => {
-//     //     return i.productId.toString() === prodId.toString();
-//     //   });
-//     //   res.cart.items.splice(cartItemIndex, 1);
-//     //   // console.log(res, "updateCart");
+  userSchema.methods.deleteItemFromCart = function(prodId)  {
 
-//     // });
+    const filterCartItem = this.cart.items.filter(item =>{
+    // console.log(typeof item.productId, "item.productId");
+      
+      return item.productId.toString() !== prodId.toString();
+    })
+    console.log(filterCartItem, "filterCartItem");
 
-//     let updatedCartItems = this.cart.items.filter(item => {
-//       return item.productId.toString() !== prodId.toString();
-//     });
+// this.cart
+    // User.findById(this._id).then(res => {
+    //   const cartItemIndex = res.cart.items.findIndex(i => {
+    //     return i.productId.toString() === prodId.toString();
+    //   });
+    //   res.cart.items.splice(cartItemIndex, 1);
 
-//     let db = getDb();
-//     return db
-//       .collection("users")
-//       .updateOne(
-//         { _id: new ObjectId(this._id) },
-//         { $set: { cart: { items: updatedCartItems } } }
-//       );
-//   }
+    // });
+
+    // let updatedCartItems = this.cart.items.filter(item => {
+    //   return item.productId.toString() !== prodId.toString();
+    // });
+
+    // let db = getDb();
+    // return db
+    //   .collection("users")
+    //   .updateOne(
+    //     { _id: new ObjectId(this._id) },
+    //     { $set: { cart: { items: updatedCartItems } } }
+    //   );
+  }
 
 //   addOrder() {
 //     let db = getDb();

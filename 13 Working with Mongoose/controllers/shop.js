@@ -1,5 +1,5 @@
 const Product = require("../models/product");
-const Cart = require("../models/cart");
+const User = require("../models/user");
 
 exports.getProducts = (req, res, next) => {
   Product.find()
@@ -47,7 +47,7 @@ exports.getCart = (req, res, next) => {
   req.user.populate("cart.items.productId") // cart.items exist in req.user see app.js line 25
   .execPopulate()
     .then(user => {
-      // console.log("user", user.cart.items)
+      console.log("user", user)
       const products = user.cart.items
       res.render("shop/cart", {
         path: "/cart",
@@ -62,7 +62,7 @@ exports.postCart = (req, res, next) => {
   const prodId = req.body.productId;
   Product.findById(prodId)
     .then(product => {
-      console.log(req.user);
+      console.log(prodId,"prodId");
       return req.user.addToCart(product);
     })
     .then(result => {
@@ -74,10 +74,14 @@ exports.postCart = (req, res, next) => {
 
 exports.postCartDeleteProduct = (req, res, next) => {
   const prodId = req.body.productId;
-  // console.log(prodId,"prodId shop.js")
-  req.user.deleteItemFromCart(prodId).then(result => {
+  // console.log(typeof prodId,"prodId shop.js")
+   req.user.removeItemFromCart(prodId)
+  .then(result => {
+  // console.log(result)
+    
     res.redirect("/cart");
   });
+
 };
 
 exports.postOrders = (req, res, next) => {

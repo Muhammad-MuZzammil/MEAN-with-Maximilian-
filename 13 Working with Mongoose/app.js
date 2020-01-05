@@ -19,7 +19,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use((req, res, next) => {
-  User.findById("5e08b3093af0002da09ee688")
+  User.findById("5e11d6d0957ded28d434026d")
     .then(user => {
       // console.log(user)
       req.user = user;
@@ -44,6 +44,7 @@ mongoose
   )
   .then(result => {
     User.findOne().then(user => {
+      console.log(user)
       if (!user) {
         const newUser = new User({
           username: "Kane",
