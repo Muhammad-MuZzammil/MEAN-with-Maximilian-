@@ -43,10 +43,10 @@ const userSchema = new Schema({
 
 userSchema.methods.addToCart = function(product) {
   const cartProductIndex = this.cart.items.findIndex(cp => {
-    console.log(cp,"cp");
+    console.log(cp, "cp");
     return cp.productId.toString() === product._id.toString();
   });
-  console.log(cartProductIndex,"Index");
+  console.log(cartProductIndex, "Index");
 
   let newQuantity = 1;
   const updatedCarttItems = [...this.cart.items];
@@ -101,36 +101,35 @@ userSchema.methods.addToCart = function(product) {
 //   });
 // };
 
-  userSchema.methods.deleteItemFromCart = function(prodId)  {
-
-    const filterCartItem = this.cart.items.filter(item =>{
+userSchema.methods.removeFromCart = function(prodId) {
+  const updaedCartItem = this.cart.items.filter(item => {
     // console.log(typeof item.productId, "item.productId");
-      
-      return item.productId.toString() !== prodId.toString();
-    })
-    console.log(filterCartItem, "filterCartItem");
 
-// this.cart
-    // User.findById(this._id).then(res => {
-    //   const cartItemIndex = res.cart.items.findIndex(i => {
-    //     return i.productId.toString() === prodId.toString();
-    //   });
-    //   res.cart.items.splice(cartItemIndex, 1);
+    return item.productId.toString() !== prodId.toString();
+  });
+  this.cart.items = updaedCartItem;
+  return this.save();
+  // this.cart
+  // User.findById(this._id).then(res => {
+  //   const cartItemIndex = res.cart.items.findIndex(i => {
+  //     return i.productId.toString() === prodId.toString();
+  //   });
+  //   res.cart.items.splice(cartItemIndex, 1);
 
-    // });
+  // });
 
-    // let updatedCartItems = this.cart.items.filter(item => {
-    //   return item.productId.toString() !== prodId.toString();
-    // });
+  // let updatedCartItems = this.cart.items.filter(item => {
+  //   return item.productId.toString() !== prodId.toString();
+  // });
 
-    // let db = getDb();
-    // return db
-    //   .collection("users")
-    //   .updateOne(
-    //     { _id: new ObjectId(this._id) },
-    //     { $set: { cart: { items: updatedCartItems } } }
-    //   );
-  }
+  // let db = getDb();
+  // return db
+  //   .collection("users")
+  //   .updateOne(
+  //     { _id: new ObjectId(this._id) },
+  //     { $set: { cart: { items: updatedCartItems } } }
+  //   );
+};
 
 //   addOrder() {
 //     let db = getDb();

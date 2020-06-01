@@ -19,13 +19,13 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use((req, res, next) => {
-  User.findById("5e11d6d0957ded28d434026d")
-    .then(user => {
+  User.findById("5ed522631d81712cbc01abff")
+    .then((user) => {
       // console.log(user)
       req.user = user;
       next();
     })
-    .catch(err => {
+    .catch((err) => {
       console.log(err);
     });
 });
@@ -42,24 +42,24 @@ mongoose
   .connect(
     "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop?retryWrites=true&w=majority"
   )
-  .then(result => {
-    User.findOne().then(user => {
-      console.log(user)
+  .then((result) => {
+    User.findOne().then((user) => {
+      console.log(user);
       if (!user) {
         const newUser = new User({
           username: "Kane",
           email: "kane@gmail.com",
           cart: {
-            items: []
-          }
+            items: [],
+          },
         });
-        newUser.save()
+        newUser.save();
       }
     });
     app.listen(3000);
     // console.log(result);
     console.log("connected");
   })
-  .catch(err => {
+  .catch((err) => {
     console.log(err);
   });
