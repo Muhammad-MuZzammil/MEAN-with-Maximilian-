@@ -105,6 +105,9 @@ exports.postOrders = (req, res, next) => {
       return order.save();
     })
     .then((result) => {
+      return req.user.clearCart();
+    })
+    .then(() => {
       res.redirect("/orders");
     })
     .catch((err) => {
@@ -113,7 +116,7 @@ exports.postOrders = (req, res, next) => {
 };
 
 exports.getOrders = (req, res, next) => {
-  req.user.getOrder().then((orders) => {
+  Order.find({ "user.userId": req.user._id }).then((orders) => {
     console.log("Saad");
     console.log(orders);
     res.render("shop/orders", {

@@ -14,8 +14,8 @@
                         <li class="card ">
                             <h1 class="orderId">Order - # <%= order._id %></h1>
                             <ul class="itemUl">
-                                <% order.items.forEach(item => { %>
-                                <li class="itemli"> <%= item.title %> (<%= item.quantity %>)</li>
+                                <% order.products.forEach(item => { %>
+                                <li class="itemli"> <%= item.product.title %> (<%= item.quantity %>)</li>
                                 <% }) %>
                             </ul>
                         </li>

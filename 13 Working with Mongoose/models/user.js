@@ -5,11 +5,11 @@ const Schema = mongoose.Schema;
 const userSchema = new Schema({
   username: {
     type: String,
-    required: true
+    required: true,
   },
   email: {
     type: String,
-    required: true
+    required: true,
   },
   cart: {
     items: [
@@ -17,12 +17,12 @@ const userSchema = new Schema({
         productId: {
           type: Schema.Types.ObjectId,
           ref: "Product",
-          required: true
+          required: true,
         },
-        quantity: { type: Number, required: true }
-      }
-    ]
-  }
+        quantity: { type: Number, required: true },
+      },
+    ],
+  },
 });
 
 // const mongodb = require("mongodb");
@@ -41,8 +41,8 @@ const userSchema = new Schema({
 //     return db.collection("users").insertOne(this);
 //   }
 
-userSchema.methods.addToCart = function(product) {
-  const cartProductIndex = this.cart.items.findIndex(cp => {
+userSchema.methods.addToCart = function (product) {
+  const cartProductIndex = this.cart.items.findIndex((cp) => {
     console.log(cp, "cp");
     return cp.productId.toString() === product._id.toString();
   });
@@ -57,11 +57,11 @@ userSchema.methods.addToCart = function(product) {
   } else {
     updatedCarttItems.push({
       productId: product._id,
-      quantity: newQuantity
+      quantity: newQuantity,
     });
   }
   const updatedCart = {
-    items: updatedCarttItems
+    items: updatedCarttItems,
   };
   this.cart = updatedCart;
   return this.save();
@@ -101,8 +101,8 @@ userSchema.methods.addToCart = function(product) {
 //   });
 // };
 
-userSchema.methods.removeFromCart = function(prodId) {
-  const updaedCartItem = this.cart.items.filter(item => {
+userSchema.methods.removeFromCart = function (prodId) {
+  const updaedCartItem = this.cart.items.filter((item) => {
     // console.log(typeof item.productId, "item.productId");
 
     return item.productId.toString() !== prodId.toString();
@@ -129,6 +129,11 @@ userSchema.methods.removeFromCart = function(prodId) {
   //     { _id: new ObjectId(this._id) },
   //     { $set: { cart: { items: updatedCartItems } } }
   //   );
+};
+
+userSchema.methods.clearCart = function () {
+  this.cart = { items: [] };
+  return this.save();
 };
 
 //   addOrder() {
