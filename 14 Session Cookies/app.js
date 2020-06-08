@@ -4,9 +4,19 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
 const errorController = require("./controllers/error");
+
+const session = require("express-session");
+const MongoDBStore = require("connect-mongodb-session")(session);
+const User = require("./models/user");
 const app = express();
 
-const User = require("./models/user");
+const MONGODB_URI =
+  "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop";
+
+const store = new MongoDBStore({
+  uri: MONGODB_URI,
+  collection: "sessions",
+});
 
 app.set("view engine", "ejs");
 app.set("views", "views");
@@ -18,6 +28,19 @@ const authRoutes = require("./routes/auth");
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
+app.use(
+  session({
+    secret: "my secret",
+    resave: false,
+    saveUninitialized: false,
+    store: store,
+  })
+);
+
+// resave : false ==> this meanse that the session will not be saved on every request that is done so on every response that is sent, but only if something changed in the session. This will obivously improve performance and so on.
+
+// saveUninitialized : false ==> This will also basically ensure that session gets saved for a request where it doesnot need to be saved because nothing was changed about it.
+//  other parameters of session middleware like cookies :{maxAge or expireies etc}.
 
 app.use((req, res, next) => {
   User.findById("5ed522631d81712cbc01abff")
@@ -41,9 +64,7 @@ app.use(errorController.get404);
 // });
 
 mongoose
-  .connect(
-    "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop?retryWrites=true&w=majority"
-  )
+  .connect(MONGODB_URI)
   .then((result) => {
     User.findOne().then((user) => {
       console.log(user);
