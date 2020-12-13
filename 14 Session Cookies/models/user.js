@@ -102,12 +102,12 @@ userSchema.methods.addToCart = function (product) {
 // };
 
 userSchema.methods.removeFromCart = function (prodId) {
-  const updaedCartItem = this.cart.items.filter((item) => {
+  const updatedCartItem = this.cart.items.filter((item) => {
     // console.log(typeof item.productId, "item.productId");
 
     return item.productId.toString() !== prodId.toString();
   });
-  this.cart.items = updaedCartItem;
+  this.cart.items = updatedCartItem;
   return this.save();
   // this.cart
   // User.findById(this._id).then(res => {

@@ -10,8 +10,12 @@ const MongoDBStore = require("connect-mongodb-session")(session);
 const User = require("./models/user");
 const app = express();
 
-const MONGODB_URI =
-  "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop";
+// const MONGODB_URI =
+//   "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop";
+// const MONGODB_URI = "mongodb://localhost/shoppingCart";
+const MONGODB_URI = "mongodb://127.0.0.1:27017/shoppingCart";
+// const MONGODB_URI =
+//   "mongodb+srv://Muzzammil:samsung123@cluster0.xsex6.mongodb.net/shop?retryWrites=true&w=majority";
 
 const store = new MongoDBStore({
   uri: MONGODB_URI,
@@ -43,14 +47,14 @@ app.use(
 //  other parameters of session middleware like cookies :{maxAge or expireies etc}.
 
 app.use((req, res, next) => {
-  User.findById("5ed522631d81712cbc01abff")
+  User.findById("5fcc8e878c17f0224c8fba7d")
     .then((user) => {
-      // console.log(user)
-      req.user = user;
+      req.session.user = user;
+      console.log(req.session.user, "req.session.user");
       next();
     })
     .catch((err) => {
-      console.log(err);
+      console.log(err, "ERROR");
     });
 });
 
@@ -67,7 +71,7 @@ mongoose
   .connect(MONGODB_URI)
   .then((result) => {
     User.findOne().then((user) => {
-      console.log(user);
+      console.log(user, "USER");
       if (!user) {
         const newUser = new User({
           username: "Kane",

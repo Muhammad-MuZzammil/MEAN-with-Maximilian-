@@ -3,7 +3,7 @@ exports.getAddProduct = (req, res, next) => {
   res.render("admin/edit-product", {
     pageTitle: "Add Product",
     path: "/admin/add-product",
-    editing: false
+    editing: false,
   });
 };
 
@@ -18,18 +18,19 @@ exports.postAddProduct = (req, res, next) => {
     price: price,
     imageUrl: imageUrl,
     description: description,
-    userId: req.user
+    // userId: req.user,
+    userId: req.session.user,
   });
 
   product
     .save()
-    .then(result => {
+    .then((result) => {
       console.log("Created Product");
-      // console.log(result);
+      console.log(result);
 
       res.redirect("/admin/products");
     })
-    .catch(err => console.log(err));
+    .catch((err) => console.log(err));
 };
 
 exports.getEditProduct = (req, res, next) => {
@@ -39,7 +40,7 @@ exports.getEditProduct = (req, res, next) => {
   }
   const prodId = req.params.productId;
   Product.findById(prodId)
-    .then(product => {
+    .then((product) => {
       if (!product) {
         return res.redirect("/");
       }
@@ -48,10 +49,10 @@ exports.getEditProduct = (req, res, next) => {
         pageTitle: "Edit Product",
         path: "/admin/edit-product",
         editing: editMode,
-        product: product
+        product: product,
       });
     })
-    .catch(err => {
+    .catch((err) => {
       console.log(err);
     });
 };
@@ -64,18 +65,18 @@ exports.postEditProduct = (req, res, next) => {
   const updatedDesc = req.body.description;
 
   Product.findById(prodId)
-    .then(product => {
+    .then((product) => {
       (product.title = updatedTitle),
         (product.price = updatedPrice),
         (product.imageUrl = updatedImageUrl),
         (product.description = updatedDesc);
       return product.save();
     })
-    .then(result => {
+    .then((result) => {
       console.log(result);
       res.redirect("/admin/products");
     })
-    .catch(err => console.log(err));
+    .catch((err) => console.log(err));
 
   // alternate way to update data
   // Product.findByIdAndUpdate(prodId, {
@@ -105,17 +106,17 @@ exports.postEditProduct = (req, res, next) => {
 
 exports.getProducts = (req, res, next) => {
   Product.find()
-  // .select("title price ")
-  // .populate("userId",'username')
-    .then(products => {
+    // .select("title price ")
+    // .populate("userId",'username')
+    .then((products) => {
       // console.log(products)
       res.render("admin/products", {
         prods: products,
         pageTitle: "Admin Products",
-        path: "/admin/products"
+        path: "/admin/products",
       });
     })
-    .catch(err => {
+    .catch((err) => {
       console.log(err);
     });
 };
@@ -123,9 +124,9 @@ exports.getProducts = (req, res, next) => {
 exports.postDeleteProduct = (req, res, next) => {
   const prodId = req.body.productId;
   Product.findByIdAndRemove(prodId)
-    .then(result => {
+    .then((result) => {
       console.log(result);
       res.redirect("/admin/products");
     })
-    .catch(err => console.log(err));
+    .catch((err) => console.log(err));
 };
