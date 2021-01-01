@@ -4,6 +4,7 @@ exports.getAddProduct = (req, res, next) => {
     pageTitle: "Add Product",
     path: "/admin/add-product",
     editing: false,
+    isAuthenticated: req.session.isLoggedIn,
   });
 };
 
@@ -19,7 +20,7 @@ exports.postAddProduct = (req, res, next) => {
     imageUrl: imageUrl,
     description: description,
     // userId: req.user,
-    userId: req.session.user,
+    userId: req.user,
   });
 
   product
@@ -28,6 +29,7 @@ exports.postAddProduct = (req, res, next) => {
       console.log("Created Product");
       console.log(result);
 
+      
       res.redirect("/admin/products");
     })
     .catch((err) => console.log(err));
@@ -114,6 +116,7 @@ exports.getProducts = (req, res, next) => {
         prods: products,
         pageTitle: "Admin Products",
         path: "/admin/products",
+        isAuthenticated: req.session.isLoggedIn
       });
     })
     .catch((err) => {

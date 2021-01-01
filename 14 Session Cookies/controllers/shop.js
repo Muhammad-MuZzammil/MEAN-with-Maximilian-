@@ -51,7 +51,7 @@ exports.getIndex = (req, res, next) => {
 };
 
 exports.getCart = (req, res, next) => {
-  req.session.user
+  req.user
     .populate("cart.items.productId") // cart.items exist in req.user see app.js line 25
     .execPopulate()
     .then((user) => {
@@ -75,12 +75,12 @@ exports.postCart = (req, res, next) => {
       console.log(prodId, "prodId");
       // console.log(req.user, "req.user");
 
-      console.log(req.session.user, "req.user");
+      console.log(req.user, "req.user");
       console.log(product, "product");
       // if (req.user) {
       //   return req.user.addToCart(product);
       // }
-      return req.session.user.addToCart(product);
+      return req.user.addToCart(product);
     })
     .then((result) => {
       console.log(result);
@@ -93,7 +93,7 @@ exports.postCartDeleteProduct = (req, res, next) => {
   const prodId = req.body.productId;
   // console.log(typeof prodId,"prodId shop.js")
   // req.user.removeFromCart(prodId).then((result) => {
-  req.session.user.removeFromCart(prodId).then((result) => {
+  req.user.removeFromCart(prodId).then((result) => {
     // console.log(result)
 
     res.redirect("/cart");
@@ -101,11 +101,11 @@ exports.postCartDeleteProduct = (req, res, next) => {
 };
 
 exports.postOrders = (req, res, next) => {
-  console.log(req.session.user);
+  console.log(req.user);
   // console.log(req.user);
 
   // req.user
-  req.session.user
+  req.user
     .populate("cart.items.productId")
     .execPopulate()
     .then((user) => {
@@ -117,8 +117,8 @@ exports.postOrders = (req, res, next) => {
         user: {
           // name: req.user.username,
           // userId: req.user,
-          name: req.session.user.username,
-          userId: req.session.user,
+          name: req.user.username,
+          userId: req.user,
         },
         products: products,
       });
@@ -126,7 +126,7 @@ exports.postOrders = (req, res, next) => {
     })
     .then((result) => {
       // return req.user.clearCart();
-      return req.session.user.clearCart();
+      return req.user.clearCart();
     })
     .then(() => {
       res.redirect("/orders");
@@ -138,10 +138,10 @@ exports.postOrders = (req, res, next) => {
 
 exports.getOrders = (req, res, next) => {
   // console.log(req.user);
-  console.log(req.session.user);
+  console.log(req.user);
 
   // Order.find({ "user.userId": req.user._id }).then((orders) => {
-  Order.find({ "user.userId": req.session.user._id }).then((orders) => {
+  Order.find({ "user.userId": req.user._id }).then((orders) => {
     console.log("Saad");
     console.log(orders);
     res.render("shop/orders", {

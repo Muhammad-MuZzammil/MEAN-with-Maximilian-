@@ -10,10 +10,10 @@ const MongoDBStore = require("connect-mongodb-session")(session);
 const User = require("./models/user");
 const app = express();
 
-// const MONGODB_URI =
-//   "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop";
+const MONGODB_URI =
+  "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop";
 // const MONGODB_URI = "mongodb://localhost/shoppingCart";
-const MONGODB_URI = "mongodb://127.0.0.1:27017/shoppingCart";
+// const MONGODB_URI = "mongodb://127.0.0.1:27017/shoppingCart";
 // const MONGODB_URI =
 //   "mongodb+srv://Muzzammil:samsung123@cluster0.xsex6.mongodb.net/shop?retryWrites=true&w=majority";
 
@@ -40,24 +40,47 @@ app.use(
     store: store,
   })
 );
+// secret:"my secret" ==> This will used for signing the hash which secretly stores 
+// our ID in cookie.IN production secrect should be long string value.
 
-// resave : false ==> this meanse that the session will not be saved on every request that is done so on every response that is sent, but only if something changed in the session. This will obivously improve performance and so on.
+// resave : false ==> this meanse that the session will not be saved on every 
+// request that is done so on every response that is sent, but only if something 
+// changed in the session. This will obivously improve performance and so on.
 
-// saveUninitialized : false ==> This will also basically ensure that session gets saved for a request where it doesnot need to be saved because nothing was changed about it.
+// saveUninitialized : false ==> This will also basically ensure that session 
+// gets saved for a request where it does not need to be saved because nothing was changed about it.
 //  other parameters of session middleware like cookies :{maxAge or expireies etc}.
+// store : here is our session data will be stored.
+// app.use((req, res, next) => {
+//   User.findById("5ed522631d81712cbc01abff")
+//     .then((user) => {
+//       console.log(user, "user app.js 57");
+//       req.user = user;
+//       // req.session.user = user;
+//       console.log(req.user, "req.user");
+//       next();
+//     })
+//     .catch((err) => {
+//       console.log(err, "ERROR");
+//     });
+// });
+
 
 app.use((req, res, next) => {
-  User.findById("5fcc8e878c17f0224c8fba7d")
-    .then((user) => {
-      req.session.user = user;
-      console.log(req.session.user, "req.session.user");
+  // console.log("Req Session MIddleware")
+
+  if (!req.session.user) {
+    return next();
+  }
+
+  User.findById(req.session.user._id)
+    .then(user => {
+     
+      req.user = user;
       next();
     })
-    .catch((err) => {
-      console.log(err, "ERROR");
-    });
-});
-
+    .catch(err => console.log(err))
+})
 // app.use(userRoutes)
 app.use("/admin", adminRoutes);
 app.use(shopRoutes);
