@@ -93,19 +93,6 @@ app.use(errorController.get404);
 mongoose
   .connect(MONGODB_URI)
   .then((result) => {
-    User.findOne().then((user) => {
-      console.log(user, "USER");
-      if (!user) {
-        const newUser = new User({
-          username: "Kane",
-          email: "kane@gmail.com",
-          cart: {
-            items: [],
-          },
-        });
-        newUser.save();
-      }
-    });
     app.listen(3000);
     // console.log(result);
     console.log("connected");
