@@ -9,7 +9,6 @@ exports.getProducts = (req, res, next) => {
         prods: products,
         pageTitle: "All Products",
         path: "/products",
-        isAuthenticated: req.session.isLoggedIn,
         // isAuthenticated: req.isLoggedIn,
       });
     })
@@ -28,7 +27,7 @@ exports.getProduct = (req, res, next) => {
         pageTitle: product.title,
         path: "/products",
         // isAuthenticated: req.isLoggedIn,
-        isAuthenticated: req.session.isLoggedIn,
+        
       });
     })
     .catch((err) => console.log(err));
@@ -42,7 +41,6 @@ exports.getIndex = (req, res, next) => {
         pageTitle: "Shop",
         path: "/",
         // isAuthenticated: req.isLoggedIn,
-        isAuthenticated: req.session.isLoggedIn,
       });
     })
     .catch((err) => {
@@ -62,7 +60,6 @@ exports.getCart = (req, res, next) => {
         pageTitle: "Your Cart",
         products: products,
         // isAuthenticated: req.isLoggedIn,
-        isAuthenticated: req.session.isLoggedIn,
       });
     })
     .catch((err) => console.log(err));
@@ -117,7 +114,7 @@ exports.postOrders = (req, res, next) => {
         user: {
           // name: req.user.username,
           // userId: req.user,
-          name: req.user.username,
+          email: req.user.email,
           userId: req.user,
         },
         products: products,
@@ -149,7 +146,6 @@ exports.getOrders = (req, res, next) => {
       pageTitle: "Your Orders",
       orders: orders,
       // isAuthenticated: req.isLoggedIn,
-      isAuthenticated: req.session.isLoggedIn,
     });
   });
 };
@@ -159,6 +155,5 @@ exports.getCheckout = (req, res, next) => {
     path: "/checkout",
     pageTitle: "Checkout",
     // isAuthenticated: req.isLoggedIn,
-    isAuthenticated: req.session.isLoggedIn,
   });
 };
