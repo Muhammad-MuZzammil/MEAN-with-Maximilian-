@@ -10,6 +10,10 @@ const MongoDBStore = require("connect-mongodb-session")(session);
 const User = require("./models/user");
 const app = express();
 const csrf = require('csurf');
+const flash = require('connect-flash');
+
+
+
 
 const MONGODB_URI =
   "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop";
@@ -48,6 +52,7 @@ app.use(
 );
 
 app.use(csrfProtection);
+app.use(flash());
 // secret:"my secret" ==> This will used for signing the hash which secretly stores 
 // our ID in cookie.IN production secrect should be long string value.
 
