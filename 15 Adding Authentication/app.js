@@ -16,7 +16,8 @@ const flash = require('connect-flash');
 
 
 const MONGODB_URI =
-  "mongodb+srv://Muzzammil:samsung123@cluster0-xsex6.mongodb.net/shop";
+"mongodb://Muzzammil:samsung123@cluster0-shard-00-00.xsex6.mongodb.net:27017,cluster0-shard-00-01.xsex6.mongodb.net:27017,cluster0-shard-00-02.xsex6.mongodb.net:27017/test?replicaSet=Cluster0-shard-0&ssl=true&authSource=admin";
+  // "mongodb+srv://Muzzammil:samsung123@cluster0.xsex6.mongodb.net/shop";
 // const MONGODB_URI = "mongodb://localhost/shoppingCart";
 // const MONGODB_URI = "mongodb://127.0.0.1:27017/shoppingCart";
 // const MONGODB_URI =
@@ -110,7 +111,7 @@ app.use(errorController.get404);
 // });
 
 mongoose
-  .connect(MONGODB_URI)
+  .connect(MONGODB_URI,{ useNewUrlParser: true })
   .then((result) => {
     app.listen(3000);
     // console.log(result);

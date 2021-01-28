@@ -224,6 +224,21 @@ form {
   color: white;
 }
 
+.user-message{
+  margin:auto;
+  border:1px solid #4771fa;
+  width:90%;
+  padding: 0.5rem;
+  background: #b9c9ff;
+  text-align: center;
+  border-radius: 3px;
+}
+.user-message--error{
+  color:red;
+  background: rgba(255, 176, 176);
+  border-color:red; 
+}
+
 @media (min-width: 768px) {
   .main-header__nav {
     display: flex;
@@ -231,5 +246,9 @@ form {
 
   #side-menu-toggle {
     display: none;
+  }
+
+  .user-message{
+    width:30rem;
   }
 }

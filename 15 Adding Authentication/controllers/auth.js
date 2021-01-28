@@ -1,24 +1,52 @@
 
 const User = require("../models/user");
 const bcrypt = require('bcryptjs');
+const nodemailer = require("nodemailer");
+const sendGridTransport = require('nodemailer-sendgrid-transport');
+
+
+const transporter = nodemailer.createTransport(sendGridTransport({
+  auth: {
+
+    api_key: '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'
+  }
+}));
 
 exports.getLogin = (req, res, next) => {
+  let message = req.flash('error');
+  if (message.length > 0) {
+    message = message[0];
+  }
+  else {
+    message = null;
+  }
+  console.log(message)
+
   // console.log(req.get("Cookie").split("=")[1]);
   console.log(req.session.isLoggedIn, "auth js 3");
   // const isLoggedIn = req.get("Cookie").split("=")[1];
   res.render("auth/login", {
     path: "/login",
     pageTitle: "Login",
-    errorMessage:req.flash('error')
-    
+    errorMessage: message
+
   });
 };
 
 exports.getSignup = (req, res, next) => {
+  let message = req.flash('error');
+  if (message.length > 0) {
+    message = message[0];
+  }
+  else {
+    message = null;
+  }
+  console.log(message)
   res.render("auth/signup", {
     path: "/signup",
     pageTitle: "Signup",
-    isAuthenticated: false
+    isAuthenticated: false,
+    errorMessage: message
   });
 };
 
@@ -29,34 +57,35 @@ exports.postLogin = (req, res, next) => {
   User.findOne({ email: email })
     .then(user => {
       if (!user) {
-        req.flash('error','Invalid email and password')
-       return res.redirect('/login')
+        req.flash('error', 'Invalid email and password')
+        return res.redirect('/login')
       }
       return bcrypt.compare(password, user.password)
-      .then(doMatach =>{
-        if(doMatach){
-          console.log(user)
-          req.session.isLoggedIn = true; // seesion
-          req.session.user = user;
-         return req.session.save((err) => { // you normally don't need save method but you need to do that 
-            // when you need to be sure that your session was created before you continue because here
-            //  you can pass function that will be called once you are done saving the session
-            // Normally you dont need to call that but you need to call it if you need that guarantee
-            // which typically is the case when you do redirect for example because in such scenario 
-            //  the redirect will be fired independent from the session being saved. And therefore 
-            // the redirect might be finished and the new page might be rendered befire your session
-            //  was updated on the server and in the database.  
-            console.log(err);
-            res.redirect("/")
-          })
-        }
-        res.redirect('/login')
-      })
-      .catch(err => {
-        console.log(err);
-        res.redirect('/login')
-      })
-     
+        .then(doMatach => {
+          if (doMatach) {
+            console.log(user)
+            req.session.isLoggedIn = true; // seesion
+            req.session.user = user;
+            return req.session.save((err) => { // you normally don't need save method but you need to do that 
+              // when you need to be sure that your session was created before you continue because here
+              //  you can pass function that will be called once you are done saving the session
+              // Normally you dont need to call that but you need to call it if you need that guarantee
+              // which typically is the case when you do redirect for example because in such scenario 
+              //  the redirect will be fired independent from the session being saved. And therefore 
+              // the redirect might be finished and the new page might be rendered befire your session
+              //  was updated on the server and in the database.  
+              console.log(err);
+              res.redirect("/")
+            })
+          }
+          req.flash('error', 'Invalid email and password')
+          res.redirect('/login')
+        })
+        .catch(err => {
+          console.log(err);
+          res.redirect('/login')
+        })
+
     })
     .catch(err => console.log(err))
   // res.setHeader("Set-Cookie", "loggedIn=true"); //cookie without session
@@ -71,6 +100,7 @@ exports.postSignup = (req, res, next) => {
   User.findOne({ email: email })
     .then(userDOc => {
       if (userDOc) {
+        req.flash('error', 'E-Mail exists already, please pick a different one.')
         return res.redirect("/signup")
       }
       return bcrypt.hash(password, 8)
@@ -85,7 +115,14 @@ exports.postSignup = (req, res, next) => {
         .then(result => {
           console.log(result);
           res.redirect("/login")
-        });
+          return transporter.sendMail({
+            to: email,
+            from: 'muhammadmuzzammil121@gmail.com',
+            subject: 'Signup Succeeded!',
+            html: '<h1>You successfully signed up!</h1>'
+          })
+        })
+        .catch(err => console.log(err));
     })
     .catch(err => console.log(err))
 };
