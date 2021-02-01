@@ -59,6 +59,8 @@ exports.getEditProduct = (req, res, next) => {
 };
 
 exports.postEditProduct = (req, res, next) => {
+
+  
   const prodId = req.body.productId;
   const updatedTitle = req.body.title;
   const updatedImageUrl = req.body.imageUrl;
@@ -67,6 +69,7 @@ exports.postEditProduct = (req, res, next) => {
 
   Product.findById(prodId)
     .then((product) => {
+      if(product.userId)
       (product.title = updatedTitle),
         (product.price = updatedPrice),
         (product.imageUrl = updatedImageUrl),
@@ -106,7 +109,7 @@ exports.postEditProduct = (req, res, next) => {
 };
 
 exports.getProducts = (req, res, next) => {
-  Product.find()
+  Product.find({userId:req.user._id})
     // .select("title price ")
     // .populate("userId",'username')
     .then((products) => {
