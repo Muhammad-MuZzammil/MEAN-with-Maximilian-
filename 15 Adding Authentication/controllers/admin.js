@@ -59,8 +59,6 @@ exports.getEditProduct = (req, res, next) => {
 };
 
 exports.postEditProduct = (req, res, next) => {
-
-  
   const prodId = req.body.productId;
   const updatedTitle = req.body.title;
   const updatedImageUrl = req.body.imageUrl;
@@ -69,17 +67,20 @@ exports.postEditProduct = (req, res, next) => {
 
   Product.findById(prodId)
     .then((product) => {
-      if(product.userId)
+      if(product.userId.toString() !== req.user._id.toString()){
+        return res.redirect("/")
+      }
       (product.title = updatedTitle),
         (product.price = updatedPrice),
         (product.imageUrl = updatedImageUrl),
         (product.description = updatedDesc);
-      return product.save();
+        return product.save()
+      .then((result) => {
+        console.log(result);
+        res.redirect("/admin/products");
+      });
     })
-    .then((result) => {
-      console.log(result);
-      res.redirect("/admin/products");
-    })
+    
     .catch((err) => console.log(err));
 
   // alternate way to update data
@@ -128,8 +129,9 @@ exports.getProducts = (req, res, next) => {
 
 exports.postDeleteProduct = (req, res, next) => {
   const prodId = req.body.productId;
-  Product.findByIdAndRemove(prodId)
-    .then((result) => {
+  // Product.findByIdAndRemove(prodId)
+  Product.deleteOne({_id:prodId, userId:req.user._id})
+  .then((result) => {
       console.log(result);
       res.redirect("/admin/products");
     })
