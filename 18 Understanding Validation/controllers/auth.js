@@ -3,7 +3,7 @@ const User = require("../models/user");
 const bcrypt = require('bcryptjs');
 const nodemailer = require("nodemailer");
 const sendGridTransport = require('nodemailer-sendgrid-transport');
-
+const { validationResult } = require('express-validator/check')
 
 const transporter = nodemailer.createTransport(sendGridTransport({
   auth: {
@@ -60,7 +60,7 @@ exports.postLogin = (req, res, next) => {
         req.flash('error', 'Invalid email and password')
         return res.redirect('/login')
       }
-      return bcrypt.compare(password, user.password)
+       bcrypt.compare(password, user.password)
         .then(doMatach => {
           if (doMatach) {
             console.log(user)
@@ -96,15 +96,29 @@ exports.postLogin = (req, res, next) => {
 exports.postSignup = (req, res, next) => {
   const email = req.body.email;
   let password = req.body.password;
-  // const confirmPassword = req.body.confirmPassword;
+  const confirmPassword = req.body.confirmPassword;
+  const error = validationResult(req);
+// 422 status => validation failed
+  if(!error.isEmpty()){
+    console.log(error.array())
+    return res.status(422).render("auth/signup", {
+      path: "/signup",
+      pageTitle: "Signup",
+      isAuthenticated: false,
+      errorMessage: error.array()
+    });
+  }
+
+
   User.findOne({ email: email })
     .then(userDOc => {
       if (userDOc) {
         req.flash('error', 'E-Mail exists already, please pick a different one.')
         return res.redirect("/signup")
       }
-      return bcrypt.hash(password, 8)
-        .then(hashedPassword => {
+      return bcrypt
+      .hash(password, 8)
+      .then(hashedPassword => {
           const user = new User({
             email: email,
             password: hashedPassword,
@@ -122,9 +136,13 @@ exports.postSignup = (req, res, next) => {
             html: '<h1>You successfully signed up!</h1>'
           })
         })
-        .catch(err => console.log(err));
+        .catch(err => {
+          console.log(err)
+        });
     })
-    .catch(err => console.log(err))
+    .catch(err => {
+      console.log(err)
+    });
 };
 
 
