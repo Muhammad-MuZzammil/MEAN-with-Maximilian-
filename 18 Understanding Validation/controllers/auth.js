@@ -28,7 +28,9 @@ exports.getLogin = (req, res, next) => {
   res.render("auth/login", {
     path: "/login",
     pageTitle: "Login",
-    errorMessage: message
+    errorMessage: message,
+    oldInput:{email:'',password:''},
+    validationErrors:[]
 
   });
 };
@@ -46,7 +48,12 @@ exports.getSignup = (req, res, next) => {
     path: "/signup",
     pageTitle: "Signup",
     isAuthenticated: false,
-    errorMessage: message
+    errorMessage: message,
+    oldInput: {
+      email: '', password: '',
+      confirmPassword: ''
+    },
+    validationErrors: []
   });
 };
 
@@ -54,13 +61,27 @@ exports.postLogin = (req, res, next) => {
   // console.log("AUTH POST LOGIN")
   const email = req.body.email;
   const password = req.body.password;
+
+  const errors = validationResult(req);
+console.log(errors.array())
+  if (!errors.isEmpty()) {
+    return res.status(422).render('auth/login', {
+      path: '/login',
+      pageTitle: 'Login',
+      errorMessage: errors.array()[0].msg,
+      oldInput:{email:email,password:password},
+    validationErrors:errors.array()
+
+    })
+  }
+
   User.findOne({ email: email })
     .then(user => {
       if (!user) {
         req.flash('error', 'Invalid email and password')
         return res.redirect('/login')
       }
-       bcrypt.compare(password, user.password)
+      bcrypt.compare(password, user.password)
         .then(doMatach => {
           if (doMatach) {
             console.log(user)
@@ -97,52 +118,44 @@ exports.postSignup = (req, res, next) => {
   const email = req.body.email;
   let password = req.body.password;
   const confirmPassword = req.body.confirmPassword;
-  const error = validationResult(req);
-// 422 status => validation failed
-  if(!error.isEmpty()){
-    console.log(error.array())
+  const errors = validationResult(req);
+  // 422 status => validation failed
+  if (!errors.isEmpty()) {
+    console.log(errors.array())
+    
+    errors.array().find(e=> console.log(e.param))
     return res.status(422).render("auth/signup", {
       path: "/signup",
       pageTitle: "Signup",
       isAuthenticated: false,
-      errorMessage: error.array()
+      errorMessage: errors.array()[0].msg,
+      oldInput: { email: email, password: password, confirmPassword: confirmPassword },
+      validationErrors: errors.array()
     });
   }
-
-
-  User.findOne({ email: email })
-    .then(userDOc => {
-      if (userDOc) {
-        req.flash('error', 'E-Mail exists already, please pick a different one.')
-        return res.redirect("/signup")
-      }
-      return bcrypt
-      .hash(password, 8)
-      .then(hashedPassword => {
-          const user = new User({
-            email: email,
-            password: hashedPassword,
-            cart: { items: [] }
-          })
-          return user.save();
-        })
-        .then(result => {
-          console.log(result);
-          res.redirect("/login")
-          return transporter.sendMail({
-            to: email,
-            from: 'muhammadmuzzammil121@gmail.com',
-            subject: 'Signup Succeeded!',
-            html: '<h1>You successfully signed up!</h1>'
-          })
-        })
-        .catch(err => {
-          console.log(err)
-        });
+  bcrypt
+    .hash(password, 8)
+    .then(hashedPassword => {
+      const user = new User({
+        email: email,
+        password: hashedPassword,
+        cart: { items: [] }
+      })
+      return user.save();
+    })
+    .then(result => {
+      console.log(result);
+      res.redirect("/login")
+      return transporter.sendMail({
+        to: email,
+        from: 'muhammadmuzzammil121@gmail.com',
+        subject: 'Signup Succeeded!',
+        html: '<h1>You successfully signed up!</h1>'
+      })
     })
     .catch(err => {
       console.log(err)
-    });
+    })
 };
 
 
