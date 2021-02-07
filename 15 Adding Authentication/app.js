@@ -28,7 +28,8 @@ const store = new MongoDBStore({
   collection: "sessions",
 });
 
-const csrfProtection = csrf();
+const csrfProtection = csrf(); // cross site request forgery is the process which can prevent
+//to manipulate sessions.
 
 
 app.set("view engine", "ejs");
@@ -88,7 +89,8 @@ app.use((req, res, next) => {
   }
 
   User.findById(req.session.user._id)
-    .then(user => {
+    .then(user => { // get current user object from session and assign property in req
+      // like req.user = user access all over application.
 
       req.user = user;
       next();
@@ -96,7 +98,7 @@ app.use((req, res, next) => {
     .catch(err => console.log(err))
 })
 
-app.use((req, res, next) => {
+app.use((req, res, next) => { // locals is the global object which can be access all ejs files.
   res.locals.isAuthenticated = req.session.isLoggedIn;
   res.locals.csrfToken = req.csrfToken();
   next();
