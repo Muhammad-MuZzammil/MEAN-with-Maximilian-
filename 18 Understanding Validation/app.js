@@ -9,8 +9,8 @@ const session = require("express-session");
 const MongoDBStore = require("connect-mongodb-session")(session);
 const User = require("./models/user");
 const app = express();
-const csrf = require('csurf');
-const flash = require('connect-flash');
+const csrf = require('csurf'); // combine with every os req secure sessions and protect from fishing attacks or broot force attack
+const flash = require('connect-flash'); //to show error on screen used for validation.
 
 
 
@@ -95,7 +95,7 @@ app.use((req, res, next) => {
     })
     .catch(err => console.log(err))
 })
-
+// locals used for global object which can be available on any ejs file.
 app.use((req, res, next) => {
   res.locals.isAuthenticated = req.session.isLoggedIn;
   res.locals.csrfToken = req.csrfToken();

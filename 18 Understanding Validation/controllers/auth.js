@@ -1,13 +1,13 @@
-const crypto = require('crypto');
+const crypto = require('crypto'); //here is used for to generate a random bytes used for reset password tokens
 const User = require("../models/user");
-const bcrypt = require('bcryptjs');
-const nodemailer = require("nodemailer");
-const sendGridTransport = require('nodemailer-sendgrid-transport');
-const { validationResult } = require('express-validator/check')
+const bcrypt = require('bcryptjs'); // here is used for compare and hash passwords
+const nodemailer = require("nodemailer"); // here is used for mailing 
+const sendGridTransport = require('nodemailer-sendgrid-transport'); // here is used for mailing 
+const { validationResult } = require('express-validator/check') //used for error validations i.e store validation errors
 
 const transporter = nodemailer.createTransport(sendGridTransport({
   auth: {
-
+// generate api_key from https://app.sendgrid.com
     api_key: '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'
   }
 }));
@@ -78,8 +78,15 @@ console.log(errors.array())
   User.findOne({ email: email })
     .then(user => {
       if (!user) {
-        req.flash('error', 'Invalid email and password')
-        return res.redirect('/login')
+        return res.status(422).render('auth/login', {
+          path: '/login',
+          pageTitle: 'Login',
+          errorMessage: 'Invalid email and password',
+          oldInput:{email:email,password:password},
+        validationErrors:[{param:'email',param:'password'}],
+        // validationErrors:[]
+    
+        })
       }
       bcrypt.compare(password, user.password)
         .then(doMatach => {
@@ -99,8 +106,14 @@ console.log(errors.array())
               res.redirect("/")
             })
           }
-          req.flash('error', 'Invalid email and password')
-          res.redirect('/login')
+          return res.status(422).render('auth/login', {
+            path: '/login',
+            pageTitle: 'Login',
+            errorMessage: 'Invalid email and password',
+            oldInput:{email:email,password:password},
+          validationErrors:[]
+      
+          })
         })
         .catch(err => {
           console.log(err);
