@@ -16,8 +16,8 @@ const flash = require('connect-flash'); //to show error on screen used for valid
 
 
 const MONGODB_URI =
-"mongodb://Muzzammil:samsung123@cluster0-shard-00-00.xsex6.mongodb.net:27017,cluster0-shard-00-01.xsex6.mongodb.net:27017,cluster0-shard-00-02.xsex6.mongodb.net:27017/shop?replicaSet=Cluster0-shard-0&ssl=true&authSource=admin";
-  // "mongodb+srv://Muzzammil:samsung123@cluster0.xsex6.mongodb.net/shop";
+  "mongodb://Muzzammil:samsung123@cluster0-shard-00-00.xsex6.mongodb.net:27017,cluster0-shard-00-01.xsex6.mongodb.net:27017,cluster0-shard-00-02.xsex6.mongodb.net:27017/shop?replicaSet=Cluster0-shard-0&ssl=true&authSource=admin";
+// "mongodb+srv://Muzzammil:samsung123@cluster0.xsex6.mongodb.net/shop";
 // const MONGODB_URI = "mongodb://localhost/shoppingCart";
 // const MONGODB_URI = "mongodb://127.0.0.1:27017/shoppingCart";
 // const MONGODB_URI =
@@ -89,11 +89,26 @@ app.use((req, res, next) => {
 
   User.findById(req.session.user._id)
     .then(user => {
-
+      if (!user) {
+        return next();
+      }
       req.user = user;
       next();
     })
-    .catch(err => console.log(err))
+    .catch(err => {
+      // console.log(err)
+      //Error handling: handling errors with throw new Error in catch block 
+      // is good thing because this ensures that we can continue with code 
+      //that we can handle gracefully 
+      // In node express application we could send the error response here which
+      //renders a valid page without crashing everything but which informs the user 
+      // that something bad happened and in the end the express validator package
+      //does for us with out "thrown an error, when the throw error in the end 
+      // express validator cathces and then just add it to its error  array
+      // and allow us to read that list of errors it caught so that is what 
+      //happened behind the scene."
+      throw new Error(err) //
+    })
 })
 // locals used for global object which can be available on any ejs file.
 app.use((req, res, next) => {
@@ -111,7 +126,7 @@ app.use(errorController.get404);
 // });
 
 mongoose
-  .connect(MONGODB_URI,{ useNewUrlParser: true })
+  .connect(MONGODB_URI, { useNewUrlParser: true })
   .then((result) => {
     app.listen(3000);
     // console.log(result);
