@@ -1,0 +1,61 @@
+<div class="container-fluid">
+  <dx-popup #lookupPopUp [title]="lookupTitle" [showTitle]="true" [width]="lookupWidth" [height]="lookupHeight"
+    [showTitle]="true" [resizeEnabled]="true" [title]="transTitle" (onHiding)="hidePopup($event)"
+    (onHidden)="afterhidePopup(e)" [dragEnabled]="true" [closeOnOutsideClick]="true" [visible]="showLookup">
+
+    <dx-data-grid [hidden]="!showGrid" #dxDataList corrCurrencyDirective precision="2" [inputValue]="this.gridListDS"
+      [name]="directiveValues" [dataSource]="gridDetailList" [twoWayBindingEnabled]="true" [rowAlternationEnabled]="true"
+      [showColumnLines]="true" [showRowLines]="true" [showBorders]="true" [columnHidingEnabled]="false"
+      [remoteOperations]="false" [allowColumnReordering]="true" [allowColumnResizing]="true"
+      (onCellClick)="loadDetail($event)" [disabled]="isgridDisabled">
+
+      <dxo-selection mode="single"></dxo-selection>
+      <dxi-column caption="Counter Party Name" dataField="cpName" cellTemplate="codeDataTemplate"> </dxi-column>
+      <dxi-column dataField="agrmntName" alignment="left" caption="Facility Agreement Name"
+        cellTemplate="codeDataTemplate2"></dxi-column>
+      <dxi-column dataField="distPcnt" caption="% Distributed" cellTemplate="distPercentage"
+        cellTemplate="percentDistributeTemplate"></dxi-column>
+      <dxi-column dataField="amount" alignment="right" caption="Distributed Amount" cellTemplate="amountCcyCode">
+      </dxi-column>
+      <dxi-column dataField="amountCv" alignment="right" caption="Countervalue [{{this.ccyName}}]"></dxi-column>
+      <dxi-column dataField="coverType" caption="Risk Cover"></dxi-column>
+      <dxi-column dataField="distType" width="60" caption="Type"></dxi-column>
+      <dxi-column dataField="isFunded" width="50" caption="U/F"></dxi-column>
+      <dxi-column dataField="secStatusDescr" caption="Status"></dxi-column>
+
+      <div *dxTemplate="let cell of 'codeDataTemplate'">
+        <div> <a style="cursor: pointer;color: blue;"> {{cell.text}} </a> </div>
+      </div>
+      <div *dxTemplate="let cell of 'amountCcyCode'">
+        {{cell.data.amount}} [{{this.ccyName}}]
+      </div>
+      <div *dxTemplate="let cell of 'distPercentage'">
+        {{cell.data.amount}} %
+      </div>
+
+      <div *dxTemplate="let cell of 'codeDataTemplate2'">
+        <div [class]="getClass(cell.text)">
+          {{DisplayNA(cell.text)}}</div>
+      </div>
+
+      <div *dxTemplate="let cell of 'percentDistributeTemplate'">
+        {{currencyDirectiveFunctions.localizeAmount(cell.text,10)}}
+      </div>
+
+      <dxi-sort-by-group-summary-info summaryItem="count"></dxi-sort-by-group-summary-info>
+
+      <dxo-scrolling mode="standard">
+      </dxo-scrolling>
+
+    </dx-data-grid>
+
+    <dx-tab-panel *ngIf="showDetail" #tabPanel [selectedIndex]="0" [loop]="false" [animationEnabled]="true" [swipeEnabled]="false"
+      (onTitleClick)="tabClick($event)">
+      <dxi-item title="1. Detail">
+        <corr-distribtion-amendment-detail></corr-distribtion-amendment-detail>
+      </dxi-item>
+
+    </dx-tab-panel>
+
+  </dx-popup>
+</div>

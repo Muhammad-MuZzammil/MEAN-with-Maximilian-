@@ -1,0 +1,125 @@
+<div class="container-fluid">
+  <dx-popup #lookupPopUp [width]="1300" [height]="600" [resizeEnabled]="true" [showTitle]="true" [title]='lookupTitle'
+    [dragEnabled]="true" [closeOnOutsideClick]="true" (onHiding)="closePopupReservedLimit($event)"
+    [(visible)]="ReservedLookupVisible">
+    <div *dxTemplate="let data of 'content'">
+        <div>
+                <div class='d-flex flex-row-reverse' style="padding-bottom:15px; padding-right: 15px;">
+                        <input type="button" class='Button' value="{{corrLocalize('closeWindow')}}" (click)="closePopupReservedLimit()" />
+                </div>
+            <dx-data-grid #dxResrlmt  [height]="400" [dataSource]="reservedLimitDS"
+              [twoWayBindingEnabled]="false" [rowAlternationEnabled]="true"
+              [showColumnLines]="true" [showRowLines]="true" [showBorders]="true"
+              [columnHidingEnabled]="true"
+              [remoteOperations]="false" [allowColumnReordering]="true"
+              [allowColumnResizing]="true" [rowAlternationEnabled]="true"
+              (onRowClick)="setRadioButtons($event)"
+              
+           
+              >
+              <dxo-filter-row [visible]="false" [applyFilter]="'auto'"></dxo-filter-row>
+              <dxo-header-filter [visible]="false"></dxo-header-filter>
+              
+              <dxo-group-panel [visible]="false"></dxo-group-panel>
+              <dxo-grouping [autoExpandAll]="true" [allowCollapsing]="false"></dxo-grouping>
+              <dxo-selection mode="single"></dxo-selection>
+
+
+              <dxi-column [allowEditing]="false" [allowSorting]="false" dataField="selected" cellTemplate="radioselectCellTemplate" width="30px"></dxi-column>
+              <div *dxTemplate="let data of 'radioselectCellTemplate'">
+               
+                <!-- <input type="radio" value="data.data.selected" (click)="radioValue(data.data.selected)"/> -->
+                <dx-radio-group [value]="data.data.selected " valueExpr="sysSeq"
+                      [items]="[{sysSeq:1}]">
+                  </dx-radio-group>
+              
+              </div>
+
+              <dxi-column dataField="actorDescrGroup" dataType="string" groupIndex="0" groupCellTemplate="selectCellTemplate1" [autoExpandGroup]="true"></dxi-column>
+                <div *dxTemplate="let row of 'selectCellTemplate1'">
+                  {{row.text}}
+                </div> 
+                
+              <dxi-column dataField="actorDescrHead" dataType="string" groupIndex="1" groupCellTemplate="selectCellTemplate2" [autoExpandGroup]="true"></dxi-column>
+                <div *dxTemplate="let data of 'selectCellTemplate2'">
+                    <div class="col-xs-1 col-sm-1 col-md-1" style="padding-left: 0; padding-right: 0; width: 37px ">
+                    
+                <!-- <input type="radio" value="data.data.selected" (click)="radioValue(data.data.selected)"/> -->
+
+                <dx-radio-group [value]="onRowPrepared(data)"  valueExpr="sysSeq"
+                [items]="[{sysSeq:1}]">
+            </dx-radio-group>
+        
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-11">
+                        {{data.text}}
+                    </div>
+                
+                </div>
+
+                
+                  
+                <dxi-column dataField="resrvType"  [caption]="corrLocalize('Type')" dataType="string" [width]="100"></dxi-column>
+                <dxi-column dataField="limitName"  [caption]="corrLocalize('AppLmt')" dataType="string" [width]="100"></dxi-column>
+                
+                <dxi-column [caption]="systemBaseCurrency" alignment="center">
+
+               
+                <dxi-column dataField="allocAmtCv" alignment="right" [caption]="corrLocalize('reservedAllocated')" dataType="string"></dxi-column>
+                <dxi-column dataField="blockAmtCv" alignment="right" [caption]="corrLocalize('Blocked')" dataType="string"></dxi-column>
+                <dxi-column dataField="utilizedAmtCV" alignment="right" [caption]="corrLocalize('Utilized')" dataType="string"></dxi-column>
+                <dxi-column dataField="availableReservedAmt" alignment="right" [caption]="corrLocalize('available')" dataType="string"></dxi-column>
+
+                </dxi-column>
+
+                <dxi-column dataField="expiryDate"  [caption]="corrLocalize('expiryDate')" dataType="string" [width]="100"></dxi-column>
+                <dxi-column dataField="restrictions" [caption]="corrLocalize('purposeRestrictions')" dataType="string"></dxi-column>
+
+                <!-- <dxi-column [allowEditing]="false" [allowSorting]="false"
+                                        cellTemplate="selectCellTemplate" 
+                                        width="50px"></dxi-column>
+
+                                    <div *dxTemplate="let data of 'selectHeaderCellTemplate'">
+                                      
+                                    </div>
+                                    <div *dxTemplate="let data of 'selectCellTemplate'">
+                                        <dx-radio-group [value]="data.data.selected ? 1 : null"  valueExpr="sysSeq"
+                                            [items]="[{sysSeq:1}]">
+                                        </dx-radio-group>
+                                    </div>
+
+
+
+                                    <dxi-column dataField="cuCode" caption="{{corrLocalize('controllingUnitCode')}}"
+                                        dataType="string" cellTemplate="codeDataTemplate">
+                                    </dxi-column>
+                                    <div *dxTemplate="let cell of 'codeDataTemplate'">
+                                        <div style="color:blue">
+                                            {{cell.text}}</div>
+                                    </div>
+
+                                    <dxi-column dataField="cuName" caption="{{corrLocalize('controllingUnitName')}}"
+                                        dataType="string"></dxi-column> -->
+                                    
+
+
+                                    <dxo-scrolling mode="infinite">
+                                        <!-- or "virtual" | "infinite" -->
+                                    </dxo-scrolling>
+
+                                    <dxo-group-panel [visible]="false">
+                                        <!-- or "auto" -->
+                                    </dxo-group-panel>
+                                </dx-data-grid>
+
+                                <div class='d-flex flex-row-reverse' style="padding-bottom:15px; padding-right: 15px;">
+                                        <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="closePopupReservedLimit()" />
+                                        <input type="button" class='Button' value="{{corrLocalize('proceed')}}" (click)="proceedFromRsrvdLmt()" />
+                                </div>
+
+        </div>
+          
+    </div>
+  </dx-popup>
+</div>
+

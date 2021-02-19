@@ -1,6 +1,6 @@
 const { validationResult } = require('express-validator/check')
 const Product = require("../models/product");
-
+const mongoose = require('mongoose')
 
 exports.getAddProduct = (req, res, next) => {
   res.render("admin/edit-product", {
@@ -14,6 +14,7 @@ exports.getAddProduct = (req, res, next) => {
 };
 
 exports.postAddProduct = (req, res, next) => {
+  
   const title = req.body.title;
   const price = req.body.price;
   const imageUrl = req.body.imageUrl;
@@ -39,6 +40,7 @@ exports.postAddProduct = (req, res, next) => {
   }
 
   const product = new Product({
+    // _id : new mongoose.Types.ObjectId('6017a45720bc0d2e8e43e0e6'),
     title: title,
     price: price,
     imageUrl: imageUrl,
@@ -56,7 +58,26 @@ exports.postAddProduct = (req, res, next) => {
 
       res.redirect("/admin/products");
     })
-    .catch((err) => console.log(err));
+    .catch((err) => {
+      // return res.status(500).render("admin/edit-product", { // different types of error handling (1) 
+      //   pageTitle: "Add Product",
+      //   path: "/admin/add-product",
+      //   editing: false,
+      //   hasError: true,
+      //   product: {
+      //     title: title,
+      //     imageUrl: imageUrl,
+      //     price: price,
+      //     description: description
+      //   },
+      //   errorMessage: 'Database Operation failed, please try again',
+      //   validationErrors:[]
+      // });
+      // res.redirect('/500'); (2)
+      const error = new Error(err); //(3)
+      error.httpstatusCode = 500
+      return next(error)
+    });
 };
 
 exports.getEditProduct = (req, res, next) => {
@@ -83,6 +104,9 @@ exports.getEditProduct = (req, res, next) => {
     })
     .catch((err) => {
       console.log(err);
+      const error = new Error(err); 
+      error.httpstatusCode = 500
+      return next(error)
     });
 };
 
@@ -127,7 +151,12 @@ exports.postEditProduct = (req, res, next) => {
       console.log(result);
       res.redirect("/admin/products");
     })
-    .catch((err) => console.log(err));
+    .catch((err) => {
+      console.log(err)
+      const error = new Error(err); 
+      error.httpstatusCode = 500
+      return next(error)
+    });
 
   // alternate way to update data
   // Product.findByIdAndUpdate(prodId, {
@@ -170,6 +199,9 @@ exports.getProducts = (req, res, next) => {
     })
     .catch((err) => {
       console.log(err);
+      const error = new Error(err); 
+      error.httpstatusCode = 500
+      return next(error)
     });
 };
 
@@ -180,5 +212,10 @@ exports.postDeleteProduct = (req, res, next) => {
       console.log(result);
       res.redirect("/admin/products");
     })
-    .catch((err) => console.log(err));
+    .catch((err) =>{
+      console.log(err)
+      const error = new Error(err); 
+      error.httpstatusCode = 500
+      return next(error)
+    })
 };

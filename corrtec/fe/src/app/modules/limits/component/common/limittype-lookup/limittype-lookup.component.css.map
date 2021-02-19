@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "",
+    "sources": [
+        "limittype-lookup.component.scss"
+    ],
+    "names": [],
+    "file": "limittype-lookup.component.css"
+}

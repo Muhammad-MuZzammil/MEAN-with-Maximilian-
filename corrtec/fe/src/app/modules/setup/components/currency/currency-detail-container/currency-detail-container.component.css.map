@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "",
+    "sources": [
+        "currency-detail-container.component.scss"
+    ],
+    "names": [],
+    "file": "currency-detail-container.component.css"
+}

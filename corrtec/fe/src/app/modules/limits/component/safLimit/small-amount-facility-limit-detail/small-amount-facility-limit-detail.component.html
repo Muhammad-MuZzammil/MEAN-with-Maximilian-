@@ -1,0 +1,409 @@
+<div class="container-fluid">
+  <div class="row justify-content-between">
+    <!-- Container's Row-1 div-->
+    <div class="col-xs-12 col-sm-6 col-md-4">
+      <div id='subTab0' name='subTab' class='SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+    </div>
+    <div id='divActionNav' class="col-xs-12 col-sm-6 col-md-8">
+      <div [hidden]="gIsNew">
+        <div class='d-flex flex-row-reverse'>
+          <corr-detail-navigation [datasource]="'lsGridDS'" (loadDetail)="getDetail()">
+          </corr-detail-navigation>
+          <!-- <input type="button" class='Button' value="{{corrLocalize('go')}}" (click)="goSelectedAction()" /> -->
+          <dx-select-box displayExpr="action" valueExpr="prvValue" placeholder="Actions..." [showClearButton]="false"
+            width="120px" [dataSource]="actionList" class="form-control" (onItemClick)="onSubmit($event)">
+          </dx-select-box>
+        </div>
+      </div>
+      <div [hidden]="!gIsNew">
+        <div class='d-flex flex-row-reverse'>
+          <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+          <input type="button" form="ngForm" class='Button' value="{{corrLocalize('save')}}"
+            (click)="detailForm.ngSubmit.emit('save')" />
+        </div>
+      </div>
+      <!-- [disabled]="!detailForm.form.valid" -->
+    </div>
+  </div> <!-- Container's Row-1 div-->
+
+  <div class="row">
+    <!-- Container's Row-2 div-->
+
+    <div class="container-fluid" style="height: 67vh; overflow-y: auto; overflow-x: hidden;">
+      <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+
+        <div class="row">
+          <div class="col-sm-12  ct-with-icon"
+            style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+            <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+            <span
+              class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+          </div>
+        </div>
+
+
+        <div>
+
+          <div class="row">
+
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('sysGenId')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+              <input type="text" readonly=true class="form-control-plaintext" formControlName="sysSeq" />
+            </div>
+            <div class="col-xs-24 col-sm-12 col-md-6"></div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3" >
+              {{corrLocalize('groupLegalEntity')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="isGlobalAdmin">
+              <div class="row">
+                <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+
+                  <dx-autocomplete #leName id="dxAutoCompleteleName" placeholder="Type to search"
+                    searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                    valueExpr="leName" [(value)]="gDetailDS.leName"
+                    (onItemClick)="itemClick($event,'leLookup',lookupControlsMAp)"
+                    (change)="clearLookupData('leLookup',lookupControlsMAp)"
+                    [elementAttr]="{ id: 'dxAutoCompleteCustCode', class: 'form-control' }"
+                    [ngClass]="{ 'is-invalid': submitted && f.leName.errors }" [showClearButton]="true"
+                    (input)="showAutolookup('le',leName)" formControlName="leName">
+                    <div *dxTemplate="let item of 'item'">
+                      <span>{{item.leName}} ({{item.leName}})</span>
+                    </div>
+
+                  </dx-autocomplete>
+                  <div *ngIf="submitted && f.leName.errors" id="divleName" class="invalid-feedback">
+                    <div *ngIf="f.leName.errors.required">{{corrLocalize('groupLegalEntityRequired')}}</div>
+                    </div>
+                </div>
+
+                <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="isGlobalAdmin">
+                  <dx-button  icon="search" (click)="ShowLookupLegalEntity('leLookup')">
+                  </dx-button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="!isGlobalAdmin">
+              <input formControlName="leName" type="text" class="form-control"
+                  [ngClass]="{ 'is-invalid': submitted && f.leName.errors }"
+                  placeholder="{{corrLocalize('enterApplicantName')}}" maxLength="'70'"
+                  valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="50%"  /> 
+                  <div *ngIf="submitted && f.leName.errors" id="divleName" class="invalid-feedback">
+                    <div *ngIf="f.leName.errors.required">{{corrLocalize('groupLegalEntityRequired')}}</div>
+                    </div>
+
+          </div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+            {{ corrLocalize('status') }}
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+            <input type="text" id="txtStatusDescrHeader" readonly formControlName="statusDescr"
+              class="form-control-plaintext" />
+          </div>
+          
+            <div class="col-xs-12 col-sm-6 col-md-3" >
+              {{corrLocalize('smallAmountFacilityCurrency')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3 " >
+              <div class="row">
+                <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+
+                  <dx-autocomplete #ccyCode id="dxAutoCompleteccyCode" placeholder="Type to search"
+                    searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                    valueExpr="ccyName" [(value)]="gDetailDS.ccyCode"
+                    (onItemClick)="itemClick($event,'ccyLookup',lookupControlsMAp)"
+                    (change)="clearLookupData('ccyLookup',lookupControlsMAp)"
+                    [elementAttr]="{ id: 'dxAutoCompleteCustCode', class: 'form-control' }"
+                    [ngClass]="{ 'is-invalid': submitted && f.ccyCode.errors }" [showClearButton]="true"
+                    (input)="showAutolookup('ccy',ccyCode)" formControlName="ccyCode">
+                    <div *dxTemplate="let item of 'item'">
+                      <span>{{item.ccyCode}} ({{item.ccyName}})</span>
+                    </div>
+
+                  </dx-autocomplete>
+                  
+                  <div *ngIf="submitted && f.ccyCode.errors" id="divccyCode" class="invalid-feedback">
+                    <div *ngIf="f.ccyCode.errors.required">{{corrLocalize('smallAmountFacilityCurrencyRequired')}}</div>
+                    </div>
+                </div>
+
+                <div class="col-xs-2 col-sm-2 col-md-2 lookup-button">
+                  <dx-button  icon="search" (click)="ShowLookupccy('ccyLookup')">
+                  </dx-button>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-xs-24 col-sm-12 col-md-6"></div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('allocatedAmount') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #allocAmount corrCurrencyDirective precision="2" [inputValue]="allocAmount.value"
+                    id="txtallocAmount"  formControlName="allocAmount"
+                    (change)="
+                      counterValueCalc(
+                        $event.target.attributes['formcontrolname'].nodeValue
+                      )
+                    "  class="form-control-right"  [ngClass]="{ 'is-invalid': submitted && f.allocAmount.errors }" /> 
+                    <div *ngIf="submitted && f.allocAmount.errors" id="divallocAmount" class="invalid-feedback">
+                      <div *ngIf="f.allocAmount.errors.required">{{corrLocalize('AllocAmountRequired')}}</div>
+                      
+                  </div>
+                </div>
+                <div class="ct-Div-Label-2">
+                  [{{ gDetailForm.controls.ccyCode.value }}]
+                </div>
+              </div>
+            </div>
+
+            <!-- CounterValue -->
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('counterValue') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #allocAmountCv corrCurrencyDirective precision="2" [inputValue]="allocAmountCv.value"
+                    id="txtallocAmountCv" formControlName="allocAmountCv" readonly="true"
+                    class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">[{{ sbcCode }}]</div>
+              </div>
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('utilizedAmount') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #utlzAmount corrCurrencyDirective precision="2" [inputValue]="utlzAmount.value"
+                    id="txtutlzAmount"  formControlName="utlzAmount" 
+                    (change)="
+                      counterValueCalc(
+                        $event.target.attributes['formcontrolname'].nodeValue
+                      )
+                    " class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">
+                  [{{ gDetailForm.controls.ccyCode.value }}]
+                </div>
+              </div>
+            </div>
+
+            <!-- CounterValue -->
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('counterValue') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #utlzAmountCv corrCurrencyDirective precision="2" [inputValue]="utlzAmountCv.value"
+                    id="txtutlzAmountCv" formControlName="utlzAmountCv" readonly="true"
+                    class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">[{{ sbcCode }}]</div>
+              </div>
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('blockedAmount') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #blkdAmount corrCurrencyDirective precision="2" [inputValue]="blkdAmount.value"
+                    id="txtblkdAmount"  formControlName="blkdAmount" 
+                    (change)="
+                      counterValueCalc(
+                        $event.target.attributes['formcontrolname'].nodeValue
+                      )
+                    " class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">
+                  [{{ gDetailForm.controls.ccyCode.value }}]
+                </div>
+              </div>
+            </div>
+
+            <!-- CounterValue -->
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('counterValue') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #blkdAmountCv corrCurrencyDirective precision="2" [inputValue]="blkdAmountCv.value"
+                    id="txtblkdAmountCv" formControlName="blkdAmountCv" readonly="true"
+                    class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">[{{ sbcCode }}]</div>
+              </div>
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('mitigatedAmount') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #mtgdAmount corrCurrencyDirective precision="2" [inputValue]="mtgdAmount.value"
+                    id="txtmtgdAmount"  formControlName="mtgdAmount" 
+                    (change)="
+                      counterValueCalc(
+                        $event.target.attributes['formcontrolname'].nodeValue
+                      )
+                    " class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">
+                  [{{ gDetailForm.controls.ccyCode.value }}]
+                </div>
+              </div>
+            </div>
+
+            <!-- CounterValue -->
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('counterValue') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #mtgdAmountCv corrCurrencyDirective precision="2" [inputValue]="mtgdAmountCv.value"
+                    id="txtmtgdAmountCv" formControlName="mtgdAmountCv" readonly="true"
+                    class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">[{{ sbcCode }}]</div>
+              </div>
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('availableAmount') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #netMtgdAmount corrCurrencyDirective precision="2" [inputValue]="netMtgdAmount.value"
+                    id="txtnetMtgdAmount"  formControlName="netMtgdAmount" 
+                    (change)="
+                      counterValueCalc(
+                        $event.target.attributes['formcontrolname'].nodeValue
+                      )
+                    " class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">
+                  [{{ gDetailForm.controls.ccyCode.value }}]
+                </div>
+              </div>
+            </div>
+
+            <!-- CounterValue -->
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('counterValue') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #netMtgdAmountCv corrCurrencyDirective precision="2" [inputValue]="netMtgdAmountCv.value"
+                    id="txtnetMtgdAmountCv" formControlName="netMtgdAmountCv" readonly="true"
+                    class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">[{{ sbcCode }}]</div>
+              </div>
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('maximumPerDealAmount') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #maxDlAmount corrCurrencyDirective precision="2" [inputValue]="maxDlAmount.value"
+                    id="txtmaxDlAmount"  formControlName="maxDlAmount"
+                    (change)="
+                      counterValueCalc(
+                        $event.target.attributes['formcontrolname'].nodeValue
+                      )
+                    "  class="form-control-right" />
+                </div>
+                <div class="ct-Div-Label-2">
+                  [{{ gDetailForm.controls.ccyCode.value }}]
+                </div>
+              </div>
+            </div>
+
+            <!-- CounterValue -->
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('counterValue') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #maxDlAmountCv corrCurrencyDirective precision="2" [inputValue]="maxDlAmountCv.value"
+                    id="txtmaxDlAmountCv" formControlName="maxDlAmountCv" readonly="true"
+                    class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">[{{ sbcCode }}]</div>
+              </div>
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('maximumPerCustomerAmount') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #perCbCapAmount corrCurrencyDirective precision="2" [inputValue]="perCbCapAmount.value"
+                    id="txtperCbCapAmount"  formControlName="perCbCapAmount"
+                    (change)="
+                      counterValueCalc(
+                        $event.target.attributes['formcontrolname'].nodeValue
+                      )
+                    "  class="form-control-right" />
+                </div>
+                <div class="ct-Div-Label-2">
+                  [{{ gDetailForm.controls.ccyCode.value }}]
+                </div>
+              </div>
+            </div>
+
+            <!-- CounterValue -->
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+              {{ corrLocalize('counterValue') }}
+            </div>
+            <div class="col-xs-10 col-sm-6 col-md-3">
+              <div class="row">
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <input #perCbCapAmountCv corrCurrencyDirective precision="2" [inputValue]="perCbCapAmountCv.value"
+                    id="txtperCbCapAmountCv" formControlName="perCbCapAmountCv" readonly="true"
+                    class="form-control-plaintext-right" />
+                </div>
+                <div class="ct-Div-Label-2">[{{ sbcCode }}]</div>
+              </div>
+            </div>
+
+
+
+
+          </div> <!-- Form's Container's Row-1 div-->
+        </div> <!-- Form's Container's SubTab div-->
+
+      </form>
+    </div> <!-- Form's Container's div-->
+
+  </div> <!-- Container's Row-2 div-->
+</div> <!-- Container's div-->
+
+<div *ngIf="hideShowLookup">
+  <!-- <dynamic-lookup [ObjName]="objLookupName" [dynamicLookupVisible] = 'gIsShowLookup' (closeLookup)="closeLookup($event)"></dynamic-lookup> -->
+  <ng-template corrLookupHost></ng-template>
+</div>

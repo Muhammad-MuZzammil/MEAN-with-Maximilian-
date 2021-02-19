@@ -1,0 +1,201 @@
+
+  <dx-popup #lookupPopUp
+  [width]="950"
+  [height]="500"
+  [showTitle]="true"
+  [title]='lookupTitle'
+  [dragEnabled]="true"
+  [closeOnOutsideClick]="true"
+  (onHiding)="closePopup($event)"
+  [(visible)]="lmtForLookupVisible">
+  <div *dxTemplate="let data of 'content'">
+      <div class="row">
+
+        <!--******************************************************************-->
+          <div id="accordion">
+              <dx-accordion
+                  #accordion
+                  [dataSource]="dataset1"
+                  [selectedIndex]="0"
+                  [collapsible]="false"
+                  [multiple]="false"
+                  [animationDuration]="300"
+                  >
+                 
+                      <div *dxTemplate="let company of 'title'" style="background-color: #dfdddd; padding-top: 0px;" class='d-flex flex-row-reverse'>
+                  
+                          <dx-select-box
+                          
+                          id="ActionSelection"
+                          #ActionSelection
+                          [dataSource]="gActionDS"
+                          displayExpr="val"
+                          valueExpr="id"
+                          (onItemClick)="onSubmit($event)"
+                          placeholder="Actions..."                                   
+                          [showClearButton]="false"
+                          width="120px"
+                      >
+                         </dx-select-box>
+                         <div class="col-xs-12 col-sm-6 col-md-7"></div>
+
+                         <div class="col-xs-12 col-sm-6 col-md-3" style="color: black; padding-top: 6px; margin-right: 45px; padding-left: 0px ">
+                      Condition Set Information
+                      </div>
+              
+                  </div>
+                  <div *dxTemplate="let company of 'item'">
+                  <form [formGroup]="gConditionSetAddForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+                      <div class="container-fluid">
+                          <div class="row">  
+                                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('conditionSetName')}}</div>
+                                  <div class="col-xs-12 col-sm-6 col-md-3">
+                                      <input
+                                      type="text"
+                                      class="form-control"
+                                      id="txtcondSetName" 
+                                      formControlName="condSetName"
+                                      [ngClass]="{ 'is-invalid': submitted && cs.condSetName.errors }"   
+                                       />
+                                       <div *ngIf="submitted && cs.condSetName.errors" class="invalid-feedback">
+                                              <div *ngIf="cs.condSetName.errors.required" >{{corrLocalize('required')}}</div>
+                                            </div>
+                                  </div> 
+                                  <div class="col-xs-12 col-sm-6 col-md-6"></div>                   
+                            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('queryRelation')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <dx-select-box           
+                                width = "150px"
+                                class="form-control"
+                                [dataSource]="queryRelationList"
+                                displayExpr="val"
+                                valueExpr="id"    
+                                formControlName="condOperator" 
+                                [ngClass]="{ 'is-invalid': submitted && cs.condOperator.errors }"   
+                                ></dx-select-box>
+                                <div *ngIf="submitted && cs.condOperator.errors" class="invalid-feedback">
+                                  <div *ngIf="cs.condOperator.errors.required" >{{corrLocalize('required')}}</div>
+                                </div>
+                            </div>
+                            <!-- <div class="col-xs-12 col-sm-6 col-md-3"></div> -->
+                            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('isExclusive')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <input
+                                type="checkbox"
+                                id="txtisUnlmtd" 
+                                formControlName="isExclusive"
+                                
+                                 />
+                            </div>
+                           
+
+                            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('allocationAmount')}}</div>
+                          <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                <div class="col-xs-8 col-sm-8 col-md-8 lookup-control">
+                                <input 
+                                #cummAlloc corrCurrencyDirective precision="2"
+                                [inputValue]="cummAlloc.value" type="text"
+                               
+                                id="txtcummAlloc"
+                                formControlName="cummAlloc"
+                                class="form-control-right"
+                                [ngClass]="{ 'is-invalid': submitted && cs.cummAlloc.errors }"
+                                (change)= "cummAllocCVcalc()"
+                                />
+                                <div *ngIf="submitted && cs.cummAlloc.errors" class="invalid-feedback">
+                                  <div *ngIf="cs.cummAlloc.errors.required" >{{corrLocalize('required')}}</div>
+                                </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4  ct-Div-Label" > [{{agreementLimitCurrency}}] </div>
+                                </div>
+                           </div>  
+                            <!-- <div class="col-xs-12 col-sm-6 col-md-3"></div> -->
+                            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('countervalue')}}</div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="row">
+                                        <div class="col-xs-8 col-sm-8 col-md-8 lookup-control">
+                                        <input 
+                                        #cummAllocCV corrCurrencyDirective precision="2"
+                                [inputValue]="cummAllocCV.value" type="text"
+                                id="txtcummAllocCV"
+                                        formControlName="cummAllocCV"
+                                        class="form-control-plaintext-right"
+                                        [ngClass]="{ 'is-invalid': submitted && cs.cummAllocCV.errors }"
+                                        readOnly="'readOnly'"
+                                        />
+                                        </div>
+                                        <div class="col-xs-4 col-sm-4 col-md-4  ct-Div-Label" > [{{sysBaseCurrencyCode}}] </div>
+                                        </div>
+                            </div>
+
+                           
+                            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('description')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-9"><textarea style="height: 60px" class="form-control" formControlName="condDescr" readonly></textarea></div>
+                          </div>
+                          </div>
+                  </form>
+              </div>     
+                  
+                       
+
+              </dx-accordion>                  
+              </div>
+
+               <!--******************************************************************-->
+
+               <div class="col-xs-12 col-sm-12 col-md-12" style="background-color: #dfdddd; padding: 5px; margin-bottom: 0px;margin-left: 5px;">
+                <div class="col-xs-12 col-sm-12 col-md-12" style="font-size: 14px; font-weight: 600">List Of Conditions</div></div>
+
+                <div class="container-fluid">
+<dx-data-grid #dxDataList
+[dataSource]="ConditionGridData"    
+class="condtionGrid"
+[twoWayBindingEnabled]="false"
+[rowAlternationEnabled]="true"
+[showColumnLines]="true"
+[showRowLines]="true"
+[showBorders]="true"
+[columnHidingEnabled]="true"
+[remoteOperations]="false"
+[allowColumnReordering]="true"
+[allowColumnResizing]="true"
+(onToolbarPreparing)="ConditionalObjectonToolbarPreparing($event)"
+>
+
+
+<dxo-filter-row 
+[visible]="false" 
+[applyFilter]="'auto'">
+</dxo-filter-row>
+<dxo-header-filter 
+[visible]="false">
+</dxo-header-filter>
+
+<dxi-column 
+[allowEditing]="false" 
+[allowSorting]="false" 
+cellTemplate="selectCellTemplate"  
+width="50px"></dxi-column> 
+
+<div *dxTemplate="let data of 'selectCellTemplate'">
+<dx-button  text=""
+icon="remove"
+(click)="deletecond(data)">
+</dx-button>
+</div> 
+<dxi-column dataField="condDescription" caption="{{corrLocalize('condition')}}" dataType="string"></dxi-column>
+<dxo-scrolling
+mode="standard"> <!-- or "virtual" | "infinite" -->
+</dxo-scrolling>
+
+</dx-data-grid>
+</div>
+<!--*************************************************************************************-->
+      </div>
+  </div>
+  </dx-popup>
+
+  <div>
+    <ng-template corrLookupHost></ng-template>
+</div>   

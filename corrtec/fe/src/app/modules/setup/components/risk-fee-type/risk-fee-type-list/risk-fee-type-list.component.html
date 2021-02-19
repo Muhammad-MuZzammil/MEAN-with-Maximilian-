@@ -1,0 +1,138 @@
+
+<div class="container-fluid">
+
+    <div class="row justify-content-between">
+        <!-- Container's Row-1 div-->
+        <div id='subTab0' name='subTab' class='col-xs-1 col-sm-3  SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+  
+        <div id='divActionNav' class="col-xs-10 col-sm-6 ">
+                <div class='d-flex flex-row-reverse'>
+                  <!-- <input type="button" class='Button' value="{{corrLocalize('clear')}}" (click)="clear()" />
+                  <input type="button" class='Button' value="{{corrLocalize('update')}}" [disabled]='!isUpdate'   (click)="update()" />
+                  <input type="button" class='Button' value="{{corrLocalize('add')}}" [disabled]='isUpdate' (click)="save()" />
+                  <div class='Button'><h5><b><u>    {{corrLocalize('actions')}}   </u></b></h5> </div>
+                  <input type="button" class='Button' value="{{corrLocalize('back')}}" (click)="showGrid()" /> -->
+                  <dx-select-box
+                  id="ActionSelection"
+                  #ActionSelection
+                  [dataSource]="gActionDS"
+                  displayExpr="val"
+                  valueExpr="id"
+                  placeholder="Actions..."
+                  [showClearButton]="false"
+                  (onItemClick)="onSubmit($event)"
+                 
+                  width="120px" >
+                 </dx-select-box>
+                    
+                </div>
+  
+        </div>
+      
+      </div>
+      <div class="row">
+      <div class="col-xs-2 col-sm-2 col-md-1"><a style="cursor:pointer" (click)="ShowLookup('riskfeetypelookup')">{{corrLocalize('feeTypeName')}}</a></div>
+      <div class="col-xs-1 col-sm-1 col-md-3">
+          <dx-text-box id="txtrskfeetypeName" dataField="riskFeeTypeName" [(value)]="gLocalListDS.riskFeeTypeName" ></dx-text-box>
+      </div> 
+          
+              <div class="col-xs-6 col-sm-3 col-md-2">{{corrLocalize('interestIncome')}}</div>
+              <div class="col-xs-6 col-sm-3 col-md-1">
+            <dx-check-box id="txtisInterestFee" dataField="isInterestFee" [(value)]="gLocalListDS.isInterestFee" ></dx-check-box>
+      </div>
+  
+      
+  
+      <div class="col-xs-6 col-sm-3 col-md-2">{{corrLocalize('mandatoryFee')}}</div>
+      <div class="col-xs-6 col-sm-3 col-md-1">
+         <dx-check-box id="txtisMndtryfee" [(value)]="gLocalListDS.isMandatory" (onValueChanged)="mandatoryFee($event)"  ></dx-check-box>
+     </div>
+  
+  </div>
+  </div>
+      <dx-data-grid #dxDataList
+      [dataSource]="gListDS"    
+  
+      [twoWayBindingEnabled]="false"
+      [rowAlternationEnabled]="true"
+      [showColumnLines]="true"
+      [showRowLines]="true"
+      [showBorders]="true"
+      [columnHidingEnabled]="true"
+      [remoteOperations]="false"
+      [allowColumnReordering]="true"
+      [allowColumnResizing]="true"
+      (onCellClick)="loadData($event)"
+      
+    
+      >
+      
+      <dxo-filter-row 
+            [visible]="true" 
+            [applyFilter]="'auto'">
+      </dxo-filter-row>
+      <dxo-header-filter 
+            [visible]="false">
+      </dxo-header-filter>
+  
+      <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+      <dxo-pager
+          [showPageSizeSelector]="false"
+          [allowedPageSizes]="gGridPageOptions"
+          [showInfo]="true">
+      </dxo-pager>
+      <dxo-search-panel
+          [visible]="true"
+          [highlightCaseSensitive]="true"
+      ></dxo-search-panel>
+      <dxo-group-panel
+          [visible]="false"
+      ></dxo-group-panel>
+      <dxo-grouping
+          [autoExpandAll]="false"
+      ></dxo-grouping>
+      <dxo-selection mode="single"></dxo-selection>
+      
+  
+      <dxi-column 
+      [allowEditing]="false" 
+      [allowSorting]="false" 
+      cellTemplate="selectCellTemplate"
+      
+      width="50px"></dxi-column>
+      
+      <div *dxTemplate="let data of 'selectHeaderCellTemplate'">
+          <a class="dx-link" (click)="deleteAll($event, data.component)">{{corrLocalize('deleteAll')}}</a>
+        </div>
+        <div *dxTemplate="let data of 'selectCellTemplate'">
+          <dx-button  text=""
+          icon="remove"
+          (click)="delete()">
+          </dx-button>
+        </div>
+    
+        
+  
+      <dxi-column dataField="riskFeeTypeName" caption="{{corrLocalize('riskFeeTypeName')}}" dataType="string" cellTemplate="codeDataTemplate">
+      </dxi-column>
+      <div *dxTemplate="let cell of 'codeDataTemplate'" >
+          <div style="color:blue; cursor:pointer;">
+              {{cell.text}}</div>
+      </div>
+  
+      <dxi-column dataField="isMandatory" caption="{{corrLocalize('mandatoryFee')}}" dataType="number" cellTemplate="checkboxTemplate"></dxi-column>
+      <div *dxTemplate="let cell of 'checkboxTemplate'" >
+          <div >
+              {{displayValue(cell.text)}}</div>
+      </div>
+      <dxo-scrolling
+          mode="standard"> <!-- or "virtual" | "infinite" -->
+      </dxo-scrolling>
+          
+  </dx-data-grid>
+  
+  <div>
+    <ng-template corrLookupHost></ng-template>
+  </div>
+  
+  

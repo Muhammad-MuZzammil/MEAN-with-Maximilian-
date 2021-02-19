@@ -1,0 +1,43 @@
+<div class="container-fluid">
+  <dx-popup #lookupPopUp minHeight="500" [resizeEnabled]="true" [showTitle]="true" [title]='lookupTitle'
+    [dragEnabled]="true" [closeOnOutsideClick]="true" (onHiding)="closePopupCond($event)"
+    [(visible)]="dynamicLookupVisibleRes">
+    <div *dxTemplate="let data of 'content'">
+
+      <div>
+        <div class='d-flex flex-row-reverse' style="padding-bottom:15px; padding-right: 15px;">
+
+
+          <input type="button" class='Button' value="{{corrLocalize('expandAll')}}" (click)="expandAll()" />
+          <input type="button" class='Button' value="{{corrLocalize('collapseAll')}}" (click)="collapseAll()" />
+
+        </div>
+
+        <dx-data-grid id="restrictionDetailDto" #lookupGrid [dataSource]="restrictionDetailDto" [height]="530"
+          [twoWayBindingEnabled]="true" [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true"
+          [showBorders]="true" [columnHidingEnabled]="false" [remoteOperations]="true" [allowColumnReordering]="true"
+          [allowColumnResizing]="true"
+          [columnAutoWidth]="true"
+          [wordWrapEnabled]="true">
+          <dxo-scrolling mode="virtual"></dxo-scrolling>
+          <dxo-paging [enabled]="false"></dxo-paging>
+
+          <dxi-column id="group1" dataField="actorName" groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true"
+            [groupIndex]="0">
+          </dxi-column>
+
+          <div *dxTemplate="let row of 'selectCellTemplate'">
+            {{row.text}}
+          </div>
+
+          <dxi-column dataField="generalRestrictions" caption="General Restrictions" dataType="string">
+          </dxi-column>
+
+          <dxi-column dataField="exceptionalRestrictions" caption="Exceptional Restrictions" dataType="string">
+          </dxi-column>
+        </dx-data-grid>
+      </div>
+
+    </div>
+  </dx-popup>
+</div>

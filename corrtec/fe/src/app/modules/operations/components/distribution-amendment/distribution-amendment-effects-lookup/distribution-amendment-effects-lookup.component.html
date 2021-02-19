@@ -1,0 +1,522 @@
+<div class="container-fluid">
+  <dx-popup #lookupPopUp [width]="1200" [height]="600" [showTitle]="true" [title]='transAmendEffects'
+    [dragEnabled]="true" [closeOnOutsideClick]="true" [resizeEnabled]="true" [(visible)]="dynamicLookupVisible">
+    <!-- <dx-scroll-view width="100%" height="100%"> -->
+
+    <div class="container-fluid">
+      <div class="row justify-content-between"
+        style="height: 68vh; overflow-y: auto; overflow-x: hidden; padding: 0px 13px;">
+
+        <div class="col-xs-12 col-sm-6 col-md-3">
+          <h1> <strong> Deal Before Amendment </strong> </h1>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3"></div>
+        <div class="col-xs-12 col-sm-6 col-md-3">
+          <h1> <strong> Deal After Amendment </strong> </h1>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3"></div>
+
+
+        <hr>
+
+        <div id="accordion" class="col-xs-12 col-sm-12 col-md-12 corrAccordianPadding">
+          <app-accordion #accordian parentAccordian="1" [selectedIndex]="selectindex" [accordianItemObj]="accordians"
+            [multiple]="isMultiple" [collapsible]="isCollapsible">
+
+            <accordian-item index="0" childAccordian="1" #accordianItem0 class="accordianItem" [isHidden]="isHidden"
+              [isExpand]="isExpand">
+              <div class="row myPanelBody" style="padding: 1%">
+
+                <!-- distributionRefNo -->
+                <div class="container-fluid">
+
+                  <div class="row" >
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('distributionRefNo') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfdistAmendRefNo'
+                        class="form-control-plaintext" />
+                    </div>
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('distributionRefNo') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afdistAmendRefNo'
+                        class="form-control-plaintext" />
+                    </div>
+                  </div>
+
+            
+                  <!-- exposureDate -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('exposureDate') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfstDate' class="form-control-plaintext" />
+                    </div>
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('exposureDate') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afstDate' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- lclGuranteExpDate -->
+                  <!-- <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('lclGuranteExpDate') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfExpDate' class="form-control-plaintext" />
+                    </div>
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('lclGuranteExpDate') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afExpDate' class="form-control-plaintext" />
+                    </div>
+                  </div> -->
+
+                       <!-- maturityDate -->
+                       <div class="row" >
+                        <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                          {{ corrLocalize('maturityDate') }}
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                          <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfMaturityDt' class="form-control-plaintext" />
+                        </div>
+    
+    
+                        <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                          {{ corrLocalize('maturityDate') }}
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                          <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afMaturityDt' class="form-control-plaintext" />
+                        </div>
+                      </div>
+
+                  <!-- insuranceCcyAmount -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{amount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.afamount' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{amount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afamount' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- graceDays -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('graceDays') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfmatGraceDays' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('graceDays') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afmatGraceDays' class="form-control-plaintext" />
+                    </div>
+
+                  </div>
+             
+                  <!-- expectedSettlementDate -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('expectedSettlementDate') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfexpSettleDate' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('expectedSettlementDate') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afexpSettleDate' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- insuranceAmntCcy -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ccyAndAmount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfamountCv' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ccyAndAmount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afamountCv' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- distPercentage -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('distPercentage') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfdistPcnt' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{ corrLocalize('distPercentage') }}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afdistPcnt' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- effectiveInsuranceAmount -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{effcAmount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfbalAmount' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{effcAmount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afbalAmount' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- effectiveInsuranceAmountCcy -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{effcAmountCcy}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfbalAmountCv' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{effcAmountCcy}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afbalAmountCv' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- insurancePremiumAmount -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{premAmount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfinsPremAmt' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{premAmount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afinsPremAmt' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- insurancePremiumAmountCcy -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{premAmountCcy}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfinsPremAmtCntrval' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{premAmountCcy}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afinsPremAmtCntrval' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- insuranceSkimAmount -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{skimAmount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfinsSkimAmt' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{skimAmount}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afinsSkimAmt' class="form-control-plaintext" />
+                    </div>
+                  </div>
+                  <!-- insuranceSkimAmountCcy -->
+                  <div class="row" >
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{skimAmountCcy}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtSystemRefNoHeader" readonly [value]='gAmendDetailData?.bfinsSkimAmtCntrval' class="form-control-plaintext" />
+                    </div>
+
+
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{skimAmountCcy}}
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input   id="txtStatusDescrHeader" readonly [value]='gAmendDetailData?.afinsSkimAmtCntrval' class="form-control-plaintext" />
+                    </div>
+                  </div>
+            
+               
+                </div>
+              </div>
+                <div class="myPanelFooter">
+                  <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+                    <i (click)="accordianClick(accordianItem0,'down')" class="material-icons">arrow_downward</i>
+                  </div>
+                  <div class="accordionNext">
+                    <i (click)="accordianClick(accordianItem0,'next')" class="material-icons">arrow_forward</i>
+                  </div>
+                </div>
+              
+            </accordian-item>
+
+
+            <accordian-item index="1" childAccordian="1" #accordianItem1 [grid]="dataGrid" class="accordianItem"
+             [isHidden]="isHidden" [isExpand]="isExpand" [title]="corrLocalize('transactionExposures')">
+              <div class="container-fluid myPanelBody">
+
+
+                <div class="row ">
+                  <div class="col-xs-12 col-sm-6 col-md-6">
+                    <!-- Grid Meta Data, DataSource etc. -->
+                    <dx-data-grid corrCurrencyDirective precision="2" [inputValue]="this.dealExposureGridData"
+                      [name]="exposureGridDirectiveValues" id="DealExposureGrid" #lookupGrid
+                      [dataSource]="dealExposureGridData" [height]="480" [twoWayBindingEnabled]="true"
+                      [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true" [showBorders]="true"
+                      [columnHidingEnabled]="false" [remoteOperations]="true" [allowColumnReordering]="true"
+                      [allowColumnResizing]="true" [showColumnHeaders]="true">
+                      <dxo-scrolling mode="virtual"></dxo-scrolling>
+                      <dxo-paging [enabled]="false"></dxo-paging>
+
+                      <!-- Grouping Starts Here -->
+                      <dxi-column id="group1" dataType="string" dataField="gridHeader"
+                        groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="0">
+                      </dxi-column>
+                      <!-- <dxi-column id="group2" dataType="string" dataField="dealDAActorName"
+                groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1">
+              </dxi-column> -->
+
+                      <dxi-column id="group2" dataType="string" dataField="limitTypeName"
+                        groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1">
+                      </dxi-column>
+
+                      <div *dxTemplate="let row of 'selectCellTemplate'">
+                        {{row.text}}
+                      </div>
+                      <!-- Grouping Ends Here -->
+
+                      <!-- DataFields to Show in the Cells -->
+                      <dxi-column dataField="exposureAmount" alignment="center" dataType="string"
+                        cellTemplate="exposureCellTemplate">
+                      </dxi-column>
+                      <dxi-column dataField="exposureAmountCv" [caption]="corrLocalize('counterValue')"
+                        alignment="center" dataType="string" cellTemplate="exposureCellTemplate2">
+                      </dxi-column>
+
+                      <!-- Exposure Amount -->
+                      <div *dxTemplate="let row of 'exposureCellTemplate'">
+                        <div *ngIf="row.text">
+                          <div>{{row.text}}
+                            [{{ transccyName }}]</div>
+                        </div>
+                      </div>
+
+                      <!-- Exposure Amount CounterValue -->
+                      <div *dxTemplate="let row of 'exposureCellTemplate2'">
+                        <div *ngIf="row.text">
+                          <div>{{row.text}}
+                            [{{ sysParamsCode }}]</div>
+                        </div>
+                      </div>
+                    </dx-data-grid>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-6">
+                    <!-- Grid Meta Data, DataSource etc. -->
+                    <dx-data-grid corrCurrencyDirective precision="2" [inputValue]="this.dealExposureGridData"
+                      [name]="exposureGridDirectiveValues" id="DealExposureGrid" #lookupGrid
+                      [dataSource]="dealExposureGridData" [height]="480" [twoWayBindingEnabled]="true"
+                      [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true" [showBorders]="true"
+                      [columnHidingEnabled]="false" [remoteOperations]="true" [allowColumnReordering]="true"
+                      [allowColumnResizing]="true" [showColumnHeaders]="true">
+                      <dxo-scrolling mode="virtual"></dxo-scrolling>
+                      <dxo-paging [enabled]="false"></dxo-paging>
+
+                      <!-- Grouping Starts Here -->
+                      <dxi-column id="group1" dataType="string" dataField="gridHeader"
+                        groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="0">
+                      </dxi-column>
+                      <!-- <dxi-column id="group2" dataType="string" dataField="dealDAActorName"
+                  groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1">
+                </dxi-column> -->
+
+                      <dxi-column id="group2" dataType="string" dataField="limitTypeName"
+                        groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1">
+                      </dxi-column>
+
+                      <div *dxTemplate="let row of 'selectCellTemplate'">
+                        {{row.text}}
+                      </div>
+                      <!-- Grouping Ends Here -->
+
+                      <!-- DataFields to Show in the Cells -->
+                      <dxi-column dataField="exposureAmount" alignment="center" dataType="string"
+                        cellTemplate="exposureCellTemplate">
+                      </dxi-column>
+                      <dxi-column dataField="exposureAmountCv" [caption]="corrLocalize('counterValue')"
+                        alignment="center" dataType="string" cellTemplate="exposureCellTemplate2">
+                      </dxi-column>
+
+                      <!-- Exposure Amount -->
+                      <div *dxTemplate="let row of 'exposureCellTemplate'">
+                        <div *ngIf="row.text">
+                          <div>{{row.text}}
+                            [{{ transccyName }}]</div>
+                        </div>
+                      </div>
+
+                      <!-- Exposure Amount CounterValue -->
+                      <div *dxTemplate="let row of 'exposureCellTemplate2'">
+                        <div *ngIf="row.text">
+                          <div>{{row.text}}
+                            [{{ sysParamsCode }}]</div>
+                        </div>
+                      </div>
+            
+                    </dx-data-grid>
+                  </div>
+
+                </div>
+              </div>
+              <div class="myPanelFooter">
+
+                <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+                  <i (click)="accordianClick(accordianItem1,'previous')" class="material-icons">arrow_back</i>
+                </div>
+                <div class="accordionNext">
+                  <i (click)="accordianClick(accordianItem1,'up')" class="material-icons">arrow_upward</i>
+                </div>
+              </div>
+            </accordian-item>
+
+
+          </app-accordion>
+        </div>
+        <div class="row" style="padding: 1%">
+
+
+          <dx-data-grid #dxDataList corrCurrencyDirective precision="2" [inputValue]="this.gridListDS"
+            [name]="directiveValues" [dataSource]="gridListDS" [twoWayBindingEnabled]="true"
+            [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true" [showBorders]="true"
+            [columnHidingEnabled]="false" [remoteOperations]="false" [allowColumnReordering]="true"
+            [allowColumnResizing]="true" (onCellClick)="loadData($event)" (onRowPrepared)="onRowPrepared($event)"
+            (onRowClick)="setRadioButtons($event)" [disabled]="isgridDisabled">
+
+            <dxo-selection mode="single"></dxo-selection>
+            <dxi-column [allowEditing]="false" [allowSorting]="false" dataField="isSelected" cellTemplate="radioselectCellTemplate" width="30px"></dxi-column>
+            <div *dxTemplate="let data of 'radioselectCellTemplate'">
+             
+              <!-- <input type="radio" value="data.data.selected" (click)="radioValue(data.data.selected)"/> -->
+
+              
+              <dx-radio-group [value]="data.data.isSelected " valueExpr="sysSeq"
+                    [items]="[{sysSeq:1}]">
+                </dx-radio-group>
+            
+            </div>
+            <dxi-column caption="Counter Party Code" dataField="cpCode" cellTemplate="codeDataTemplate">
+            </dxi-column>
+            <!-- <dxi-column dataField="agrmntName" alignment="left"  caption="Facility Agreement Name" cellTemplate="codeDataTemplate2" ></dxi-column> -->
+            <dxi-column dataField="cpName" caption="Counter Party Name" cellTemplate="counterPartyName"
+              cellTemplate="percentDistributeTemplate"></dxi-column>
+
+            <dxi-column dataField="branchName" caption="Booking Branch"></dxi-column>
+            <!-- <dxi-column dataField="tfsRefNo" caption="TFS / LC Ref.No"></dxi-column> -->
+            <dxi-column dataField="contrRefNo" caption="Distribution Ref.No"></dxi-column>
+            <dxi-column dataField="trxType" width="50" caption="T"></dxi-column>
+            <dxi-column dataField="dcrCode" width="50" caption="DCR"></dxi-column>
+            <dxi-column dataField="icrCode" width="50" caption="ICR"></dxi-column>
+            <dxi-column dataField="amount" alignment="right" caption="Amount" cellTemplate="amountCcyCode"></dxi-column>
+            <dxi-column dataField="matDate" caption="Maturity Date"></dxi-column>
+            <dxi-column dataField="secStatusDescr" caption="Status"></dxi-column>
+
+            <div *dxTemplate="let cell of 'codeDataTemplate'">
+              <div> <a style="cursor: pointer;color: blue;"> {{cell.text}} </a> </div>
+            </div>
+            <div *dxTemplate="let cell of 'amountCcyCode'">
+              {{cell.data.amount}} [{{ccyCode}}]
+            </div>
+            <div *dxTemplate="let cell of 'distPercentage'">
+              {{cell.data.amount}} %
+            </div>
+
+            <div *dxTemplate="let cell of 'codeDataTemplate2'">
+              <div [class]="getClass(cell.text)">
+                {{DisplayNA(cell.text)}}</div>
+            </div>
+            <div #uwRadio *dxTemplate="let cell of 'selectCellTemplateRadio'">
+              <!-- {{cell.text}} -->
+              <input type="radio" name="sysSeq" [checked]="this.gridListDS !=null && cell.text==this.gridListDS[0].sysSeq ? true : false" />
+
+
+          <!-- <div >
+            <dx-radio-group [value]="cell.text==152437 ? 1 : null" valueExpr="sysSeq"
+            [items]="[{sysSeq:1}]" > </dx-radio-group>
+          </div> -->
+      </div>
+
+            <!-- <div *dxTemplate="let cell of 'percentDistributeTemplate'">
+                {{currencyDirectiveFunctions.localizeAmount(cell.text,10)}}
+              </div> -->
+
+            <dxi-sort-by-group-summary-info summaryItem="count"></dxi-sort-by-group-summary-info>
+
+            <dxo-scrolling mode="standard">
+            </dxo-scrolling>
+
+          </dx-data-grid>
+
+        </div>
+
+      </div>
+    </div>
+
+  
+
+
+  </dx-popup>
+</div>

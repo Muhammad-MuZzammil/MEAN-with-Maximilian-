@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "",
+    "sources": [
+        "customer-group-lookup.component.scss"
+    ],
+    "names": [],
+    "file": "customer-group-lookup.component.css"
+}

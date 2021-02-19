@@ -1,0 +1,179 @@
+<div class="container-fluid">
+<dx-popup
+#lookupPopUp
+[width]="popupWidth"
+[height]="popupHeight"
+[showTitle]="true"
+[title]='lookupTitle'
+[dragEnabled]="true"
+[closeOnOutsideClick]="true"
+(onHiding)="close($event)"
+[(visible)]="dynamicLookupVisibleAlloc"
+         >
+
+          <div *dxTemplate="let data of 'content'">
+
+                      <div class="container-fluid">
+                        <div class="row justify-content-between">
+
+                      <div id='divActionNav' class="col-xs-10 col-sm-6 col-md-12">
+                          <div class='d-flex flex-row-reverse'>
+                              <input type="button" class='Button' value="{{corrLocalize('auditTrail')}}"  />
+                              <input type="button" class='Button' value="{{corrLocalize('clear')}}" (click)="ClearLimitDetail($event)"/>
+                              <input type="button" class='Button' [disabled]="isUpdateEnabled" value="{{corrLocalize('delete')}}"  (click)="detailForm.ngSubmit.emit('delete')"/>
+                              <input type="button" class='Button' [disabled]="isUpdateEnabled" value="{{corrLocalize('update')}}"  (click)="detailForm.ngSubmit.emit('update')"/>
+                              <input type="button" form="ngForm"  [disabled]="isAddEnabled"class='Button' value="{{corrLocalize('addLimit')}}" (click)="detailForm.ngSubmit.emit('save')" />
+                          </div>
+                      </div>
+
+                          <div class="row">
+                                <div class="container-fluid">
+                                        <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+                               <div class="row">
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('limit/FacilityType')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-9">
+                            <div class="row">
+                                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+
+                                            <input id="txtucrCode"
+                                            formControlName="codeValueDesc"
+                                            class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.codeValueDesc.errors }"
+                                          />
+                                          <div *ngIf="submitted && f.codeValueDesc.errors" class="invalid-feedback">
+                                            <div *ngIf="f.codeValueDesc.errors.required">{{corrLocalize('isRequired')}}</div>
+                                          </div>
+
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                            <dx-button
+                                                icon="search"
+                                                (click)="ShowLookupLimitType('lmttypeLookup')">
+                                            </dx-button>
+                                    </div>
+                                </div>
+                      </div>
+
+                      <!-- <div class="col-xs-12 col-sm-6 col-md-3">Hierarchy Sys Seq</div>
+                      <div class="col-xs-12 col-sm-6 col-md-9">
+                          <input id="txtucrCode"
+                          formControlName="hierarchy"
+                          class="form-control"
+                          [disabled] = 'isLookupLinkEnabled'/>
+
+                      </div> -->
+
+                     <!-- <div class="col-xs-12 col-sm-6 col-md-1"> <input   type="radio" name="date" value="tenorlimit"> </div> -->
+                     <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                         <input  type="radio" (click)="isTenorInput($event)" formControlName="isTenorSelected" value="0">
+                           {{corrLocalize('tenorlimit')}}
+                     </div>
+                      <div class="col-xs-12 col-sm-6 col-md-1">
+                          <input
+                              type="number"
+                              min="0"
+                              formControlName="tenorDigit"
+                              class="form-control"
+                              style="width:65px;"
+                              oninput="validity.valid || (value='');"
+                              [ngClass]="{ 'is-invalid': submitted && f.tenorDigit.errors }"
+                              />
+                              <!-- <div *ngIf="submitted && f.tenorDigit.errors" class="invalid-feedback">
+                                <div *ngIf="f.tenorDigit.errors.required">{{corrLocalize('isRequired')}}</div>
+                              </div> -->
+                      </div>
+                      <div class="col-xs-12 col-sm-6 col-md-2">
+                        <dx-select-box
+                                    class="form-control"
+
+                                    [ngClass]="{ 'is-invalid': submitted && f.tenorCalender.errors }"
+                                    [dataSource]="tenorList" displayExpr="val" valueExpr="id"
+                                    formControlName="tenorCalender"
+                                    [showClearButton]="false">
+                         </dx-select-box>
+                         <div *ngIf="submitted && f.tenorCalender.errors" class="invalid-feedback">
+                            <div *ngIf="f.tenorCalender.errors.required">{{corrLocalize('isRequired')}}</div>
+                          </div>
+                      </div>
+
+
+
+                      <!-- <div class="col-xs-12 col-sm-6 col-md-1"><input  type="radio" name="date" value="expiryDate"> </div> -->
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                          <input   type="radio" (click)="isTenorInput($event)" formControlName="isTenorSelected" value="1">
+                          {{corrLocalize('expiryDate')}}
+                      </div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <input
+                              type="date"
+                              min="rdMinDate"
+                            [ngClass]="{ 'is-invalid': submitted && f.tenorDate.errors }"
+                             formControlName="tenorDate"
+                             class="form-control"
+                              displayFormat="yyyy-MM-dd"
+                              />
+                              <div *ngIf="submitted && f.tenorDate.errors" class="invalid-feedback">
+                                <div *ngIf="f.tenorDate.errors.required">{{corrLocalize('isRequired')}}</div>
+                              </div>
+                      </div>
+
+
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cumulativeAllocationAmount')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                        <input
+                        id="cummAlloc"
+                        type="text" #cummAlloc
+                        corrCurrencyDirective [precision]="2" [inputValue]="cummAlloc.value"
+                            [ngClass]="{ 'is-invalid': submitted && f.cummAlloc.errors }"
+                            formControlName="cummAlloc"
+                            class="form-control-right"
+                            maxlength="20"
+                            valueChangeEvent="keyup" (blur)="CVclac()" width="100%"
+                              />
+                              <div *ngIf="submitted && f.cummAlloc.errors" class="invalid-feedback">
+                                <div *ngIf="f.cummAlloc.errors.required">{{corrLocalize('isRequired')}}</div>
+                              </div>
+                      </div>
+
+
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('countervalue')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="row">
+                          <div class="col-xs-12 col-sm-6 col-md-8 ct-Div-Label-2">
+                            <input
+                            id="cummAllocCV"
+                            type="text" #cummAllocCV
+                            corrCurrencyDirective [precision]="2" [inputValue]="cummAllocCV.value"
+                            [ngClass]="{ 'is-invalid': submitted && f.cummAllocCV.errors }"
+                                  formControlName="cummAllocCV"
+                                  class="form-control-plaintext-right"
+                                  width="100%"
+                                  [readonly] = "true"
+                                  />
+                                  <div *ngIf="submitted && f.cummAllocCV.errors" class="invalid-feedback">
+                                    <div *ngIf="f.cummAllocCV.errors.required">{{corrLocalize('isRequired')}}</div>
+                                  </div>
+                          </div>
+                          <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">
+                            [{{parentCcyCode}}]
+                          </div>
+                        </div>
+                        
+                      </div>
+
+                      </div>
+                      </form>
+                    </div>
+
+                    </div>
+                      </div>
+                      </div>
+
+
+<div *ngIf="hideShowLookup">
+    <ng-template corrLookupHost></ng-template>
+</div>
+
+</div>
+</dx-popup>
+</div>

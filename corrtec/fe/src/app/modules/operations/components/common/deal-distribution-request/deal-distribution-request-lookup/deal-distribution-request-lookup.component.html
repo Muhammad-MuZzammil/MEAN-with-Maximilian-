@@ -1,0 +1,133 @@
+<div class="container-fluid">
+
+  <dx-popup #lookupPopUp [width]="830" [height]="320" [showTitle]="true" title='Distribution Request'
+      [dragEnabled]="true" [closeOnOutsideClick]="true" (onHiding)="closePopup($event)" [resizeEnabled]="true"
+      [(visible)]="dynamicLookupVisible">
+
+
+<form [formGroup]="gDealDistReqForm"   id="ngForm" #detailForm="ngForm">
+               <div class="row" style="padding: 1%">
+               <!-- Submitted By -->
+               <!-- <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Submitted By </div>
+                 <div class="col-xs-12 col-sm-6 col-md-3">
+                     <input type="text" formControlName="name" id="txtSubmittedBy"
+                       class="form-control-plaintext" />
+                 </div> -->
+                  <!-- Submitted Date -->
+               <!-- <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Submitted Date </div>
+               <div class="col-xs-12 col-sm-6 col-md-3">
+                   <input  type="date"  formControlName="rqstDate"  id="txtSubmittedDate"
+                     class="form-control-plaintext" />
+               </div> -->
+
+          <!--TTrans Contract Ref. No -->
+        <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Contract Ref. No.</div>
+        <div class="col-xs-12 col-sm-6 col-md-9">
+          <input  type="text" formControlName="transContRefNo" readonly="true" id="txtContractRefNo"
+              class="form-control-plaintext" />
+        </div>
+
+                  <!-- Distribution Request Type  -->
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Distribution Request Type *</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                   <dx-select-box
+                   [dataSource]="reqstTypeList"
+                   displayExpr="val"
+                   valueExpr="id"
+
+                   formControlName="rqstType"
+                   class="form-control" [ngClass]="{ 'is-invalid': submitted && f.rqstType.errors }"
+                    style="width: 100%">
+                 </dx-select-box>
+                  </div>
+                 <!-- Risk Cover Needed  -->
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Risk Cover Needed *</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+
+                        <dx-select-box
+                                [dataSource]="riskCoverList"
+                                displayExpr="val"
+                                valueExpr="id"
+                                disable="true"
+                                formControlName="coverType"
+                                class="form-control" [ngClass]="{ 'is-invalid': submitted && f.coverType.errors }"
+                                 style="width: 100%"
+                                 [readOnly]="coverTypereadOnly">
+                         </dx-select-box>
+                  </div>
+                  <!-- Incidental Deal -->
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                        {{ corrLocalize('incidentalDeal') }}
+                      </div>
+                      <div class="col-xs-12 col-sm-6 col-md-9">
+                        <dx-select-box displayExpr="val" valueExpr="id"
+                          [showClearButton]="false"
+                          style="border: 0px;"
+                          class="form-control"
+                          [readOnly]="true"
+                          [dataSource]="incidentalDeal"
+                          formControlName="incdntDlIndctr"
+                          [ngClass]="{
+                            'is-invalid': submitted && f.incdntDlIndctr.errors
+                          }">
+                        </dx-select-box>
+                      </div>
+                  <!-- Deal Balance Amount -->
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Deal Balance Amount</div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                      <input  type="text" #balAmount corrCurrencyDirective precision="2" [inputValue]="balAmount.value"
+                      formControlName="balAmount" readonly="true" id="txtDealBalanceAmnt"
+                        class="form-control-plaintext-right" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.CcyCode}}]</div>
+
+                   <!-- Deal Balance Amount Countervalue -->
+                   <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Countervalue</div>
+                   <div class="col-xs-12 col-sm-6 col-md-2">
+                       <input  type="text" #balAmountCv corrCurrencyDirective precision="2" [inputValue]="balAmountCv.value"
+                       formControlName="balAmountCv" readonly="true" id="txtDealBalanceAmntCntrValue"
+                         class="form-control-plaintext-right" />
+                   </div>
+                   <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+
+                    <!--Nominal Percent -->
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Percentage *</div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <input  type="number"  #nominalPcnt corrCurrencyDirective precision="10" [inputValue]="nominalPcnt.value"
+                        min="1" max="100"
+                         formControlName="nominalPcnt" oninput="validity.valid || (value='');" (change)="calculateNominalAmt()" id="txtNominalPercent"
+                          class="form-control-right" />
+                          <!-- <div *ngIf="f.nominalPcnt.errors" class="invalid-feedback">
+                            <div *ngIf="f.nominalPcnt.errors.required">
+                                {{corrLocalize('distrefrequired')}}
+                           </div>
+                         </div>    -->
+                    </div>
+                     <!--Nominal Amount -->
+                     <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Amount to be Distributed</div>
+                     <div class="col-xs-12 col-sm-6 col-md-2">
+                         <input  type="text" #nominalAmt corrCurrencyDirective precision="2" [inputValue]="nominalAmt.value"
+                         formControlName="nominalAmt" (change)="calculatePercentage()" id="txtNominalAmount"
+                           class="form-control-right" />
+                     </div>
+                     <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+
+                      <!--Description -->
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Description</div>
+                      <div class="col-xs-12 col-sm-6 col-md-9">
+                         <textarea id="txtDescription"   formControlName="remarks" class="form-control" width="80%" style="height: 50px"></textarea>
+                      </div>
+
+
+               </div>
+
+         </form>
+         <div class='d-flex flex-row-reverse'>
+                 <!--Submit and Cancel button-->
+            <input type="button" class='Button' (click)="noSelectionclosePopup()" value="{{corrLocalize('cancel')}}"
+                   />
+            <input type="button" form="ngForm" class='Button' value="Submit"
+                  (click)="onSubmit('save')" />
+     </div>
+  </dx-popup>
+</div>

@@ -1,0 +1,286 @@
+<div class="container-fluid"><!-- Container's div-->
+
+  <div class="row">
+         <div id='divActionNav' class="col-xs-12 col-sm-6 col-md-12">
+
+                  <div class='d-flex flex-row-reverse'>
+
+                     <dx-select-box
+                     id="ActionSelection"
+                     #ActionSelection
+                     [dataSource]="gActionDS"
+                     [(value)]="id"
+                     displayExpr="val"
+                     valueExpr="id"
+                     placeholder="Actions..."
+                     [showClearButton]="false"
+                     (onItemClick)="onSubmit($event)"
+
+                     width="120px" >
+                    </dx-select-box>
+
+                  </div>
+
+
+              <!-- [disabled]="!detailForm.form.valid" -->
+          </div>
+
+
+                    <!-- Container's Row-2 div-->
+
+<div class="container-fluid" style="height: 64vh; overflow-y: auto; overflow-x: hidden;">
+ <form [formGroup]="gListDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+      <div class="row">
+            <div class="col-sm-12  ct-with-icon" style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                <mat-icon class="ct-mat-icon-DetailInfoMessage" >info</mat-icon>
+                    <span class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+            </div>
+        </div>
+  <div class="row">
+
+    <!--reservation Type LIST-->
+    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label"> {{corrLocalize('Type')}} </div>
+    <div class="col-xs-12 col-sm-6 col-md-3">
+        <dx-select-box
+            [dataSource]="resTypeList"
+            displayExpr="val"
+            valueExpr="id"
+            formControlName="reservationType"
+            (onItemClick)="resvTypeSelection($event)"
+            ></dx-select-box>
+    </div>
+  <!--reservation type list END-->
+
+  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label"> {{corrLocalize('statusDescr')}}  </div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+     <input id="txtstatusDescr"  formControlName="statusDescr"  class="form-control-plaintext"
+     [ngClass]="{ 'is-invalid': submitted && l.statusDescr.errors }" disabled  />
+  </div>
+
+  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="toogleResType">{{corrLocalize('rsrvLmtFor')}} *</div>
+  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="!toogleResType">{{corrLocalize('AllocLmtFor')}} *</div>
+  <div class="col-xs-12 col-sm-6 col-md-9">
+    <div class="row">
+        <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+            <input id="txtreslimit"  formControlName="lmtName" class="form-control"  [ngClass]="{ 'is-invalid': submitted && l.lmtName.errors }"   maxLength="'16'" />
+
+          <div *ngIf="submitted && l.lmtName.errors" class="invalid-feedback">
+              <div *ngIf="l.lmtName.errors.required">{{corrLocalize('isRequired')}}</div>
+          </div>
+        </div>
+        <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+            <dx-button
+                 icon="search"
+                (click)="ShowLookupReserveLmt('cblimitDetailLookup')">
+            </dx-button>
+        </div>
+    </div>
+  </div>
+
+  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('effectiveDte')}} *</div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+   <input
+    type ="date"
+    formControlName="effectvDate"
+    class="form-control"
+    width="50%"
+    [ngClass]="{ 'is-invalid': submitted && l.effectvDate.errors }"
+    />
+    <div *ngIf="submitted && l.effectvDate.errors" class="invalid-feedback">
+      <div *ngIf="l.effectvDate.errors.required"> {{corrLocalize('effectiveDte')}} {{corrLocalize('isRequired')}}</div>
+    </div>
+
+  </div>
+
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('resvRate')}}</div>
+ <div class="col-xs-12 col-sm-6 col-md-3">
+    <input id="txtrate"  formControlName="rate" class="form-control"
+    [ngClass]="{ 'is-invalid': submitted && l.rate.errors }" readonly />
+ </div>
+
+
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="toogleResType">
+    <input type="radio" value="0" name="datetoggle" id="expryDte" [checked]="isChecked" (change)="dateChkBoxChange($event)" >{{corrLocalize('expryDte')}}</div>
+    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="!toogleResType">
+      <input type="radio" value="0" name="datetoggle" (change)="dateChkBoxChange($event)" id="expryDte" [checked]="isChecked">{{corrLocalize('expryDte')}} *</div>
+  <div class="col-xs-12 col-sm-6 col-md-3">
+   <input
+    type ="date"
+    formControlName="resExpireOn"
+    class="form-control"
+    width="50%"
+    [ngClass]="{ 'is-invalid': submitted && l.resExpireOn.errors }"
+    />
+    <div *ngIf="submitted && l.resExpireOn.errors" class="invalid-feedback">
+      <div *ngIf="l.resExpireOn.errors.required"> {{corrLocalize('expryDte')}} {{corrLocalize('isRequired')}}</div>
+    </div>
+
+  </div>
+
+
+    <!--reservation Type LIST-->
+    <div class="col-xs-12 col-sm-6 col-md-3">
+         <input type="radio" value="1" name="datetoggle"[checked]="isCheckedtemp" id="applmt" (change)="dateChkBoxChange($event)"> {{corrLocalize('AppLmt')}}  </div>
+    <div *ngIf="!toggleList" class="col-xs-2 col-sm-2 col-md-2">
+        <dx-select-box [items] ="appLmtList"  (onItemClick)="appLmtSelection($event)"    > </dx-select-box>
+    </div>
+    <div *ngIf="toggleList" class="col-xs-2 col-sm-3 col-md-3">
+      <input id="txtApplmt"  disabled class="form-control" formControlName="applicableLmt"
+      [ngClass]="{ 'is-invalid': submitted && l.applicableLmt.errors }"    />
+
+   </div>
+  <!--reservation type list END-->
+  <!-- <div class="col-xs-12 col-sm-6 col-md-3"></div>
+  <div class="col-xs-12 col-sm-6 col-md-3"></div> -->
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">  {{corrLocalize('totlAllocAmt')}} </div>
+ <div class="col-xs-12 col-sm-6 col-md-2">
+    <input  #allocated
+    corrCurrencyDirective precision="2" [inputValue]="allocated.value"
+    id="txtallocated"  type="text" class="form-control-plaintext-right" formControlName="allocated"
+    [ngClass]="{ 'is-invalid': submitted && l.allocated.errors }"  readonly />
+
+ </div>
+ <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.AmtCcyCode}}] </div>
+
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cntrValue')}}</div>
+ <div class="col-xs-12 col-sm-6 col-md-2">
+    <input  #allocatedCv
+    corrCurrencyDirective precision="2" [inputValue]="allocatedCv.value"
+    id="txtallocatedCv" type="text" formControlName="allocatedCv"  class="form-control-plaintext-right"
+    [ngClass]="{ 'is-invalid': submitted && l.allocatedCv.errors }"  readonly />
+ </div>
+
+ <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}] </div>
+
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="toogleResType"> {{corrLocalize('rsvAmt')}} *</div>
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="!toogleResType"> {{corrLocalize('TmpAllocAmt')}} *</div>
+
+ <div class="col-xs-12 col-sm-6 col-md-2">
+    <input  #resAmt
+    corrCurrencyDirective precision="2" [inputValue]="resAmt.value"
+    id="txtallocatedCv" type="text"  (focusout) ="updateCounterValue()" formControlName="resAmt" class="form-control-right"
+    [ngClass]="{ 'is-invalid': submitted && l.resAmt.errors }"  />
+
+    <div *ngIf="submitted && l.resAmt.errors" class="invalid-feedback">
+      <div *ngIf="l.resAmt.errors.required">{{corrLocalize('isRequired')}}</div>
+    </div>
+ </div>
+
+ <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.AmtCcyCode}}] </div>
+
+
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cntrValue')}}</div>
+ <div class="col-xs-12 col-sm-6 col-md-2">
+    <input  #resAmtCV
+    corrCurrencyDirective precision="2" [inputValue]="resAmtCV.value"
+    id="txtallocatedCv" type="text"  formControlName="resAmtCV"  class="form-control-plaintext-right"
+    [ngClass]="{ 'is-invalid': submitted && l.resAmtCV.errors }" readonly />
+
+ </div>
+ <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('purposeShrtDescr')}} *</div>
+ <div class="col-xs-12 col-sm-6 col-md-9">
+    <input id="txtshortDescr"  formControlName="shortPurpose"  class="form-control"
+    [ngClass]="{ 'is-invalid': submitted && l.shortPurpose.errors }"  />
+    <div *ngIf="submitted && l.shortPurpose.errors" class="invalid-feedback">
+      <div *ngIf="l.shortPurpose.errors.required"> {{corrLocalize('purposeShrtDescr')}}  {{corrLocalize('isRequired')}}</div>
+    </div>
+ </div>
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('purposeLngDescr')}}  </div>
+ <div class="col-xs-12 col-sm-6 col-md-9">
+    <input id="txtshortDescr"  formControlName="longPurpose"  class="form-control"
+    [ngClass]="{ 'is-invalid': submitted && l.longPurpose.errors }"  />
+ </div>
+
+ <div class="col-xs-12 col-sm-6 col-md-3">   {{corrLocalize('stndrRestr')}}  </div>
+ <div class="col-xs-12 col-sm-6 col-md-9">
+    <!-- <input id="txtshortDescr"  formControlName="restrictionSysSeq"  class="form-control"
+    [ngClass]="{ 'is-invalid': submitted && l.restrictionSysSeq.errors }"  /> -->
+
+    <dx-select-box [dataSource]="gCommentDS"
+    displayExpr="standardCommentHeading"
+    valueExpr="sysSeq"    
+    formControlName="restrictionSysSeq" 
+    >
+</dx-select-box>
+
+ </div>
+
+ <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('MnlRestr')}}   </div>
+ <div class="col-xs-12 col-sm-6 col-md-9">
+   <textarea  formControlName="manualRestr"  class="form-control"
+    [ngClass]="{ 'is-invalid': submitted && l.manualRestr.errors }" width="80%" style="height: 50px"  > </textarea>
+ </div>
+
+</div>
+ </form>
+
+  <div *ngIf="hideGrid">
+  <dx-data-grid #dxDataList
+  corrCurrencyDirective precision="2" [inputValue]="this.gridListDS" [name]="directiveValues"
+  [dataSource]="gridListDS"
+  [twoWayBindingEnabled]="false"
+  [rowAlternationEnabled]="true"
+  [showColumnLines]="true"
+  [showRowLines]="true"
+  [showBorders]="true"
+  [columnHidingEnabled]="false"
+  [remoteOperations]="false"
+  [allowColumnReordering]="true"
+  [allowColumnResizing]="true"
+  (onCellClick)="loadData($event)"
+  >
+
+
+
+  <dxo-selection mode="single"></dxo-selection>
+
+
+
+   <dxi-column caption="GP Reservation / Temporary Allocation" dataField="gpReservation" cellTemplate="codeDataTemplate" [width]="280"> </dxi-column>
+   <dxi-column dataField="lmtName"[autoExpandGroup]="true" groupCellTemplate ="groupDataTemplate" [groupIndex]="0" [autoExpandGroup]="true">  </dxi-column>
+   <dxi-column dataField="applicableLmt" caption="Applicable Limit" ></dxi-column>
+   <dxi-column dataField="resAmtCV" alignment="right" caption="Reserved / Allocation" ></dxi-column>
+   <dxi-column dataField="blkAmtCV" alignment="right" caption="Blocked" ></dxi-column>
+   <dxi-column dataField="utlzAmtCV" alignment="right" caption="Utilized" ></dxi-column>
+   <dxi-column dataField="resExpireOn" caption="Expiry Date" cellTemplate="resExpireOnTemplate"></dxi-column>
+
+
+   <div *dxTemplate="let cell of 'resExpireOnTemplate'">
+      <div>
+          {{customDateFormatService.customizeDateFormat(cell.text)}}</div>
+
+  </div>
+
+	<dxi-column dataField="statusDescr" caption="Status" ></dxi-column>
+
+   <div *dxTemplate="let cell of 'codeDataTemplate'" >
+      <div style="color:blue; cursor:pointer;"> {{cell.text}} </div>
+   </div>
+   <div *dxTemplate="let cell of 'groupDataTemplate'" >
+      <div style="color:black; cursor:pointer;">   {{cell.text}}  </div>
+   </div>
+    <dxi-sort-by-group-summary-info summaryItem="count"></dxi-sort-by-group-summary-info>
+
+   <dxo-scrolling
+      mode="standard"> <!-- or "virtual" | "infinite" -->
+  </dxo-scrolling>
+
+  </dx-data-grid>
+</div>
+
+  <div class="row"> <div>&nbsp; </div></div>
+                        </div>
+
+       </div>
+
+         </div>
+
+
+ <div *ngIf="hideShowLookup" >
+<ng-template corrLookupHost></ng-template>
+</div>
+
+
+

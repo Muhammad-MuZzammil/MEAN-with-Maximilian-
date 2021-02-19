@@ -1,0 +1,146 @@
+<div class="container-fluid">
+
+  <div class="row justify-content-between" style="height: 68vh; overflow-y: auto; overflow-x: hidden;
+  padding: 0px 13px;">
+      <form  id="ngForm" >
+          <div class="row">
+              <div class="col-sm-12  ct-with-icon"
+                  style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                  <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+                  <span
+                      class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+              </div>
+          </div>
+
+          <div class="row" style="padding: 1px;">
+
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('guarantorCode')}} *</div>
+              <div class="col-xs-12 col-sm-6 col-md-3" >
+                
+                      <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                          <input  class="form-control-plaintext" type="text" id="txtcbCodeBasicInfo" [value]="gDetailDS1.guarCpCode"
+                         readonly
+                           >
+                      </div>
+                      
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  <!-- <input type='text' value='{{corrLocalize("viewMoreDetails")}}' id="viewMoreText"
+                      class="col-xs-12 col-sm-12 col-md-12 viewMore" (click)="showViewMoreLookup()" /> -->
+                      <a class='ct-hotLink-ViewMoreDetail' id="aViewMoreText" (click)="showViewMoreLookup()">{{corrLocalize("viewMoreDetails")}}</a>
+
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-3"></div>
+
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('name')}}</div>
+              <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input id="txtCityBasicInfo" readonly [value]="gDetailDS1.guarCpName"
+                      class="form-control-plaintext" />
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-6"></div>
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('guarantorInformation')}}</div>
+              <div class="col-xs-12 col-sm-6 col-md-3" style="margin-bottom: 1%">
+                  <input type="text" id="txtContractRefNoHeader" readonly [value]="gDetailDS1.guarInformation"
+                  class="form-control-plaintext" >
+              </div>
+
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('expiryDate')}} </div>
+              <div class="col-xs-12 col-sm-6 col-md-3" style="margin-top: 1%">
+                  <input type="date" id="expiryDate" readonly
+                  [value]="gDetailDS1.guarExpDate" class="form-control-plaintext" />
+                      <!-- <pre> date : {{isGuarExpiryDate}} required : {{f.guarExpDate.errors.required}}</pre> -->
+                  <!-- <div *ngIf="submitted && f.guarExpDate.errors && isGuarExpiryDate" class="invalid-feedback">
+                      <div *ngIf="f.guarExpDate.errors.required">
+                          {{corrLocalize('required')}}
+                      </div>
+                  </div> -->
+              </div>
+
+              <div style="display: flex;" class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                      <input id="chkBox1" (change)="chkBox1()" type="radio" name="isPercect" [value]="isPercect" readonly > </div>
+                  <div class="col-xs-12 col-sm-6 col-md-11 ct-Div-Label">{{corrLocalize('percentGuaranteed')}}</div>
+              </div>
+
+              <div class="col-xs-12 col-sm-6 col-md-2">
+                  <input id="txtguarPcnt" (change)="counterValueCalc()" (input)="limit()" type="number"
+                     readonly [value]="gDetailDS1.guarPcnt"
+                     class="form-control-plaintext-right" />
+                  <!-- <div *ngIf="submitted && f.guarPcnt.errors" class="invalid-feedback">
+                      <div *ngIf="f.guarPcnt.errors.required">
+                          {{corrLocalize('required')}}
+                      </div>
+                  </div> -->
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-1">
+                  <div style="padding-top: 8px; padding-right: 0%; margin-right: 0%"> % </div>
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-3"></div>
+              <div class="col-xs-12 col-sm-6 col-md-3"></div>
+
+              <div style="display: flex;" class="col-xs-12 col-sm-6 col-md-3">
+                <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                      <input id="chkBox2" (change)="chkBox2()" type="radio" name="isAmount" [value]="isAmount"
+                         readonly > </div>
+                  <div class="col-xs-12 col-sm-6 col-md-12 ct-Div-Label">{{corrLocalize('amountGuaranteed')}}</div>
+              </div>
+
+              <div class="col-xs-12 col-sm-6 col-md-2">
+                  <input 
+                   id="txtguarAmount" (change)="counterValueCalc()" type="text"
+                    [value]="gDetailDS1.guarAmount" readonly
+                      class="form-control-plaintext"  />
+                  <!-- <div *ngIf="submitted && f.guarAmount.errors" class="invalid-feedback">
+                      <div *ngIf="f.guarAmount.errors.required">
+                          {{corrLocalize('required')}}
+                      </div>
+                  </div> -->
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-1">
+                  <div class="ct-Div-Label"> [{{ccyName}}] </div>
+              </div>
+
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cntrValue')}}</div>
+              <div class="col-xs-12 col-sm-6 col-md-2">
+                  <input 
+                   type="text" [value]="gDetailDS1.guarAmountCv" class="form-control-plaintext" readOnly
+                      step="0.0001" min="0" />
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-1">
+                  <div class="ct-Div-Label">[{{sysBaseCurrency}}]
+                  </div>
+              </div>
+
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('effectiveGuaranteeAmount')}}</div>
+              <div class="col-xs-12 col-sm-6 col-md-2">
+                  <input type="text"
+                 
+                  [value]="gDetailDS1.effGuarAmount" class="form-control-plaintext" readOnly
+                      step="0.0001" min="0" />
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-1">
+                  <div class="ct-Div-Label">[{{ccyName}}]</div>
+              </div>
+
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cntrValue')}}</div>
+              <div class="col-xs-12 col-sm-6 col-md-2">
+                  <input 
+                  type="text" [value]="gDetailDS1.effGuarAmountCv" class="form-control-plaintext" readOnly
+                     />
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-1">
+                  <div class="ct-Div-Label">[{{sysBaseCurrency}}]
+                  </div>
+              </div>
+              <!--  My Work -->
+          </div>
+          <!-- Y Wala Div -->
+
+          <!-- Container's Row-2 div-->
+      </form>
+  </div> <!-- Container's div-->
+</div>
+
+<div  >
+  <ng-template corrLookupHost></ng-template>
+</div>

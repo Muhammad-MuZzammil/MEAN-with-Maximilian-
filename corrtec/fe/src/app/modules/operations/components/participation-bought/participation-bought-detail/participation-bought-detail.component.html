@@ -1,0 +1,2267 @@
+<!-- Container Starts here :-) -->
+<div class="container-fluid">
+  <div class="row justify-content-between">
+    <div id='subTab0' name='subTab' class='col-xs-1 col-sm-3 SubTabSelect' (click)="selectSubTab('subTab0')">
+    </div>
+    <div id="divActionNav" class="col-xs-1 col-sm-12">
+      <div id="bubble_bar" class="col-md-8 bubble_bar">
+        <div style="display: inline;" *ngFor="let item of bubbleBarArr; let i=index;">
+            <span #bubblebar id="bb_{{i+1}}" name="bb_circle" class="bb_circle add-pointer " (click)="[BubbleBarFn($event, i),accordianClick(item,'BubbleBarClick')]">
+                <a role="button" href="javascript:">{{i+1}}</a>
+              </span>
+              <span class="bb_dash" *ngIf="i !== bubbleBarArr.length-1"></span>
+        </div>
+        <!-- <span id="bb_1" name="bb_circle" class="bb_circle add-pointer bb_selected" (click)="BubbleBarClick($event, 1)">
+          <a role="button" href="javascript:">1</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_2" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 2)">
+          <a role="button" href="javascript:">2</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_3" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 3)">
+          <a role="button" href="javascript:">3</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_4" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 4)">
+          <a role="button" href="javascript:">4</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_5" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 5)">
+          <a role="button" href="javascript:">5</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_6" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 6)">
+          <a role="button" href="javascript:">6</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_7" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 7)">
+          <a role="button" href="javascript:">7</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_8" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 8)">
+          <a role="button" href="javascript:">8</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_9" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 9)">
+          <a role="button" href="javascript:">9</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_10" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 10)">
+          <a role="button" href="javascript:">10</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_11" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 11)">
+          <a role="button" href="javascript:">11</a>
+        </span>
+        <span class="bb_dash"></span>
+        <span id="bb_12" name="bb_circle" class="bb_circle add-pointer" (click)="BubbleBarClick($event, 12)">
+          <a role="button" href="javascript:">12</a>
+        </span> -->
+      </div>
+      <div [hidden]="gIsNew || !isActionListVisible">
+        <div class='d-flex flex-row-reverse'>
+          <corr-detail-navigation [datasource]="'lsGridDS'" (loadDetail)="getDetail()">
+          </corr-detail-navigation>
+          <dx-select-box id="ActionSelection" #ActionSelection [dataSource]="gActionDS" displayExpr="action"
+            valueExpr="action" [(value)]="gActionSelected" placeholder="Actions..."
+            (onItemClick)="detailForm.ngSubmit.emit()" [showClearButton]="false" width="150px">
+          </dx-select-box>
+        </div>
+      </div>
+      <!-- PB LOOKUP WORK -->
+      <div [hidden]="isActionListVisible">
+        <div class='d-flex flex-row-reverse'>
+          <dx-select-box id="ActionSelection" #ActionSelection [dataSource]="pbLookupActionList" displayExpr="action"
+            valueExpr="action" [(value)]="gActionSelected" placeholder="Actions..."
+            (onItemClick)="detailForm.ngSubmit.emit()" [showClearButton]="false" width="150px">
+            <!-- itemTemplate="item" -->
+            <!-- <div *dxTemplate="let data of 'item'">
+              <div style="display:inline-block">{{data.action}}</div>
+          </div> -->
+          </dx-select-box>
+        </div>
+      </div>
+      <!-- END -->
+      <div [hidden]="!gIsNew">
+        <div class='d-flex flex-row-reverse'>
+          <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+          <input type="button" form="ngForm" class='Button' value="{{corrLocalize('save')}}"
+            (click)="detailForm.ngSubmit.emit('save')" />
+          <input type="button" class="Button" value="{{ corrLocalize('LinkToBid') }}"
+            (click)="showBookedDealLookup('bookedDealGridLookup')" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Detail Starts Here :-) -->
+  <div class="row justify-content-between"
+    style="height: 68vh; overflow-y: auto; overflow-x: hidden; padding: 0px 13px;">
+    <!-- gDetailForm Starts Here :-) -->
+    <div class="container-fluid">
+
+      <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+        <div class="row">
+          <div class="col-sm-12  ct-with-icon"
+            style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+            <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+            <span
+              class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+          </div>
+        </div>
+
+        <!--Deal locking Mechanism-->
+        <div *ngIf="isDetailLock">
+          <div style="color:red;text-align: left;">
+            <b> {{detailLockScreenMessage}} </b>
+          </div>
+        </div>
+        <!--Deal Distributon Request -->
+        <div *ngIf="isdlDistReq">
+          <corr-deal-distribution-request></corr-deal-distribution-request>
+        </div>
+        <div id="accordion" class="col-xs-12 col-sm-12 col-md-12 corrAccordianPadding">
+          <!-- Accordion Start Here :-) -->
+          <!-- <dx-accordion #accordion [collapsible]="false" (onSelectionChanged)="Change($event)"
+          [(selectedIndex)]="selectedIndex" [multiple]="false" [animationDuration]="300"> -->
+
+          <app-accordion #accordian parentAccordian="1" [selectedIndex]="selectindex" [accordianItemObj]="accordians"
+            [multiple]="isMultiple" [collapsible]="isCollapsible">
+
+
+
+            <!-- Transaction Basic Info starts here -->
+            <accordian-item index="0" childAccordian="1" #accordianItem0 class="accordianItem"
+              [title]="corrLocalize('transactionBasicInfo')" [isHidden]="isHidden" [isExpand]="isExpand"
+              (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem0)">
+              <div class="row myPanelBody" style="padding: 1%">
+                <!-- <dxi-item title="{{corrLocalize('transactionBasicInfo')}}">
+            <div class="row" style="padding: 1%"> -->
+                <!-- System Ref No. -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{corrLocalize('systemRefNo')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input formControlName="sysSeq" id="txtSystemRefNoHeader" readonly="true"
+                    class="form-control-plaintext" />
+                </div>
+
+                <!-- Status -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{corrLocalize('status')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="text" id="txtStatusDescrHeader" readonly formControlName="secStatusDescr"
+                    class="form-control-plaintext">
+                </div>
+
+                <!-- Entered By Branch -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('enteredByBranch')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input id="txtEnteredByBranchBasicInfo" formControlName="enteredByCode" class="form-control-plaintext"
+                    readonly>
+                </div>
+
+                <!-- Bid or credit checkbox -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('bidOrCredit') }}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-select-box displayExpr="val" valueExpr="id" [dataSource]="bidOrCredit" formControlName="isBidDeal"
+                    [readOnly]="disableBidFields" id="isBidDealuid"
+                    (onValueChanged)="[checkBidOrCredit(), makeMandatoryOrNonMandatory($event)]" class="form-control">
+                  </dx-select-box>
+                </div>
+
+                <!-- Site Code Lookup -->
+
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{corrLocalize('bookingBranchName')}}
+                  *</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <dx-autocomplete #branchName placeholder="{{corrLocalize('typeToSearch')}}"
+                        id="dxAutoCompleteBranch" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                        [dataSource]="autoLookupDS" valueExpr="siteName" [(value)]="gDetailDS.branchName"
+                        [elementAttr]="{ id: 'dxAutoCompleteBranch', class: 'form-control' }"
+                        (onItemClick)="itemClick($event,'SiteLookup', lookupControlsMAp)"
+                        (change)="clearLookupData('SiteLookup', lookupControlsMAp)" [showClearButton]="true"
+                        (input)="showAutolookup('site', branchName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.branchName.errors }" formControlName="branchName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.siteName}}</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.branchName.errors" class="invalid-feedback">
+                        <div *ngIf="f.branchName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupSite('SiteLookup')">
+                      </dx-button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Linked To Bid Ref. No. -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="!hideBidAmounts">
+                  {{ corrLocalize('linkedTobidRefNo') }}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="!hideBidAmounts">
+                  <a class="ct-hotLink-ViewMoreDetail"
+                    (click)="showBidSummary('bidSummaryLookup')">{{this.bidContrRefNo}}</a>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="hideBidAmounts">
+
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="hideBidAmounts">
+
+                </div>
+
+                <!-- Contract Ref No. -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('contractRefNo')}} *
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="text" id="txtContractRefNoHeader" maxlength="25"
+                    [ngClass]="{ 'is-invalid': submitted && f.contrRefNo.errors }" formControlName="contrRefNo"
+                    class="form-control" />
+                  <div *ngIf="submitted && f.contrRefNo.errors" class="invalid-feedback">
+                    <div *ngIf="f.contrRefNo.errors.required">
+                      {{corrLocalize('contractRefNoRequired')}}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Referer Required -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('refererReq')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-check-box id="chkRefererRequiredBasicInfo" (onValueChanged)="setRefererRequired($event)"
+                    type="checkbox" formControlName="isRefrReq"></dx-check-box>
+                </div>
+
+                <!-- Counter Party Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('CounterParty')}} *
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-9">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <!--
+                      NOTE: When using dx-autocomplete please keep
+                      the variable you're searching with on 1st index of
+                      targetcontrols/targetfields in ts file
+                    -->
+                      <dx-autocomplete #cpName placeholder="{{corrLocalize('typeToSearch')}}"
+                        id="dxAutoCompleteCntrParty" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                        [dataSource]="autoLookupDS" valueExpr="cbname" [(value)]="gDetailDS.cpName"
+                        [readOnly]="disableBidFields || disableReboundWithReserveFields"
+                        [elementAttr]="{ id: 'dxAutoCompleteCntrParty', class: 'form-control' }"
+                        (onItemClick)="[itemClick($event,'ctrprtyLookup', lookupControlsMAp),viewMoreDataMapToGDetailDS()]"
+                        (change)="clearLookupData('ctrprtyLookup', lookupControlsMAp)"
+                        (onValueChanged)="[clearLookupData('ctrprtyLookup', lookupControlsMAp,true),hideOrShowViewMoreButtonMethod($event.element.attributes.formcontrolname.value), viewMoreDataMapToGDetailDS(),clearControlValues()]"
+                        [showClearButton]="true" (input)="showAutolookup('counterparty', cpName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.cpName.errors }" formControlName="cpName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.cbname}}</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.cpName.errors" class="invalid-feedback">
+                        <div *ngIf="f.cpName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupCounterParty('ctrprtyLookup')"
+                        [disabled]="disableBidFields || disableReboundWithReserveFields">
+                      </dx-button>
+                    </div>
+                    <a class="col-xs-12 col-sm-12 col-md-12 ct-hotLink-ViewMoreDetail"
+                      *ngIf="hideOrShowViewMoreButtonForCounterParty && gDetailDS.cpName"
+                      (click)="getCpDetail()">{{corrLocalize('viewMoreDetails')}}</a>
+                  </div>
+                </div>
+
+                <!-- DCR Name, FormControlName Missing, Dummy value present -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('dcrName')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="gDetailDS.dcrName">
+                  <input id="txtDcrNameBasicInfo" readonly formControlName="dcrName" class="form-control-plaintext" />
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="!gDetailDS.dcrName">
+                  <input id="txtDcrNameBasicInfo" readonly [(value)]="showNA" class="form-control-plaintext" />
+                </div>
+
+
+                <!-- ICR Name, FormControlName Missing, Dummy value present -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('icrName')}}</div>
+                <!-- TODO: Form Control Name to be added for this field -->
+                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="gDetailDS.icrName">
+                  <input id="txtIcrNameBasicInfo" readonly formControlName="icrName" class="form-control-plaintext" />
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="!gDetailDS.icrName">
+                  <input id="txtIcrNameBasicInfo" readonly [(value)]="showNA" class="form-control-plaintext" />
+                </div>
+
+                <!-- Counter Party Branch Name -->
+                <div class="col-xs-12 col-sm-6 col-md-3" style="margin-top: 1%; margin-bottom: 1%">
+                  {{corrLocalize('counterPartyBranchName')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3" style="margin-bottom: 1%">
+                  <input id="txtCounterPartyBranchNameBasicInfo" maxlength="35" formControlName="cpBranchName"
+                    class="form-control" />
+                </div>
+
+                <!-- City -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('city')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input id="txtCityBasicInfo" readonly="true" formControlName="cityName"
+                    class="form-control-plaintext" />
+                </div>
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up(11 ? 11 : 10)" class="material-icons">arrow_downward</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+              <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem0,'down'),moveUpAndDownIndex(bubbleBarObjArr,bubbleBarObjArr.length -1)]" class="material-icons">arrow_downward</i>
+<!-- work for accordian -->
+
+              </div>
+              <div class="accordionNext">
+                <i (click)="[accordianClick(accordianItem0,'next'),forwardIndex(bubbleBarObjArr,accordianItem0.index)]" class="material-icons">arrow_forward</i>
+              </div>
+            </div>
+            </accordian-item>
+            <!-- </dxi-item>  -->
+            <!-- Transaction Basic Info Ends here-->
+
+            <!-- Transaction General info starts here -->
+            <accordian-item index="1" childAccordian="1" #accordianItem1 class="accordianItem"
+              [title]="corrLocalize('transactionGeneralInfo')" [isHidden]="isHidden" [isExpand]="isExpand" (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem1)">
+              <div class="row myPanelBody" style="padding: 1%">
+                <!-- <dxi-item title="{{corrLocalize('transactionGeneralInfo')}}">
+            <div class="row" style="padding: 1%"> -->
+                <!-- Product Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Product')}} *</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <dx-autocomplete #prodName placeholder="{{corrLocalize('typeToSearch')}}"
+                        id="dxAutoCompleteProduct" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                        [dataSource]="autoLookupDS" valueExpr="productName" [(value)]="gDetailDS.prodName"
+                        [readOnly]="disableBidFields || disableReboundWithReserveFields"
+                        [elementAttr]="{ id: 'dxAutoCompleteProduct', class: 'form-control' }"
+                        (onItemClick)="itemClick($event,'productLookup', lookupControlsMAp)"
+                        (change)="clearLookupData('productLookup', lookupControlsMAp)"
+                        (onValueChanged)="getProductTypeDetailsForNew()" [showClearButton]="true"
+                        (input)="showAutolookup('product', prodName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.prodName.errors }" formControlName="prodName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{ item.productCode }} ({{ item.productName }})</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.prodName.errors" class="invalid-feedback">
+                        <div *ngIf="f.prodName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupProduct('productLookup')"
+                        [disabled]="disableBidFields || disableReboundWithReserveFields">
+                      </dx-button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Product Category -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('productCategory')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-select-box displayExpr="val" valueExpr="id"
+                    placeholder="{{corrLocalize('chooseProductCategory')}}" [dataSource]="productCategoryType"
+                    formControlName="isFunded" readOnly="'readOnly'" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.isFunded.errors }" [showClearButton]="false">
+                  </dx-select-box>
+                  <!-- [disabled]="disableBidFields" -->
+                  <div *ngIf="submitted && f.isFunded.errors" class="invalid-feedback">
+                    <div *ngIf="f.isFunded.errors.required">
+                      {{corrLocalize('pleaseChooseProductCat')}}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Incidental Deal -->
+                <!-- <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('incidentalDeal')}} *
+              </div>
+              <div class="col-xs-12 col-sm-6 col-md-3">
+                <dx-select-box displayExpr="val" valueExpr="id" id="incidentaluid"
+                  (onValueChanged)="makeNoneRed($event)" placeholder="{{ corrLocalize('chooseIncidentalDeal') }}"
+                  [showClearButton]="false" [disabled]="disableBidFields" [dataSource]="incidentalDeal"
+                  formControlName="incdntDlIndctr" [ngClass]="{'is-invalid': submitted && f.incdntDlIndctr.errors}">
+                </dx-select-box>
+                <div *ngIf="submitted && f.incdntDlIndctr.errors" class="invalid-feedback">
+                  <div *ngIf="f.incdntDlIndctr.errors.required">
+                    {{corrLocalize('pleaseChooseIncdnDlIndctr')}}
+                  </div>
+                </div>
+              </div> -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('incidentalDeal') }}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-select-box displayExpr="val" valueExpr="id" id="incidentaluid"
+                    (onValueChanged)="displayChangeIncidentalDealIndicator()"
+                    placeholder="{{ corrLocalize('chooseIncidentalDeal') }}" [showClearButton]="false"
+                    [readOnly]="disableBidFields || disableReboundWithReserveFields" [dataSource]="incidentalDeal"
+                    formControlName="incdntDlIndctr"
+                    [ngClass]="isIncdentalDealIndicatorChange ? 'ng-untouched ng-pristine ng-valid dx-selectbox dx-textbox ct-dx-editor-outlined-custom-class dx-widget dx-dropdowneditor-button-visible dx-dropdowneditor dx-dropdowneditor-field-clickable' : 'ng-untouched ng-pristine ng-valid dx-selectbox dx-textbox dx-texteditor dx-editor-outlined dx-widget dx-dropdowneditor-button-visible dx-dropdowneditor dx-dropdowneditor-field-clickable'">
+                  </dx-select-box>
+                </div>
+
+                <!-- LGD -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('lgdCap')}} *</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input id="txtLgdBasicInfo" formControlName="lgdName" readonly="true"
+                    class="form-control-plaintext" />
+                  <div *ngIf="submitted && f.lgdName.errors" class="invalid-feedback">
+                    <div *ngIf="f.lgdName.errors.required">
+                      {{corrLocalize('required')}}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Goods Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('goods/commodity')}}
+                  <span *ngIf="!hideAsterick">*</span></div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <dx-autocomplete #gdsName placeholder="{{corrLocalize('typeToSearch')}}" id="dxAutoCompleteGoods"
+                        searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                        valueExpr="gdsName" [(value)]="gDetailDS.gdsName"
+                        [elementAttr]="{ id: 'dxAutoCompleteGoods', class: 'form-control' }"
+                        (onItemClick)="itemClick($event,'goodsLookup', lookupControlsMAp)"
+                        (change)="clearLookupData('goodsLookup', lookupControlsMAp)" [showClearButton]="true"
+                        (input)="showAutolookup('goods', gdsName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.gdsName.errors }" formControlName="gdsName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.gdsName}}</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.gdsName.errors" class="invalid-feedback">
+                        <div *ngIf="f.gdsName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupGoods('goodsLookup')">
+                      </dx-button>
+                    </div>
+                  </div>
+                </div>
+
+
+                <!-- Sector Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Sector')}} <span
+                    *ngIf="!hideAsterick">*</span>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <dx-autocomplete #sctrName placeholder="{{corrLocalize('typeToSearch')}}"
+                        id="dxAutoCompleteSector" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                        [dataSource]="autoLookupDS" valueExpr="sectorName" [(value)]="gDetailDS.sctrName"
+                        [elementAttr]="{ id: 'dxAutoCompleteSector', class: 'form-control' }"
+                        (onItemClick)="itemClick($event,'sectorLookup', lookupControlsMAp)"
+                        (change)="clearLookupData('sectorLookup', lookupControlsMAp)" [showClearButton]="true"
+                        (input)="showAutolookup('sector', sctrName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.sctrName.errors }" formControlName="sctrName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.sectorName}}</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.sctrName.errors" class="invalid-feedback">
+                        <div *ngIf="f.sctrName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupSector('sectorLookup')">
+                      </dx-button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Applicant Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Applicant')}} <span
+                    *ngIf="!hideAsterick">*</span>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-9">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <dx-autocomplete #applName placeholder="{{corrLocalize('typeToSearch')}}"
+                        id="dxAutoCompleteApplicant" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                        [dataSource]="autoLookupDS" valueExpr="appName" [(value)]="gDetailDS.applName"
+                        [elementAttr]="{ id: 'dxAutoCompleteApplicant', class: 'form-control' }"
+                        (onItemClick)="[itemClick($event, 'applicantLookup', lookupControlsMAp), getApplicantDetail()]"
+                        (change)="clearLookupData('applicantLookup', lookupControlsMAp)"
+                        (onValueChanged)="[getApplicantDetail(),hideOrShowViewMoreButtonMethod($event.element.attributes.formcontrolname.value)]"
+                        [showClearButton]="true" (input)="showAutolookup('applicant', applName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.applName.errors }" formControlName="applName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.appName}}</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.applName.errors" class="invalid-feedback">
+                        <div *ngIf="f.applName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupApplicant('applicantLookup')">
+                      </dx-button>
+                    </div>
+                    <a class="col-xs-12 col-sm-12 col-md-12 ct-hotLink-ViewMoreDetail"
+                      *ngIf="hideOrShowViewMoreButtonForApplicant && gDetailDS.applName"
+                      (click)="ShowLookup('applicantViewMoreDetails')">{{corrLocalize('viewMoreDetails')}}</a>
+
+                  </div>
+                </div>
+
+                <!-- <div class="col-xs-12 col-sm-6 col-md-9">
+                                <div class="row">
+                                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                        <dx-text-box id="txtcbCodeBasicInfo" formControlName="applName"
+                                            [elementAttr]="{ id: 'txtcbCodeBasicInfo', class: 'form-control' }"
+                                            [ngClass]="{ 'is-invalid': submitted && f.applName.errors }"
+                                            (onValueChanged)="getApplicantDetail()">
+                                        </dx-text-box>
+                                        <div *ngIf="submitted && f.applName.errors" class="invalid-feedback">
+                                            <div *ngIf="f.applName.errors.required">
+                                                {{corrLocalize('required')}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button">
+                                        <dx-button icon="search" (click)="ShowLookupApplicant('applicantLookup')">
+                                        </dx-button>
+                                    </div>
+                                    <a class="col-xs-12 col-sm-12 col-md-12"
+                                        (click)="ShowLookup('applicantViewMoreDetails')"
+                                        style="margin-bottom: 2%; cursor: pointer; color: teal;">{{corrLocalize('viewMoreDetails')}}</a>
+                                </div>
+                            </div> -->
+
+                <!-- Beneficiary Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Beneficiary')}} *
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-9">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <dx-autocomplete #beneName placeholder="{{corrLocalize('typeToSearch')}}"
+                        id="dxAutoCompleteBeneficiary" searchMode="startswith" [minSearchLength]="2"
+                        [searchTimeout]="500" [dataSource]="autoLookupDS" valueExpr="beneName"
+                        [(value)]="gDetailDS.beneName"
+                        [elementAttr]="{ id: 'dxAutoCompleteBeneficiary', class: 'form-control' }"
+                        (onItemClick)="[itemClick($event,'beneficiaryLookup', lookupControlsMAp), getBeneDetail()]"
+                        (change)="clearLookupData('beneficiaryLookup', lookupControlsMAp)"
+                        (onValueChanged)="[getBeneDetail(),hideOrShowViewMoreButtonMethod($event.element.attributes.formcontrolname.value)]"
+                        [showClearButton]="true" (input)="showAutolookup('beneficiary', beneName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.beneName.errors }" formControlName="beneName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.beneName}}</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.beneName.errors" class="invalid-feedback">
+                        <div *ngIf="f.beneName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupBeneficiary('beneficiaryLookup')">
+                      </dx-button>
+                    </div>
+                    <a class="col-xs-12 col-sm-12 col-md-12 ct-hotLink-ViewMoreDetail"
+                      *ngIf="hideOrShowViewMoreButtonForBeneficiary && gDetailDS.beneName"
+                      (click)="ShowLookup('beneficiaryViewMoreDetails')">{{corrLocalize('viewMoreDetails')}}</a>
+
+                  </div>
+                </div>
+                <!-- <div class="col-xs-12 col-sm-6 col-md-9">
+                                <div class="row">
+                                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                        <dx-text-box id="txtcbCodeBasicInfo" formControlName="beneName"
+                                            [elementAttr]="{ id: 'txtcbCodeBasicInfo', class: 'form-control' }"
+                                            [ngClass]="{ 'is-invalid': submitted && f.beneName.errors }"
+                                            (onValueChanged)="getBeneDetail()">
+                                        </dx-text-box>
+                                        <div *ngIf="submitted && f.beneName.errors" class="invalid-feedback">
+                                            <div *ngIf="f.beneName.errors.required">
+                                                {{corrLocalize('required')}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button">
+                                        <dx-button icon="search" (click)="ShowLookupBeneficiary('beneficiaryLookup')">
+                                        </dx-button>
+                                    </div>
+                                    <a class="col-xs-12 col-sm-12 col-md-12"
+                                        (click)="ShowLookup('beneficiaryViewMoreDetails')"
+                                        style="margin-bottom: 2%; cursor: pointer; color: teal;">{{corrLocalize('viewMoreDetails')}}</a>
+                                </div>
+                            </div> -->
+
+                <!-- Beneficiary Ho Country -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('beneHoCtry')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input id="txtBeneHoCtry" formControlName="beneHoCtryName" readonly="true"
+                    class="form-control-plaintext" />
+                </div>
+
+                <!-- Client Type Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('ClientType')}} *</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <dx-autocomplete #ctTypeName placeholder="{{corrLocalize('typeToSearch')}}"
+                        id="dxAutoCompleteCtType" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                        [dataSource]="autoLookupDS" valueExpr="ctName" [(value)]="gDetailDS.ctTypeName"
+                        [elementAttr]="{ id: 'dxAutoCompleteCtType', class: 'form-control' }"
+                        (onItemClick)="itemClick($event,'clienttypeLookup', lookupControlsMAp)"
+                        (change)="clearLookupData('clienttypeLookup', lookupControlsMAp)" [showClearButton]="true"
+                        (input)="showAutolookup('clienttype', ctTypeName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.ctTypeName.errors }" formControlName="ctTypeName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.ctName}}</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.ctTypeName.errors" class="invalid-feedback">
+                        <div *ngIf="f.ctTypeName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupClientType('clienttypeLookup')">
+                      </dx-button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                        <input id="txtClientTypeOtherInformation" formControlName="ctTypeName"
+                                            [ngClass]="{ 'is-invalid': submitted && f.ctTypeName.errors }"
+                                            class="form-control" />
+                                        <div *ngIf="submitted && f.ctTypeName.errors" class="invalid-feedback">
+                                            <div *ngIf="f.ctTypeName.errors.required">
+                                                {{corrLocalize('required')}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button">
+                                        <dx-button icon="search" (click)="ShowLookupClientType('clienttypeLookup')">
+                                        </dx-button>
+                                    </div>
+                                </div>
+                            </div> -->
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+              <!-- work for accordian -->
+            
+                            <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+                              <i (click)="[accordianClick(accordianItem1,'previous'),backwardIndex(bubbleBarObjArr,accordianItem1.index)]" class="material-icons">arrow_back</i>
+              <!-- work for accordian -->
+            
+                            </div>
+            
+                            <div class="accordionNext">
+              <!-- work for accordian -->
+            
+                              <i (click)="[accordianClick(accordianItem1,'next'),forwardIndex(bubbleBarObjArr,accordianItem1.index)]" class="material-icons">arrow_forward</i>
+              <!-- work for accordian -->
+            
+                            </div>
+                          </div>
+
+            </accordian-item>
+            <!-- </dxi-item>  -->
+            <!-- Transaction General Info Ends here-->
+
+            <!-- Transaction Period starts here -->
+            <accordian-item index="2" childAccordian="1" #accordianItem2 class="accordianItem"
+              [title]="corrLocalize('transactionPeriod')" [isHidden]="isHidden" [isExpand]="isExpand" (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem2)">
+              <div class="row myPanelBody" style="padding: 1%">
+                <!-- <dxi-item title="{{corrLocalize('transactionPeriod')}}">
+            <div class="row" style="padding: 1%;"> -->
+                <!-- Open Ended Tenor -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('openEndedTenor')}} *
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-select-box displayExpr="val" valueExpr="id"
+                    (onValueChanged)="[toggleTransactionControlsAccToOpenEndedTenor(), togglePartControlsAccToOpenEndedTenor()]"
+                    placeholder="{{corrLocalize('chooseOpenEndedTenor')}}" [dataSource]="openEndedTenor"
+                    [readOnly]="true" formControlName="isOpenEnd" [showClearButton]="false" class="form-control">
+                  </dx-select-box>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label"></div>
+                <div class="col-xs-12 col-sm-6 col-md-3"></div>
+                <!-- </div> -->
+
+                <!-- <div class="row" style="padding: 1%"> -->
+                <!-- Original Exposure Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{corrLocalize('originalExposureDate')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" readonly="true" formControlName="origStDate"
+                    (change)="updateOriginalExposureDate()" class="form-control-plaintext" />
+                </div>
+                <!-- Exposure Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('exposureDate')}} *
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" id="exposureDate" [readOnly]="disableReboundWithReserveFields"
+                    [ngClass]="{ 'is-invalid': submitted && f.stDate.errors || errorForBidStDateCheck.isError }"
+                    formControlName="stDate" (change)="[
+                  validateMaturityDate_ExposureDate('matDate', 'stDate'),
+                  validateBidStDateCredStDate(),
+                  validateLcExpiryDate_ExposureDate('stDate', 'expDate'),
+                   updateOriginalExposureDate()
+                   ]
+                                      " class="form-control" />
+                  <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="errorForBidStDateCheck.isError"
+                    class="invalid-feedback d-block" style="text-align: center">
+                    {{ errorForBidStDateCheck.message }}
+                  </div>
+                  <!-- <div *ngIf="submitted && f.stDate.errors" class="invalid-feedback">
+                  <div *ngIf="f.stDate.errors.required">
+                    {{corrLocalize('enterExposureDate')}}
+                  </div>
+                </div> -->
+                </div>
+
+                <!-- LC Expiry Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('lcExpiryDate')}} *
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" id="lcExpiryDate" formControlName="expDate"
+                    [readOnly]="disableReboundWithReserveFields"
+                    [ngClass]="{ 'is-invalid': submitted && f.expDate.errors }" (change)="[validateLatestShipDate_LcExpiry('lastShipDate', 'expDate'),
+                  validateLcExpiryDate_ExposureDate('stDate', 'expDate'),
+                  updateMaturityOrLcExpiry('expDate'), validateBidMatCredMat()]" class="form-control" />
+                  <div *ngIf="submitted && f.expDate.errors" class="invalid-feedback">
+                    <div *ngIf="f.expDate.errors.required">
+                      {{corrLocalize('enterLcExpDate')}}
+                    </div>
+                  </div>
+                  <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="dealCommon.ErrorForLcExpiryCheckByExposure.isError"
+                    class="invalid-feedback d-block" style="text-align: center">
+                    {{ dealCommon.ErrorForLcExpiryCheckByExposure.message }}</div>
+                </div>
+                <!-- Latest Shipment Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('latestShipmentDate')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" id="lastShipDate" [readOnly]="disableReboundWithReserveFields"
+                    (change)="[validateLatestShipDate_ExposureDate('stDate', 'lastShipDate'), validateLatestShipDate_LcExpiry('lastShipDate', 'expDate')]"
+                    formControlName="lastShipDate" [ngClass]="{ 'is-invalid': submitted && f.lastShipDate.errors }"
+                    class="form-control" />
+                  <!-- <div *ngIf="submitted && f.lastShipDate.errors" class="invalid-feedback">
+                  <div *ngIf="f.lastShipDate.errors.required">
+                    {{corrLocalize('enterLatestShipmentDate')}}
+                  </div>
+                  min="{{originalExposureDate | date:'yyyy-MM-dd'}}"
+                </div> -->
+                  <div class="col-xs-12 col-sm-12 col-md-12"
+                    *ngIf="dealCommon.ErrorForLatestShipmentCheckByExposure.isError" class="invalid-feedback d-block">
+                    {{ dealCommon.ErrorForLatestShipmentCheckByExposure.message }}</div>
+                  <div class="col-xs-12 col-sm-12 col-md-12"
+                    *ngIf="!dealCommon.ErrorForLatestShipmentCheckByExposure.isError && dealCommon.ErrorForLatestShipmentCheckByLcExpiry.isError"
+                    class="invalid-feedback d-block">
+                    {{ dealCommon.ErrorForLatestShipmentCheckByLcExpiry.message }}</div>
+                </div>
+
+                <!-- Tenor Period -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('tenorPeriod') }}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input #value type="number" min="0" max="9999" id="tenorPeriod"
+                    [className]="toggleClass ? 'form-control-plaintext' : 'form-control'"
+                    [readOnly]="disableReboundWithReserveFields" (change)="[maturityDateUpdateWithTenorAndDoc('deffPyDays'),
+                           validateBidTenorPeriod()]" oninput="validity.valid || (value='');"
+                    formControlName="deffPyDays" [ngClass]="{
+                  'is-invalid': (isMandatoryDealTenorPeriod && value.value == 0) || errorForBidTenorCheck.isError
+                }" class="form-control" />
+                  <div *ngIf="isMandatoryDealTenorPeriod" class="invalid-feedback">
+                    <div *ngIf="isMandatoryDealTenorPeriod && value.value == 0">
+                      {{ errorForTenor.message }}
+                    </div>
+                  </div>
+                  <div *ngIf="errorForBidTenorCheck.isError" class="invalid-feedback">
+                    {{ errorForBidTenorCheck.message }}
+                  </div>
+                </div>
+                <!-- Documentation Days -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('documentationDays')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="number" min="0" max="9999" id="documentationDays"
+                    [readOnly]="disableReboundWithReserveFields"
+                    (change)="[maturityDateUpdateWithTenorAndDoc('docDays'), validateBidDocDays()]"
+                    oninput="validity.valid || (value='');" formControlName="docDays" class="form-control" />
+                </div>
+                <!-- Maturity Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('maturityDate')}} <span
+                    *ngIf="!hideAstericksFromLcAndMatDate">*</span>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" id="matDate" formControlName="matDate" [readonly]="disableReboundWithReserveFields"
+                    [ngClass]="{ 'is-invalid': submitted && f.matDate.errors || errorForBidMatCheck.isError || errorForBidDocDays.isError }"
+                    (change)="[updateMaturityOrLcExpiry('matDate'),
+                  validatePartMatDate_TransMatDate('purchaseMatDate', 'matDate'),
+                  validateMaturityDate_ExposureDate('matDate', 'stDate'),
+                  validateMaturityDate_CurrentBusinessDate('matDate'),
+                  validateMaturityDate_LcExpiryDate('matDate', 'expDate'),
+                  validateBidTenorPeriod(),
+                  validateBidMatCredMat()
+                  ]" class="form-control" />
+
+                  <div *ngIf="submitted && f.matDate.errors" class="invalid-feedback">
+                    <div *ngIf="f.matDate.errors.required">
+                      {{corrLocalize('enterMatDate')}}
+                    </div>
+                  </div>
+                  <div class="col-xs-12 col-sm-12 col-md-12"
+                    *ngIf="dealCommon.ErrorForMaturityDateCheckByExposure.isError" class="invalid-feedback d-block">
+                    {{ dealCommon.ErrorForMaturityDateCheckByExposure.message }}</div>
+                  <div class="col-xs-12 col-sm-12 col-md-12"
+                    *ngIf="dealCommon.ErrorForMaturityDateCheckByExposure.isError && dealCommon.ErrorForMaturityDateCheckByCurrentBusinessDate.isError"
+                    class="invalid-feedback d-block">
+                    {{ dealCommon.ErrorForMaturityDateCheckByCurrentBusinessDate.message }}</div>
+                  <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="
+                !dealCommon.ErrorForMaturityDateCheckByCurrentBusinessDate.isError &&
+                    !dealCommon.ErrorForMaturityDateCheckByExposure.isError &&
+                    dealCommon.ErrorForMaturityDateCheckByLcExpiryDate.isError
+                  " class="invalid-feedback d-block">
+                    {{ dealCommon.ErrorForMaturityDateCheckByLcExpiryDate.message }}
+                  </div>
+                  <div *ngIf="errorForBidMatCheck.isError" class="invalid-feedback">
+                    {{ errorForBidMatCheck.message }}
+                  </div>
+                  <div *ngIf="errorForBidDocDays.isError" class="invalid-feedback">
+                    {{ errorForBidDocDays.message }}
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+
+              <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem2,'previous'),backwardIndex(bubbleBarObjArr,accordianItem2.index)]" class="material-icons">arrow_back</i>
+<!-- work for accordian -->
+
+              </div>
+              <div class="accordionNext">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem2,'next'),forwardIndex(bubbleBarObjArr,accordianItem2.index)]" class="material-icons">arrow_forward</i>
+<!-- work for accordian -->
+
+              </div>
+            </div>
+            </accordian-item>
+            <!-- </dxi-item>  -->
+            <!-- Transaction period end here -->
+            <!-- Asset value starts here -->
+            <accordian-item index="3" childAccordian="1" #accordianItem3 class="accordianItem"
+              [title]="corrLocalize('assetValue')" [isHidden]="isHidden" [isExpand]="isExpand" (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem3)">
+              <div class="row myPanelBody" style="padding: 1%">
+                <!-- <dxi-item title="{{corrLocalize('assetValue')}}">
+            <div class="row" style="padding: 1%;"> -->
+                <!-- Currency Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('transCcy&Amount')}} *
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-3 col-sm-3 col-md-3" style="margin: 0%; padding: 0%">
+                      <dx-autocomplete #ccyName id="dxAutoCompleteCustCode" searchMode="startswith"
+                        [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS" valueExpr="ccyName"
+                        [readOnly]="disableBidFields || disableReboundWithReserveFields" [(value)]="gDetailDS.ccyName"
+                        (onItemClick)="[itemClick($event,'ccyLookup',lookupControlsMAp), counterValueCalc_CurrencyChange()]"
+                        [elementAttr]="{ id: 'dxAutoCompleteCustCode', class: 'form-control' }"
+                        [ngClass]="{ 'is-invalid': submitted && f.ccyName.errors }"
+                        (change)="clearLookupData('ccyLookup',lookupControlsMAp)"
+                        (onValueChanged)="counterValueCalc_CurrencyChange()"
+                        (input)="showAutolookup('currency',ccyName)" formControlName="ccyName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.ccyName}} </span>
+                        </div>
+
+                      </dx-autocomplete>
+                      <!-- <input id="txtTransCcyCode&Exposures" [readonly]="disableBidFields" formControlName="ccyCode"
+                      class="form-control" /> -->
+                    </div>
+
+                    <div class="col-xs-7 col-sm-7 col-md-7" style="margin: 0%; padding: 0%">
+                      <input #amount corrCurrencyAmountDirective precision="2" [inputValue]="amount.value"
+                        id="txtTransCcyAmount&Exposures" formControlName="amount"
+                        [readonly]="disableReboundWithReserveFields"
+                        [ngClass]="{ 'is-invalid': submitted && f.amount.errors }"
+                        (change)="counterValueCalc($event.target.attributes['formcontrolname'].nodeValue);"
+                        class="form-control-right" />
+                      <div *ngIf="submitted && f.amount.errors" class="invalid-feedback">
+                        <div *ngIf="f.amount.errors.required">
+                          {{corrLocalize('enterAmount')}}
+                        </div>
+                      </div>
+                      <!-- <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="dealCommon.ErrorForAmountByBidAmount.isError"
+                      class="invalid-feedback d-block">
+                      {{dealCommon.ErrorForAmountByBidAmount.message}}
+                    </div> -->
+                    </div>
+
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupCurrency('ccyLookup')">
+                      </dx-button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtCounterValueIncomeSummary" formControlName="amountCv" readonly="true"
+                        class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{sysParamsCode}}]
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tolerance Percentage -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{corrLocalize('tolerancePercentage')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-8">
+                  <div class="row">
+                    <!-- Plus sign -->
+                    <div class="row ct-Div-Label-Plus">+</div>
+                    <div class="col-xs-2 col-sm-2 col-md-2">
+                      <input type="number" min="0" max="100" formControlName="postvTlrnce"
+                        [readonly]="disableReboundWithReserveFields" oninput="validity.valid || (value='');" (change)="
+                      postvTlrnceChange(
+                          $event.target.attributes['formcontrolname'].nodeValue
+                        )
+                      " id="txtTolerancePercentageAmount&Exposures" class="form-control-right" />
+                    </div>
+                    <span class="row ct-Div-Label-OR">or</span>
+                    <!-- Minus sign -->
+                    <div class="row ct-Div-Label-Minus">-</div>
+                    <div class="col-xs-2 col-sm-2 col-md-2">
+                      <input type="number" min="0" max="100" formControlName="negtvTlrnce"
+                        [readonly]="disableReboundWithReserveFields" oninput="validity.valid || (value='');"
+                        id="txtTolerancePercentageNegAmount&Exposures" class="form-control-right" />
+                    </div>
+                  </div>
+                </div>
+
+
+                <!-- Tolerance Amount -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{corrLocalize('toleranceAmount')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtToleranceAmountAmount&Exposures" readonly formControlName="tolAmount"
+                        class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{gDetailForm.controls.ccyName.value}}]
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtToleranceAmountCounterValueIncomeSummary" readonly formControlName="tolAmountCv"
+                        readonly="true" class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{sysParamsCode}}]
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Maximum Trans. Amount  -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{corrLocalize('maximumTransAmount')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtmaximumTransAmountAmount&Exposures" class="form-control-plaintext-right" readonly
+                        formControlName="maxTrxAmount"
+                        (change)="counterValueCalc($event.target.attributes['formcontrolname'].nodeValue);" />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{gDetailForm.controls.ccyName.value}}]
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtMaximumTransAmountCounterValueIncomeSummary" readonly="true"
+                        formControlName="maxTrxAmountCv" class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{sysParamsCode}}]
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+
+              <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem3,'previous'),backwardIndex(bubbleBarObjArr,accordianItem3.index)]" class="material-icons">arrow_back</i>
+<!-- work for accordian -->
+
+              </div>
+              <div class="accordionNext">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem3,'next'),forwardIndex(bubbleBarObjArr,accordianItem3.index)]" class="material-icons">arrow_forward</i>
+<!-- work for accordian -->
+
+              </div>
+            </div>
+            </accordian-item>
+            <!-- </dxi-item>  -->
+            <!-- Asset value end here -->
+
+            <!-- Participation Bought Basic Info starts here -->
+
+            <accordian-item index="4" childAccordian="1" #accordianItem4 class="accordianItem" [isHidden]="isHidden"
+              [isExpand]="isExpand" (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem4)" [title]="corrLocalize('partBoughtBasicInfo')">
+              <div class="row myPanelBody" style="padding: 1%">
+                <!-- <dxi-item title="{{corrLocalize('partBoughtBasicInfo')}}">
+            <div class="row" style="padding: 1%"> -->
+                <!-- Seller Ref. No. -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('sellerRefNo')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input formControlName="sellerRefNo" maxlength="25" id="txtSellerRefNoHeader" class="form-control" />
+                </div>
+
+                <!-- TFS/LC Ref No. -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('tfs/LcRefNo')}} <span
+                    *ngIf="!hideAsterick">*</span>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="text" id="txtTfsLcRefNoHeader" maxlength="25"
+                    [ngClass]="{ 'is-invalid': submitted && f.tfsRefNo.errors }" formControlName="tfsRefNo"
+                    class="form-control" />
+                  <div *ngIf="submitted && f.tfsRefNo.errors" class="invalid-feedback">
+                    <div *ngIf="f.tfsRefNo.errors.required">
+                      {{corrLocalize('tfsLcRefNoRequired')}}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Seller Lookup -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('seller')}} *</div>
+
+                <div class="col-xs-12 col-sm-6 col-md-9">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                      <dx-autocomplete #sellerCpName placeholder="{{corrLocalize('typeToSearch')}}"
+                        id="dxAutoCompleteSeller" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                        [dataSource]="autoLookupDS" valueExpr="cbname" [(value)]="gDetailDS.sellerCpName"
+                        [elementAttr]="{ id: 'dxAutoCompleteSeller', class: 'form-control' }"
+                        (onItemClick)="[itemClick($event,'sellerLookup', lookupControlsMAp), viewMoreDataMapToGDetailDS(true)]"
+                        (change)="clearLookupData('sellerLookup', lookupControlsMAp)"
+                        (onValueChanged)="[viewMoreDataMapToGDetailDS(true),hideOrShowViewMoreButtonMethod($event.element.attributes.formcontrolname.value)]"
+                        [showClearButton]="true" (input)="showAutolookup('counterparty', sellerCpName)"
+                        [ngClass]="{ 'is-invalid': submitted && f.sellerCpName.errors }" formControlName="sellerCpName">
+                        <div *dxTemplate="let item of 'item'">
+                          <span>{{item.cbname}}</span>
+                        </div>
+                      </dx-autocomplete>
+                      <div *ngIf="submitted && f.sellerCpName.errors" class="invalid-feedback">
+                        <div *ngIf="f.sellerCpName.errors.required">
+                          {{corrLocalize('required')}}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                      <dx-button icon="search" (click)="ShowLookupSeller('sellerLookup')">
+                      </dx-button>
+                    </div>
+                    <a class="col-xs-12 col-sm-12 col-md-12 ct-hotLink-ViewMoreDetail"
+                      *ngIf="hideOrShowViewMoreButtonForSeller && gDetailDS.sellerCpName"
+                      (click)="getCpDetail(true)">{{corrLocalize('viewMoreDetails')}}</a>
+                  </div>
+                </div>
+
+                <!-- <div class="col-xs-12 col-sm-6 col-md-9">
+                                <div class="row">
+                                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                        <dx-text-box id="txtcbCodeBasicInfo" formControlName="sellerCpName"
+                                            [elementAttr]="{ id: 'txtcbCodeBasicInfo', class: 'form-control' }"
+                                            [ngClass]="{ 'is-invalid': submitted && f.sellerCpName.errors }"
+                                            (onValueChanged)="viewMoreDataMapToGDetailDS(true)">
+                                        </dx-text-box>
+                                        <div *ngIf="submitted && f.sellerCpName.errors" class="invalid-feedback">
+                                            <div *ngIf="f.sellerCpName.errors.required">
+                                                {{corrLocalize('required')}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button">
+                                        <dx-button icon="search" (click)="ShowLookupSeller('sellerLookup')">
+                                        </dx-button>
+                                    </div>
+                                    <a class="col-xs-12 col-sm-12 col-md-12" (click)="getCpDetail(true)"
+                                        style="margin-bottom: 2%; cursor: pointer; color: teal;">{{corrLocalize('viewMoreDetails')}}</a>
+                                </div>
+                            </div> -->
+
+                <!-- Seller Country -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('sellerCtry')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input id="txtSellerCountry" formControlName="sellerCtry" class="form-control-plaintext" readonly />
+                </div>
+
+                <!-- Seller Branch Name -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('sellerBranchName')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input id="txtSellerBranchName" formControlName="sellerCpBranchName" class="form-control" />
+                </div>
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+              <!-- work for accordian -->
+            
+                            <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+                              <i (click)="[accordianClick(accordianItem4,'previous'),backwardIndex(bubbleBarObjArr,accordianItem4.index)]" class="material-icons">arrow_back</i>
+              <!-- work for accordian -->
+            
+                            </div>
+                            <div class="accordionNext">
+              <!-- work for accordian -->
+            
+                              <i (click)="[accordianClick(accordianItem4,'next'),forwardIndex(bubbleBarObjArr,accordianItem4.index)]" class="material-icons">arrow_forward</i>
+              <!-- work for accordian -->
+            
+                            </div>
+                          </div>
+            </accordian-item>
+
+            <!-- </dxi-item>  -->
+            <!-- Participation Bought Basic Info end here -->
+            <!-- Participation Bought Period starts here -->
+            <accordian-item index="5" childAccordian="1" #accordianItem5 class="accordianItem" [isHidden]="isHidden"
+            [isExpand]="isExpand" (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem5)" [title]="corrLocalize('partBoughtPeriod')">
+              <div class="row myPanelBody" style="padding: 1%">
+
+
+                <!-- <dxi-item title="{{corrLocalize('partBoughtPeriod')}}">
+            <div class="row" style="padding: 1%"> -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('openEndedTenor')}}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-select-box displayExpr="val" valueExpr="id" id="purchaseIsOpenEnded"
+                    placeholder="{{corrLocalize('chooseOpenEndedTenor')}}" [dataSource]="openEndedTenor"
+                    [readOnly]="true" formControlName="purchaseIsOpenEnded" [showClearButton]="false"
+                    class="form-control">
+                  </dx-select-box>
+                </div>
+
+                <!-- Auto Renewal?, checkbox -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('autoRenewal')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-check-box id="chkAutoRenewal" type="checkbox">
+                  </dx-check-box>
+                </div>
+
+                <!-- Original Purchase Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{corrLocalize('originalPurchaseDate')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" (change)="updateOriginalPurchaseDate()" readonly formControlName="origPurchaseDate"
+                    class="form-control" />
+                </div>
+
+                <!-- Purchase Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('purchaseDate')}} *
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" formControlName="purchaseDate"
+                    (change)="[validatePurchaseDate_PurchaseOrigExpDate('purchaseDate', 'stDate'), 
+                    validatePurchaseDate_PartBoughtMatDate('purchaseDate', 'purchaseMatDate'), updateOriginalPurchaseDate()]"
+                    [ngClass]="{ 'is-invalid': submitted && f.purchaseDate.errors }" class="form-control" />
+                  <div *ngIf="submitted && f.purchaseDate.errors" class="invalid-feedback">
+                    <div *ngIf="f.purchaseDate.errors.required">
+                      {{corrLocalize('enterPurchaseDate')}}
+                    </div>
+                  </div>
+                  <div class="col-xs-12 col-sm-12 col-md-12"
+                    *ngIf="dealCommon.ErrorForPartPurchaseDateCheckByPartMatDate.isError"
+                    class="invalid-feedback d-block" style="text-align: center">
+                    {{ dealCommon.ErrorForPartPurchaseDateCheckByPartMatDate.message }}</div>
+                  <div class="col-xs-12 col-sm-12 col-md-12"
+                    *ngIf="!dealCommon.ErrorForPartPurchaseDateCheckByPartMatDate.isError && dealCommon.ErrorForPartPuchaseDateCheckByOrigPurchaseDate.isError"
+                    class="invalid-feedback d-block" style="text-align: center">
+                    {{ dealCommon.ErrorForPartPuchaseDateCheckByOrigPurchaseDate.message }}</div>
+                </div>
+
+                <!-- Validity Of Approval Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('validityOfApprovalDate') }}
+                </div>
+                <!-- TODO: Add formcontrolname for this date -->
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" formControlName="appValDate" readonly="true" class="form-control-plaintext" />
+                </div>
+
+                <!-- Part bought Maturity Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('maturityDate')}} *
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" (change)="
+                  [
+                    validatePartMatDate_TransMatDate('purchaseMatDate', 'matDate'),
+                    validatePartMatDate_CurrentBusinessDate('purchaseMatDate'),
+                    validatePartMatDate_origPurchaseDate('purchaseMatDate', 'origPurchaseDate')
+                  ]" [ngClass]="{ 'is-invalid': submitted && f.purchaseMatDate.errors }"
+                    formControlName="purchaseMatDate" class="form-control" />
+                  <div *ngIf="submitted && f.purchaseMatDate.errors" class="invalid-feedback">
+                    <div *ngIf="f.purchaseMatDate.errors.required">
+                      {{corrLocalize('enterPurchaseMatDate')}}
+                    </div>
+                  </div>
+                  <div class="col-xs-12 col-sm-12 col-md-12"
+                    *ngIf="dealCommon.ErrorForPartMatDateCheckByTransMatDate.isError" class="invalid-feedback d-block"
+                    style="text-align: center">
+                    {{ dealCommon.ErrorForPartMatDateCheckByTransMatDate.message }}</div>
+                  <div class="col-xs-12 col-sm-12 col-md-12"
+                    *ngIf="!dealCommon.ErrorForPartMatDateCheckByTransMatDate.isError && dealCommon.ErrorForPartMatDateCheckByBusinessDate.isError"
+                    class="invalid-feedback d-block" style="text-align: center">
+                    {{ dealCommon.ErrorForPartMatDateCheckByBusinessDate.message }}</div>
+                  <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="!dealCommon.ErrorForPartMatDateCheckByTransMatDate.isError && !dealCommon.ErrorForPartMatDateCheckByBusinessDate.isError
+                  && dealCommon.ErrorForPartMatDateCheckByOrigPurchaseDate.isError" class="invalid-feedback d-block"
+                    style="text-align: center">
+                    {{ dealCommon.ErrorForPartMatDateCheckByOrigPurchaseDate.message }}</div>
+                </div>
+
+                <!-- Value Date -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('valueDate') }}
+                </div>
+                <!-- TODO: Add formcontrolname for this date -->
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                  <input type="date" readonly="true" class="form-control-plaintext" />
+                </div>
+
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+
+            <div class="myPanelFooter">
+              <!-- work for accordian -->
+            
+                            <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+                              <i (click)="[accordianClick(accordianItem5,'previous'),backwardIndex(bubbleBarObjArr,accordianItem5.index)]" class="material-icons">arrow_back</i>
+              <!-- work for accordian -->
+            
+                            </div>
+                            <div class="accordionNext">
+              <!-- work for accordian -->
+            
+                              <i (click)="[accordianClick(accordianItem5,'next'),forwardIndex(bubbleBarObjArr,accordianItem5.index)]" class="material-icons">arrow_forward</i>
+              <!-- work for accordian -->
+            
+                            </div>
+                          </div>
+            </accordian-item>
+            <!-- </dxi-item> -->
+            <!-- Participation Bought Period ends here -->
+            <!-- Asset Value Participated As Starts here -->
+            <accordian-item index="6" childAccordian="1" #accordianItem6 class="accordianItem" [isHidden]="isHidden"
+              [isExpand]="isExpand" (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem6)"  [title]="corrLocalize('assetValuePartAs')">
+              <div class="row myPanelBody" style="padding: 1%">
+
+                <!-- <dxi-item title="{{corrLocalize('assetValuePartAs')}}"> -->
+                <!-- Transaction Balance Amount || Asset Value   -->
+                <!-- <div class="row" style="padding: 1%"> -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('assetValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtassetValue" formControlName="maxTrxAmount" readonly
+                        (change)="counterValueCalc($event.target.attributes['formcontrolname'].nodeValue);"
+                        class="form-control-plaintext-right" readonly />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{gDetailForm.controls.ccyName.value}}]</div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtAssetValueCounterValueIncomeSummary" readonly="true"
+                        formControlName="maxTrxAmountCv" class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{sysParamsCode}}]</div>
+                  </div>
+                </div>
+              </div>
+              <div class="row myPanelBody" style="padding: 1%">
+                <!-- Percent Bought Radio Button -->
+                <div style="display: flex;" class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                    <input id="chkBox1" (change)="chkBox1()" type="radio" name="isPercect" [value]="isPercect"
+                      formControlName="isPercect"> </div>
+                  <div class="col-xs-12 col-sm-6 col-md-11 ct-Div-Label">{{corrLocalize('percentBought')}}
+                  </div>
+                </div>
+
+                <!-- Percent Bought Radio button amount -->
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                  <input id="txtguarPcnt" (change)="partBoughtPurchaseAmount()" oninput="validity.valid || (value='');"
+                    (input)="limit()" type="number"
+                    [ngClass]="{ 'is-invalid': submitted && f.purchasePcntBought.errors }" class="form-control-right"
+                    formControlName="purchasePcntBought" step="0.0000000001" min="0" max="100" />
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-1">
+                  <div style="padding-top: 8px; padding-right: 0%; margin-right: 0%">%</div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3"></div>
+                <div class="col-xs-12 col-sm-6 col-md-3"></div>
+
+                <!-- Part Bought Amount Radio Button -->
+                <div style="display: flex;" class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                    <input id="chkBox2" (change)="chkBox2()" type="radio" name="isAmount" formControlName="isAmount"
+                      [value]="isAmount">
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-12 ct-Div-Label">{{corrLocalize('partBoughtAmount')}}</div>
+                </div>
+
+                <!-- Part Bought radio Amount -->
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input #purchaseAmount corrCurrencyAmountDirective precision="2"
+                        [inputValue]="purchaseAmount.value" id="txtguarAmount"
+                        (change)="[partBoughtPurchaseAmount(), validateAmount_BidAmount()]" readonly
+                        [ngClass]="{ 'is-invalid': submitted && f.purchaseAmount.errors }" class="form-control-right"
+                        formControlName="purchaseAmount" step="0.001" min="0" />
+                    </div>
+                    <div *ngIf="submitted && f.purchaseAmount.errors" class="invalid-feedback">
+                      <div *ngIf="f.purchaseAmount.errors.required">
+                        {{corrLocalize('required')}}
+                      </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="dealCommon.ErrorForAmountByBidAmount.isError"
+                      class="invalid-feedback d-block">
+                      {{dealCommon.ErrorForAmountByBidAmount.message}}
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12"
+                      *ngIf="!dealCommon.ErrorForAmountByBidAmount.isError && errorForCumulativeExposureException.isError"
+                      class="invalid-feedback d-block">
+                      {{errorForCumulativeExposureException.message}}
+                    </div>
+                    <div class="ct-Div-Label-2">[{{gDetailForm.controls.ccyName.value}}]</div>
+                  </div>
+                </div>
+
+
+
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtGuarAmountCounterValueIncomeSummary" readonly="true" step="0.0001" min="0"
+                        formControlName="purchaseAmountCv" class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{sysParamsCode}}]</div>
+                  </div>
+                </div>
+
+               
+
+
+                <!-- Paid Amount () -->
+                <!-- insert field here -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('paidAmount') }} <span
+                    class="ct-hotLink-ViewMoreDetail">({{gDetailForm.controls.postedPaymentCount.value}})
+                  </span>
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtpostedPaymentAmount" class="form-control-plaintext-right" readonly="true"
+                        formControlName="postedPaymentAmount" />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{gDetailForm.controls.ccyName.value}}]
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('counterValue') }}
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtpostedPaymentAmountCv" readonly="true" formControlName="postedPaymentAmountCv"
+                        class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{ sysParamsCode }}]</div>
+                  </div>
+                </div>
+                <!-- Paid Amount () -->
+
+                <!-- Payments in Process () -->
+                <!-- insert field here -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('paymentsinProcess') }}
+                  <span class="ct-hotLink-ViewMoreDetail">({{gDetailForm.controls.inProcessPaymentCount.value}}) </span>
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtpostedPaymentAmount" class="form-control-plaintext-right" readonly="true"
+                        formControlName="inProcessPaymentAmount" />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{gDetailForm.controls.ccyName.value}}]
+                    </div>
+                  </div>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('counterValue') }}
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtpostedPaymentAmountCv" readonly="true" formControlName="inProcessPaymentAmountCv"
+                        class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{ sysParamsCode }}]</div>
+                  </div>
+                </div>
+                <!-- Payments in Process () -->
+
+                <!-- Total In Process Deal Amount   -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="hideBidAmounts">
+                  <a (click)="showLinkedDeals('InProcess',gDetailDS.bidInprocessAmount == '0.00')"
+                    [class]="gDetailDS.bidInprocessAmount == '0.00' ? 'ct-Div-Label'  : 'ct-hotLink-ViewMoreDetail' "
+                    style="margin-left: 0px;"> {{ corrLocalize('totalInProcessDealAmount') }} </a>
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3" *ngIf="hideBidAmounts">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txttransactionBalanceAmountAmount&Exposures" formControlName="bidInprocessAmount"
+                        (change)="
+                        counterValueCalc(
+                          $event.target.attributes['formcontrolname']
+                            .nodeValue
+                        )
+                      " class="form-control-plaintext-right" readonly />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{gDetailForm.controls.ccyName.value}}]
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="hideBidAmounts">
+                  {{ corrLocalize('counterValue') }}
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3" *ngIf="hideBidAmounts">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtTransactionBalanceAmountCounterValueIncomeSummary" readonly="true"
+                        formControlName="bidInprocessAmountCv" class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{ sysParamsCode }}]</div>
+                  </div>
+                </div>
+
+                <!-- Total Linked Deal Amount  -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="hideBidAmounts">
+                  <a (click)="showLinkedDeals('Linked',gDetailDS.bidDetchAmount == '0.00')"
+                    [class]="gDetailDS.bidDetchAmount == '0.00' ? 'ct-Div-Label'  : 'ct-hotLink-ViewMoreDetail' "
+                    style="margin-left: 0px;"> {{ corrLocalize('totalLinkedDealAmount') }} </a>
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3" *ngIf="hideBidAmounts">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txttransactionBalanceAmountAmount&Exposures" formControlName="bidDetchAmount" (change)="
+                        counterValueCalc(
+                          $event.target.attributes['formcontrolname']
+                            .nodeValue
+                        )
+                      " class="form-control-plaintext-right" readonly />
+                    </div>
+                    <div class="ct-Div-Label-2">
+                      [{{gDetailForm.controls.ccyName.value}}]
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" *ngIf="hideBidAmounts">
+                  {{ corrLocalize('counterValue') }}
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-3" *ngIf="hideBidAmounts">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtTransactionBalanceAmountCounterValueIncomeSummary" readonly="true"
+                        formControlName="bidDetchAmountCv" class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{ sysParamsCode }}]</div>
+                  </div>
+                </div>
+
+                <!-- Participation Bought Balance Amount -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('partBoughtBalAmount')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtPartBoughtBalanceAmount" formControlName="balAmount" readonly
+                        (change)="counterValueCalc($event.target.attributes['formcontrolname'].nodeValue);"
+                        class="form-control-plaintext-right" readonly />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{gDetailForm.controls.ccyName.value}}]</div>
+                  </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtPartBoughtBalanceAmountCounterValue" readonly="true" formControlName="balAmountCv"
+                        class="form-control-plaintext-right" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{sysParamsCode}}]</div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+
+              <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem6,'previous'),backwardIndex(bubbleBarObjArr,accordianItem6.index)]" class="material-icons">arrow_back</i>
+<!-- work for accordian -->
+
+              </div>
+              <div class="accordionNext">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem6,'next'),forwardIndex(bubbleBarObjArr,accordianItem6.index)]" class="material-icons">arrow_forward</i>
+<!-- work for accordian -->
+
+              </div>
+            </div>
+            </accordian-item>
+            <!-- </dxi-item> -->
+            <!-- Asset Value Participated As End here -->
+
+            <!-- Participation Bought Income Summary starts here -->
+            <accordian-item index="7" childAccordian="1" #accordianItem7 class="accordianItem" [isHidden]="isHidden"
+            (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem7)"  [title]="corrLocalize('partBoughtIncomeSummary')">
+              <div class="row myPanelBody" style="padding: 1%">
+
+                <!-- <dxi-item title="{{corrLocalize('partBoughtIncomeSummary')}}">
+            <div class="row" style="padding: 1%"> -->
+                <!-- Fee Amount -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('feeAmount')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtfeeAmountIncomeSummary" #feeAmt corrCurrencyAmountDirective precision="2"
+                        [readonly]="disableReboundWithReserveFields" [inputValue]="feeAmt.value"
+                        class="form-control-right" formControlName="feeAmt" (change)="feeAmntCalculation($event.target.attributes['formcontrolname']
+                      .nodeValue)" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{gDetailForm.controls.ccyName.value}}]</div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtFeeAmountCounterValueIncomeSummary" readonly="true"
+                        class="form-control-plaintext-right" formControlName="feeAmtCntrval" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{sysParamsCode}}]</div>
+                  </div>
+                </div>
+
+                <!-- Annualized Fee Bppa -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('annualizedFeeBppa')}}
+                </div>
+                <div class="col-xs-9 col-sm-9 col-md-9">
+                  <div class="row">
+                    <div class="col-xs-10 col-sm-6 col-md-3">
+                      <input id="txtannualizedFeeBppaIncomeSummary" readonly="true" class="form-control-plaintext-right"
+                        formControlName="anulizeFeeBpa" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Annualized Fee Amount  -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('annualizedFeeAmount')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtannualizedFeeAmountIncomeSummary" readonly="true"
+                        class="form-control-plaintext-right" formControlName="anulizeFee" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{gDetailForm.controls.ccyName.value}}]</div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtAnnualizedFeeAmountCounterValueIncomeSummary" readonly="true"
+                        class="form-control-plaintext-right" formControlName="anulizeFeeCntrval" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{sysParamsCode}}]</div>
+                  </div>
+                </div>
+
+                <!-- Gross Total Margin Amount   -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('grossTotalMarginAmount')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtgrossTotalMarginAmountIncomeSummary" readonly="true"
+                        class="form-control-plaintext-right" formControlName="totalGrosMrgn" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{gDetailForm.controls.ccyName.value}}]</div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtGrossTotalMarginAmountCounterValueIncomeSummary" readonly="true"
+                        class="form-control-plaintext-right" formControlName="totalGrosMrgnCntrval" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{sysParamsCode}}]</div>
+                  </div>
+                </div>
+
+                <!-- Net Total Margin Amount   -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('netTotalMarginAmount')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtnetTotalMarginAmountIncomeSummary" readonly="true"
+                        class="form-control-plaintext-right" formControlName="totalNetMrgn" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{gDetailForm.controls.ccyName.value}}]</div>
+                  </div>
+                </div>
+
+                <!-- CounterValue -->
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}</div>
+                <div class="col-xs-10 col-sm-6 col-md-3">
+                  <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-md-9">
+                      <input id="txtNetTotalMarginAmountCounterValueIncomeSummary" readonly="true"
+                        class="form-control-plaintext-right" formControlName="totalNetMrgnCntrval" />
+                    </div>
+                    <div class="ct-Div-Label-2">[{{sysParamsCode}}]</div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+
+              <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem7,'previous'),backwardIndex(bubbleBarObjArr,accordianItem7.index)]" class="material-icons">arrow_back</i>
+<!-- work for accordian -->
+
+              </div>
+              <div class="accordionNext">
+<!-- work for accordian -->
+
+                <i (click)="[accordianClick(accordianItem7,'next'),forwardIndex(bubbleBarObjArr,accordianItem7.index)]" class="material-icons">arrow_forward</i>
+<!-- work for accordian -->
+
+              </div>
+            </div>
+            </accordian-item>
+
+            <!-- </dxi-item>  -->
+            <!-- Participated Bought Income Summary End here -->
+
+            <!-- Participation Bought Exposures starts here -->
+            <accordian-item index="8" childAccordian="1" #accordianItem8 [grid]="dataGrid" *ngIf="!isShowAccordianItem"
+               class="accordianItem" [isHidden]="isHidden"
+              [isExpand]="isExpand" (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem8)"  [title]="corrLocalize('partBoughtExposures')">
+              <div class="container-fluid myPanelBody">
+                <!-- <dxi-item title="{{corrLocalize('partBoughtExposures')}}"> -->
+                <!-- *ngIf="hideExposureAccordionBasedOnStatus" -->
+                <div class="row" style="padding: 1%">
+                  <!-- Grid Meta Data, DataSource etc. -->
+                  <dx-data-grid corrCurrencyDirective precision="2" [inputValue]="this.dealExposureGridData"
+                    [name]="exposureGridDirectiveValues" id="DealExposureGrid" #lookupGrid
+                    [dataSource]="dealExposureGridData" [height]="480" [twoWayBindingEnabled]="true"
+                    [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true" [showBorders]="true"
+                    [columnHidingEnabled]="false" [remoteOperations]="true" [allowColumnReordering]="true"
+                    [allowColumnResizing]="true" [showColumnHeaders]="true">
+                    <dxo-scrolling mode="virtual"></dxo-scrolling>
+                    <dxo-paging [enabled]="false"></dxo-paging>
+
+                    <!-- Grouping Starts Here -->
+                    <dxi-column id="group1" dataType="string" dataField="gridHeader"
+                      groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="0">
+                    </dxi-column>
+                    <!-- <dxi-column id="group2" dataType="string" dataField="dealDAActorName"
+                  groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1">
+                </dxi-column> -->
+
+                    <dxi-column id="group2" dataType="string" dataField="limitTypeName"
+                      groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1">
+                    </dxi-column>
+
+                    <div *dxTemplate="let row of 'selectCellTemplate'">
+                      {{row.text}}
+                    </div>
+                    <!-- Grouping Ends Here -->
+
+                    <!-- DataFields to Show in the Cells -->
+                    <dxi-column dataField="exposureAmount" alignment="center" dataType="string"
+                      cellTemplate="exposureCellTemplate">
+                    </dxi-column>
+                    <dxi-column dataField="exposureAmountCv" [caption]="corrLocalize('counterValue')" alignment="center"
+                      dataType="string" cellTemplate="exposureCellTemplate2">
+                    </dxi-column>
+
+
+                    <!-- Exposure Amount -->
+                    <div *dxTemplate="let row of 'exposureCellTemplate'">
+                      <div *ngIf="row.text">
+                        <div>{{row.text}}
+                          [{{ gDetailForm.controls.ccyName.value }}]</div>
+                      </div>
+                    </div>
+
+                    <!-- Exposure Amount CounterValue -->
+                    <div *dxTemplate="let row of 'exposureCellTemplate2'">
+                      <div *ngIf="row.text">
+                        <div>{{row.text}}
+                          [{{ sysParamsCode }}]</div>
+                      </div>
+                    </div>
+
+
+
+                  </dx-data-grid>
+                </div>
+                <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+              </div>
+              <div class="myPanelFooter">
+
+                <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+  <!-- work for accordian -->
+  
+                  <i (click)="[accordianClick(accordianItem8,'previous'),backwardIndex(bubbleBarObjArr,accordianItem8.index)]" class="material-icons">arrow_back</i>
+  <!-- work for accordian -->
+  
+                </div>
+                <div class="accordionNext">
+  <!-- work for accordian -->
+  
+                  <i (click)="[accordianClick(accordianItem8,'next'),forwardIndex(bubbleBarObjArr,accordianItem8.index)]" class="material-icons">arrow_forward</i>
+  <!-- work for accordian -->
+  
+                </div>
+              </div>
+            </accordian-item>
+            <!-- </dxi-item>  -->
+            <!-- Participation Bought Exposures end here -->
+
+            <!-- Participation Bought Other information starts here -->
+            <accordian-item index="9" childAccordian="1" #accordianItem9 class="accordianItem" [isHidden]="isHidden"
+              [isExpand]="isExpand"  (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem9)" [title]="corrLocalize('partBoughtOtherInfo')">
+              <div class="container-fluid myPanelBody">
+                <!-- <dxi-item title="{{corrLocalize('partBoughtOtherInfo')}}"> -->
+                <div class="row" style="padding: 1%">
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('LegalEntity')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                    <input type="text" id="txtLegalEntity" formControlName="leName" readonly
+                      class="form-control-plaintext">
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('controllingUnit')}}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                    <input type="text" id="txtControllingUnit" formControlName="cuName" readonly
+                      class="form-control-plaintext">
+                  </div>
+                </div>
+                <div class="row" style="padding: 1%">
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Industry')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="row">
+                      <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                        <dx-autocomplete #indName placeholder="{{corrLocalize('typeToSearch')}}"
+                          id="dxAutoCompleteIndustry" searchMode="startswith" [minSearchLength]="2"
+                          [searchTimeout]="500" [dataSource]="autoLookupDS" valueExpr="indName"
+                          [(value)]="gDetailDS.indName"
+                          [elementAttr]="{ id: 'dxAutoCompleteIndustry', class: 'form-control' }"
+                          (onItemClick)="itemClick($event,'industryLookup', lookupControlsMAp)"
+                          (change)="clearLookupData('industryLookup', lookupControlsMAp)" [showClearButton]="true"
+                          (input)="showAutolookup('industry', indName)" formControlName="indName">
+                          <div *dxTemplate="let item of 'item'">
+                            <span>{{item.indName}}</span>
+                          </div>
+                        </dx-autocomplete>
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                        <dx-button icon="search" (click)="ShowLookupIndustry('industryLookup')">
+                        </dx-button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row" style="padding: 1%">
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('advBank')}}</div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="row">
+                      <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                        <dx-autocomplete #advCbName placeholder="{{corrLocalize('typeToSearch')}}"
+                          id="dxAutoCompleteAdvBank" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                          [dataSource]="autoLookupDS" valueExpr="cbname" [(value)]="gDetailDS.advCbName"
+                          [elementAttr]="{ id: 'dxAutoCompleteAdvBank', class: 'form-control' }"
+                          (onItemClick)="itemClick($event,'advBankLookup', lookupControlsMAp)"
+                          (change)="clearLookupData('advBankLookup', lookupControlsMAp)" [showClearButton]="true"
+                          (input)="showAutolookup('counterparty', advCbName)" formControlName="advCbName">
+                          <div *dxTemplate="let item of 'item'">
+                            <span>{{item.cbname}}</span>
+                          </div>
+                        </dx-autocomplete>
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                        <dx-button icon="search" (click)="ShowLookupAdvBankCode('advBankLookup')">
+                        </dx-button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row" style="padding: 1%">
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                    {{corrLocalize('shipmentFromCountry')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="row">
+                      <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                        <dx-autocomplete #shipFromCtryName placeholder="{{corrLocalize('typeToSearch')}}"
+                          id="dxAutoCompleteFromCtry" searchMode="startswith" [minSearchLength]="2"
+                          [searchTimeout]="500" [dataSource]="autoLookupDS" valueExpr="ctryName"
+                          [(value)]="gDetailDS.shipFromCtryName"
+                          [elementAttr]="{ id: 'dxAutoCompleteFromCtry', class: 'form-control' }"
+                          (onItemClick)="itemClick($event,'shipFromCtryLookup', lookupControlsMAp)"
+                          (change)="clearLookupData('shipFromCtryLookup', lookupControlsMAp)" [showClearButton]="true"
+                          (input)="showAutolookup('country', shipFromCtryName)" formControlName="shipFromCtryName">
+                          <div *dxTemplate="let item of 'item'">
+                            <span>{{item.ctryName}}</span>
+                          </div>
+                        </dx-autocomplete>
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                        <dx-button icon="search" (click)="ShowLookupShipFromCountry('shipFromCtryLookup')">
+                        </dx-button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('shipmentToCountry')}}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="row">
+                      <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                        <dx-autocomplete #shipToCtryName placeholder="{{corrLocalize('typeToSearch')}}"
+                          id="dxAutoCompleteToCtry" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                          [dataSource]="autoLookupDS" valueExpr="ctryName" [(value)]="gDetailDS.shipToCtryName"
+                          [elementAttr]="{ id: 'dxAutoCompleteToCtry', class: 'form-control' }"
+                          (onItemClick)="itemClick($event,'shipToCtryLookup', lookupControlsMAp)"
+                          (change)="clearLookupData('shipToCtryLookup', lookupControlsMAp)" [showClearButton]="true"
+                          (input)="showAutolookup('country', shipToCtryName)" formControlName="shipToCtryName">
+                          <div *dxTemplate="let item of 'item'">
+                            <span>{{item.ctryName}}</span>
+                          </div>
+                        </dx-autocomplete>
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                        <dx-button icon="search" (click)="ShowLookupShipToCountry('shipToCtryLookup')">
+                        </dx-button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('shipmentViaCountry')}}
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="row">
+                      <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                        <dx-autocomplete #shipViaCtryName placeholder="{{corrLocalize('typeToSearch')}}"
+                          id="dxAutoCompleteViaCtry" searchMode="startswith" [minSearchLength]="2" [searchTimeout]="500"
+                          [dataSource]="autoLookupDS" valueExpr="ctryName" [(value)]="gDetailDS.shipViaCtryName"
+                          [elementAttr]="{ id: 'dxAutoCompleteViaCtry', class: 'form-control' }"
+                          (onItemClick)="itemClick($event,'shipViaCtryLookup', lookupControlsMAp)"
+                          (change)="clearLookupData('shipViaCtryLookup', lookupControlsMAp)" [showClearButton]="true"
+                          (input)="showAutolookup('country', shipViaCtryName)" formControlName="shipViaCtryName">
+                          <div *dxTemplate="let item of 'item'">
+                            <span>{{item.ctryName}}</span>
+                          </div>
+                        </dx-autocomplete>
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                        <dx-button icon="search" (click)="ShowLookupShipViaCountry('shipViaCtryLookup')">
+                        </dx-button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                    {{corrLocalize('shipmentFinalDestinationCountry')}}</div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                    <div class="row">
+                      <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                        <dx-autocomplete #shipFinlDestCtryName placeholder="{{corrLocalize('typeToSearch')}}"
+                          id="dxAutoCompleteFinlDestCtry" searchMode="startswith" [minSearchLength]="2"
+                          [searchTimeout]="500" [dataSource]="autoLookupDS" valueExpr="ctryName"
+                          [(value)]="gDetailDS.shipFinlDestCtryName"
+                          [elementAttr]="{ id: 'dxAutoCompleteFinlDestCtry', class: 'form-control' }"
+                          (onItemClick)="itemClick($event,'shipFinalDestinationCtry', lookupControlsMAp)"
+                          (change)="clearLookupData('shipFinalDestinationCtry', lookupControlsMAp)"
+                          [showClearButton]="true" (input)="showAutolookup('country', shipFinlDestCtryName)"
+                          formControlName="shipFinlDestCtryName">
+                          <div *dxTemplate="let item of 'item'">
+                            <span>{{item.ctryName}}</span>
+                          </div>
+                        </dx-autocomplete>
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" *ngIf="hideOrShowLookupButton">
+                        <dx-button icon="search"
+                          (click)="ShowLookupShipFinalDestinationCtry('shipFinalDestinationCtry')">
+                        </dx-button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                    {{corrLocalize('shipmentDetailComments')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-9">
+                    <dx-text-area class="form-control" placeholder="{{corrLocalize('enterComments')}}"
+                      formControlName="shipComments" [ngClass]="{ 'is-invalid': submitted && f.shipComments.errors }"
+                      [height]="95" [width]="auto">
+                    </dx-text-area>
+                    <div *ngIf="submitted && f.shipComments.errors" class="invalid-feedback">
+                      <div *ngIf="f.shipComments.errors.maxlength">
+                        {{corrLocalize('comments1000')}}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+              <!-- work for accordian -->
+            
+                            <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+                              <i (click)="[accordianClick(accordianItem9,'previous'),backwardIndex(bubbleBarObjArr,accordianItem9.index)]" class="material-icons">arrow_back</i>
+              <!-- work for accordian -->
+            
+                            </div>
+              <!-- work for accordian -->
+            
+                            <div class="accordionNext" [hidden]="isShowAccordianItem">
+                              <i (click)="[accordianClick(accordianItem9,'next'),forwardIndex(bubbleBarObjArr,accordianItem9.index)]" class="material-icons">arrow_forward</i>
+              <!-- work for accordian -->
+            
+                            </div>
+              <!-- work for accordian -->
+            
+                            <div class="accordionNext" [hidden]="!isShowAccordianItem">
+                              <i (click)="[accordianClick(accordianItem9,'up'),moveUpAndDownIndex(bubbleBarObjArr,0)]" class="material-icons">arrow_upward</i>
+              <!-- work for accordian -->
+            
+                            </div>
+                          </div>
+            </accordian-item>
+            <!-- </dxi-item>  -->
+            <!-- Participation Bought Other information end here -->
+
+            <!-- Participation Bought History, Amendment, Risk Distributions starts here -->
+            <accordian-item index="10" childAccordian="1" #accordianItem10 class="accordianItem" [isHidden]="isHidden"
+              [isExpand]="isExpand" *ngIf="!isShowAccordianItem"  (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem10)"  [title]="corrLocalize('partBoughtHistoryAmendmentRiskDist')">
+              <div class="container-fluid myPanelBody">
+
+                <!-- <dxi-item title="{{corrLocalize('partBoughtHistoryAmendmentRiskDist')}}">
+            <div class="row" style="padding: 1%"> -->
+
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('amendmentsinProcess') }}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-9 ct-Div-Label">
+                  <a (click)="showDealAmendments(false)" id="inProcessAmendmentCount"
+                    [class]="getClass(gDetailForm.controls.inProcessAmendmentCount.value)">{{detailScreenCountsDto.inProcessAmendmentCount}}</a>
+                </div>
+
+
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('dealHistory') }}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  <a id="amendmentCount"
+                    [class]="getClass(detailScreenCountsDto.dealHistoryCount)">{{detailScreenCountsDto.dealHistoryCount}}</a>
+                </div>
+
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  {{ corrLocalize('distributionsWithThisDeal') }}
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                  <a id="distibutionCount" (click)="showDistributions()"
+                    [class]="getClass(gDetailForm.controls.distibutionCount.value)">{{gDetailForm.controls.distibutionCount.value}}</a>
+                </div>
+
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+            <div class="myPanelFooter">
+              <!-- work for accordian -->
+            
+                            <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+                              <i (click)="[accordianClick(accordianItem10,'previous'),backwardIndex(bubbleBarObjArr,accordianItem10.index)]" class="material-icons">arrow_back</i>
+              <!-- work for accordian -->
+            
+                            </div>
+              <!-- work for accordian -->
+            
+                            <div class="accordionNext" *ngIf="isShowAccordianItemOnApproved">
+                              <i (click)="[accordianClick(accordianItem10,'next'),forwardIndex(bubbleBarObjArr,accordianItem10.index)]" class="material-icons">arrow_forward</i>
+              <!-- work for accordian -->
+            
+                            </div>
+              <!-- work for accordian -->
+            
+                            <div class="accordionNext" *ngIf="!isShowAccordianItemOnApproved">
+                              <i (click)="[accordianClick(accordianItem10,'up'),moveUpAndDownIndex(bubbleBarObjArr,0)]" class="material-icons">arrow_upward</i>
+              <!-- work for accordian -->
+            
+                            </div>
+                          </div>
+            </accordian-item>
+
+            <!-- </dxi-item>  -->
+            <!-- Participation Bought History, Amendment, Risk Distributions end here -->
+
+            <!-- [visible]="hideOrShowApprovalDetails" -->
+
+            <accordian-item index="11" childAccordian="1" #accordianItem11 class="accordianItem" [isHidden]="isHidden"
+              [isExpand]="isExpand"  (click)="accordianItemClicked(bubbleBarObjArr, accordiansObjArr,accordianItem11)" [title]="corrLocalize('approvalDetailsAccordion')" *ngIf="!isShowAccordianItem && isShowAccordianItemOnApproved">
+              <div class="myPanelBody" style="padding: 1%">
+                <!-- <dxi-item title="{{ corrLocalize('approvalDetailsAccordion') }}">
+            <div style="padding: 1%"> -->
+                <div class="row">
+                  <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">
+                    {{ corrLocalize('firstApproverName') }}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                    <input formControlName="firstApprUsername" id="firstAppName" readonly="true"
+                      class="form-control-plaintext" />
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">
+                    {{ corrLocalize('Date') }}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                    <input type="date" formControlName="firstApprDate" id="firstAppDate" readonly="true"
+                      class="form-control-plaintext" />
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">
+                    {{ corrLocalize('Time') }}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                    <input formControlName="firstApprTime" id="firstAppTime" readonly="true"
+                      class="form-control-plaintext" />
+                  </div>
+
+
+
+                  <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">
+                    {{ corrLocalize('secondApproverName') }}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                    <input formControlName="secndApprUsername" id="secdAppName" readonly="true"
+                      class="form-control-plaintext" />
+                  </div>
+
+
+
+                  <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">
+                    {{ corrLocalize('Date') }}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                    <input type="date" formControlName="secndApprDate" id="secdAppDate" readonly="true"
+                      class="form-control-plaintext" />
+                  </div>
+
+
+
+                  <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">
+                    {{ corrLocalize('Time') }}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                    <input formControlName="secndApprTime" id="secdAppTime" readonly="true"
+                      class="form-control-plaintext" />
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div>
+            <div class="accordionNext">
+              <i (click)="Down(0)" class="material-icons">arrow_upward</i>
+            </div> -->
+            <div class="myPanelFooter">
+              <!-- work for accordian -->
+            
+                            <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+                              <i (click)="[accordianClick(accordianItem11,'previous'),backwardIndex(bubbleBarObjArr,accordianItem11.index)]" class="material-icons">arrow_back</i>
+              <!-- work for accordian -->
+            
+                            </div>
+              <!-- work for accordian -->
+            
+                            <div class="accordionNext">
+                              <i (click)="[accordianClick(accordianItem11,'up'),moveUpAndDownIndex(bubbleBarObjArr,0)]" class="material-icons">arrow_upward</i>
+              <!-- work for accordian -->
+            
+                            </div>
+                          </div>
+            </accordian-item>
+
+
+            <!-- </dxi-item> -->
+          </app-accordion>
+          <!-- </dx-accordion>  -->
+          <!-- Accordion END HERE :-) -->
+        </div>
+      </form> <!-- gDetailForm End Here :-) -->
+    </div>
+
+  </div> <!-- Detail End Here :-) -->
+
+</div> <!-- Container End Here :-) -->
+<div>
+  <ng-template corrLookupHost></ng-template>
+</div>

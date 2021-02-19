@@ -1,0 +1,109 @@
+<dx-data-grid
+    id="masterGrid"
+    [dataSource]="globalLimit"
+    [showBorders]="true"
+    [allowColumnReordering]="false"
+    [masterDetail]="{ enabled: true, template: 'detail', autoExpandAll: true}"
+    keyExpr="sysSeq"
+    [cacheEnabled]="false"
+    (onToolbarPreparing)="onToolbarPreparing($event)"
+    [twoWayBindingEnabled]="true"
+    [allowColumnResizing]="false"
+    (onRowPrepared)="onRowPrepared($event)"
+    >
+    <dxo-scrolling
+    [useNative]="true" >
+</dxo-scrolling>
+   <dxo-selection mode="single"></dxo-selection>
+
+	  <dxi-column caption="" headerCellTemplate="limitNameHeaderTemplate" alignment="left" dataField="displayName" [width]="110" > </dxi-column>
+    <div *dxTemplate="let info of 'limitNameHeaderTemplate'">
+      <div>Limit Name/ <br> Tenor </div>
+    </div>
+    <dxi-column    dataField="sortOrderIndex"  sortOrder="asc"  caption="" [groupIndex]="0"  ></dxi-column>
+     <dxi-column dataField="groupName" groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1" >
+    </dxi-column>
+    <dxi-column caption=[{{sysCurrency}}] alignment="center" >
+        <dxi-column dataField="cummAlloc" alignment="right" caption="Allocated"  [width]="120"></dxi-column>
+    </dxi-column>
+    <dxi-column caption="[{{sysCurrency}}]" alignment="center">
+        <dxi-column dataField="cummAllocCV" alignment="right" caption="Allocated" [width]="120" ></dxi-column>
+        <dxi-column dataField="tempAllocCV" alignment="right" caption=""  headerCellTemplate="tempAllocHeaderTemplate" [width]="120" ></dxi-column>
+        <dxi-column dataField="totalAllocCV" alignment="right" caption=""headerCellTemplate="totlAllocHeaderTemplate" [width]="120"></dxi-column>
+        <dxi-column dataField="availableReserveAmtCV"  alignment="right" headerCellTemplate="AvailResHeaderTemplate"  caption=""[width]="120" ></dxi-column>
+        <dxi-column dataField="blkAmtCV" alignment="right" caption="Blocked" [width]="120"></dxi-column>
+        <dxi-column dataField="utlzAmtCV"  alignment="right" caption="Utilized" [width]="120" ></dxi-column>
+        <dxi-column dataField="mtgAmtCv"  alignment="right" caption="Mitigated" [width]="120"></dxi-column>
+        <dxi-column dataField="availableAmtCV" alignment="right" caption="Available"[width]="120"></dxi-column>
+        <dxi-column dataField="submitAmtCV"  alignment="right" caption="Submitted"[width]="120"></dxi-column>
+        <dxi-column dataField="nonCummAllocCV" alignment="right" cellTemplate="nonCommuCellTemplate" headerCellTemplate="nonCommuHeaderTemplate"  caption=""[width]="140" ></dxi-column>
+    </dxi-column>
+  <div *dxTemplate="let data of 'selectCellTemplate'">
+
+        <div style="color:black; cursor:pointer;">   {{data.text}}  </div>
+  </div>
+  <div *dxTemplate="let info of 'tempAllocHeaderTemplate'">
+      <div>Temporary <br> Allocated </div>
+  </div>
+  
+  <div *dxTemplate="let info of 'totlAllocHeaderTemplate'"> 
+    <div>Total  <br> Allocated </div> 
+  </div>
+  <div *dxTemplate="let info of 'AvailResHeaderTemplate'">
+    <div>Available <br> Reserved </div> 
+  </div>
+  <div *dxTemplate="let info of 'nonCommuHeaderTemplate'">
+    <div>Non- <br> Commulative </div> 
+  </div>
+
+  <div *dxTemplate="let cell of 'nonCommuCellTemplate'" style="padding-right: 11px">
+    {{cell.text}}
+  </div>
+    <dxi-sort-by-group-summary-info summaryItem="count"></dxi-sort-by-group-summary-info>
+     <div *dxTemplate="let order of 'detail'">
+
+         <dx-data-grid
+            id="childGrid"  
+            corrCurrencyDirective precision="2"
+            [inputValue]="getTenors(order.key)" 
+            [name]="directiveValues"
+            
+            [dataSource]="getTenors(order.key)"
+            [showBorders]="false"
+            [columnAutoWidth]="false"
+            [showColumnHeaders]="false"
+            (onCellClick)="loadTenorLookup($event)"
+            [showRowLines]="true"
+            >
+            <dxo-scrolling scrollByThumb="false" [useNative]="false" showScrollbar="Never"></dxo-scrolling>
+
+            <dxi-column dataField="lmtName" alignment="right" [width]="190" cellTemplate="codeDataTemplate"  ></dxi-column>
+            <div *dxTemplate="let cell of 'codeDataTemplate'" >
+                <div style="color:blue; cursor:pointer;text-align: center">
+                    {{cell.text}}</div>
+            </div>
+            <dxi-column dataField="cummAlloc"   alignment="right"   caption="Allocated"            [width]="120"></dxi-column>
+            <dxi-column dataField="cummAllocCV"  alignment="right"   caption="Allocated"            [width]="120" ></dxi-column>
+            <dxi-column dataField="tempAllocCV"  alignment="right"   caption=""  [width]="120" ></dxi-column>
+            <dxi-column dataField="totalAllocCV" alignment="right"   caption="Total Allocation"     [width]="120"></dxi-column>
+            <dxi-column dataField="availableReserveAmtCV"  caption=""  alignment="right"           [width]="120"></dxi-column>
+            <dxi-column dataField="blkAmtCV"      alignment="right"  caption="Blocked"             [width]="120"></dxi-column>
+            <dxi-column dataField="utlzAmtCV"    alignment="right"   caption="Utilized"            [width]="120" ></dxi-column>
+            <dxi-column dataField="mtgAmtCv"      alignment="right"  caption="Mitigation"          [width]="120"></dxi-column>
+            <dxi-column dataField="availableAmtCV"  alignment="right" caption="Available"           [width]="120"></dxi-column>
+            <dxi-column dataField="submitAmtCV"    alignment="right"  caption="Submitted"           [width]="120"></dxi-column>
+            <dxi-column dataField="nonCummAllocCV" alignment="right"  caption=""     [width]="130" ></dxi-column>
+            <dxi-column dataField="tenorValue"  [width]="0"    alignment="right" sortOrder="asc" hidden></dxi-column>
+          
+
+        </dx-data-grid>
+    </div>
+    <div> <br> </div>
+</dx-data-grid>
+<div> <br> <br></div>
+<div>
+    <ng-template corrLookupHost></ng-template>
+</div>
+<!-- <div  *ngIf="hideShowLookup">
+    <ng-template corrLookupHost></ng-template>
+</div> -->

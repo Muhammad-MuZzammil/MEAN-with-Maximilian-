@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "",
+    "sources": [
+        "counter-party-list.component.scss"
+    ],
+    "names": [],
+    "file": "counter-party-list.component.css"
+}

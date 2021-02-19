@@ -1,0 +1,62 @@
+
+		<!-- <div *ngIf="menuLayout === 'horizontal'">
+			<dx-menu
+				#menu
+				[adaptivityEnabled] = "true"
+				[dataSource]="menu$ | async"
+				displayExpr="text"
+				[showFirstSubmenuMode]="{ name: 'onHover', delay: { show: 50, hide: 300 } }"
+				[showSubmenuMode]="{ name: 'onHover', delay: { show: 50, hide: 300 } }"
+				orientation="horizontal"
+				submenuDirection="auto"
+				[hideSubmenuOnMouseLeave]="true"
+				(onItemClick)="onMenuClick($event)"
+				(onItemRendered)="onItemRenderedEventHandler($event)"
+				(onSubmenuShowing) = "onSubmenuShowing($event)"
+				>
+				</dx-menu>
+		</div>
+
+		<div *ngIf="menuLayout === 'vertical'">
+				<dx-menu
+							#menu
+							[dataSource]="menu$ | async"
+							displayExpr="text"
+							[showFirstSubmenuMode]="{ name: 'onHover', delay: { show: 50, hide: 300 } }"
+							[showSubmenuMode]="{ name: 'onHover', delay: { show: 50, hide: 300 } }"
+							orientation="vertical"
+							submenuDirection="auto"
+							[hideSubmenuOnMouseLeave]="true"
+							(onItemClick)="onMenuClick($event)"
+							(onItemRendered)="onItemRenderedEventHandler($event)"
+							(onSubmenuShowing) = "onSubmenuShowing($event)"
+							>
+						</dx-menu> -->
+
+
+
+
+
+<!--Afreen's Edition-->
+<div>
+	<!-- <div class="menuheader">{{corrLocalize('settingsMenu')}}</div> -->
+	<dx-tree-view
+		id="mymenu"
+		[items]="menu$ | async"
+		(onItemClick)="onMenuClick($event)"
+		scrollDirection = "vertical"
+		activeStateEnabled = true
+		showScrollbar= 'always'						
+		onSelectionChanged = "onSelectionChanged($event)">
+
+		<div *dxTemplate="let data of 'item'" id='mnu{{data.id}}'>
+			{{data.text}}
+		</div>
+	</dx-tree-view>
+</div>
+<!--END Afreen's Edition -->
+
+
+
+
+

@@ -1,0 +1,502 @@
+<form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+      <!-- Header Accordion -->
+      <div id="accordion" class="col-xs-12 col-sm-12 col-md-12 corrAccordianPadding">
+            <!-- Editable -->
+
+            <!--  Transaction Accordion -->
+            <app-accordion  #accordian *ngIf="isDeal" style="margin: 1%" parentAccordian="0"  [selectedIndex] = "selectindex" [accordianItemObj]="accordians" [multiple]="isMultiple" [collapsible]="isCollapsible">
+            <!-- <dx-accordion #accordion *ngIf="isDeal" [selectedIndex]="-1" [collapsible]="true" [multiple]="true"
+                  [animationDuration]="300" style="margin: 1%"> -->
+
+                  <!--Transaction Information Accordian-->
+                  <accordian-item  index="0" childAccordian="0"   #accordianItem0    class="accordianItem" [title]="corrLocalize('transactionInfo')"  
+                  [isHidden]="isHidden"  [isExpand]="isExpand">
+                  <!-- <dxi-item title="Transaction Information"> -->
+                        <div class="row myPanelBody" style="padding: 1%">
+
+
+                              <!-- Contract Ref No. -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('contractRefNo')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtContrRefNo" formControlName="contrRefNo" readonly
+                                          class="form-control-plaintext" />
+                              </div>
+                              <!-- Status -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('status')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtStatus"
+                                          [ngClass]="{ 'is-invalid': submitted && f.statusDescr.errors }"
+                                          formControlName="statusDescr" readonly class="form-control-plaintext" />
+                              </div>
+
+                              <!-- TFS LC REF NO. -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('tfs/LcRefNo')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <input type="text" id="txtExpDate"
+                                          [ngClass]="{ 'is-invalid': submitted && f.contrRefNo.errors }"
+                                          formControlName="tfsRefNo" readonly class="form-control-plaintext" />
+                              </div>
+
+                              <!-- Counter Party Name -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('CounterParty')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <input type="text" id="txtCpName"
+                                          [ngClass]="{ 'is-invalid': submitted && f.cpName.errors }"
+                                          formControlName="cpName" readonly class="form-control-plaintext" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3"></div>
+                              <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <a (click)="ShowLookupCPView('viewMoreDetails')"
+                                    class="ct-hotLink-ViewMoreDetail">{{corrLocalize('viewMoreDetails')}}</a>
+                              </div>
+
+                              <!-- Exposure Date -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('exposureDate')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="date" id="txtExpDate" formControlName="stDate" readonly
+                                          class="form-control-plaintext" />
+                              </div>
+                              <!-- Maturity Date -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('maturityDate')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="date" id="txtContractRefNoHeader" formControlName="matDate" readonly
+                                          class="form-control-plaintext" />
+                              </div>
+
+                              <!-- Product Name  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Product')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="prodName" readonly
+                                          class="form-control-plaintext" />
+                              </div>
+
+                              <!-- Product Category -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('productCategory')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="prodCategory"
+                                          readonly class="form-control-plaintext" />
+                              </div>
+
+                              <!-- Goods / Commodity -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Goods')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="gdsName" readonly
+                                          class="form-control-plaintext" />
+                              </div>
+
+                              <!-- maximum Deal Amount -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                    {{corrLocalize('MaximumDealAmount')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="maxTrxAmount"
+                                          readonly class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.gDealDS.ccyCode}}]</div>
+
+
+                              <!-- maximum Deal Amount  CV -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="maxTrxAmountCv"
+                                          readonly class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+                              <!-- Transaction Balance Amount -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                    {{corrLocalize('transactionBalanceAmount')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="balAmount" readonly
+                                          class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.gDealDS.ccyCode}}]</div>
+
+
+                              <!-- Transaction Balance Amount CV -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="balAmountCv"
+                                          readonly class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+
+                              <!--   Annulized Deal Fee Bppa  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                    {{corrLocalize('annualizedDealFeeBppa')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="anulizeFeeBpa" readonly
+                                          class="form-control-plaintext-right" />
+                              </div>
+
+                              <div class="col-xs-12 col-sm-6 col-md-7 ct-Div-Label"></div>
+                              <!--   Annulized Deal Fee Amount  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                    {{corrLocalize('annualizedDealFeeAmount')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="anulizeFee" readonly
+                                          class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.gDealDS.ccyCode}}]</div>
+
+                              <!--   Annulized Deal Fee Amount CV -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="anulizeFeeCntrval" readonly
+                                          class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+                        </div>
+                  </accordian-item>
+                  <!-- </dxi-item> -->
+
+                  <!--Transaction Exposures Accordian-->
+                  <accordian-item  index="1" childAccordian="0"   #accordianItem1    class="accordianItem" [title]="corrLocalize('transactionExposure')"  
+                  [isHidden]="isHidden"  [isExpand]="isExpand">
+                  <!-- <dxi-item title="Transaction Exposures"> -->
+                        <div class="row myPanelBody" style="padding: 1%">
+                              <dx-data-grid corrCurrencyDirective precision="2" [inputValue]="this.dealExposureGridData"
+                                    [name]="exposureGridDirectiveValues" id="DealExposureGrid" #lookupGrid
+                                    [dataSource]="dealExposureGridData" [height]="480" [twoWayBindingEnabled]="true"
+                                    [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true"
+                                    [showBorders]="true" [columnHidingEnabled]="false" [remoteOperations]="true"
+                                    [allowColumnReordering]="true" [allowColumnResizing]="true"
+                                    [showColumnHeaders]="true">
+                                    <dxo-scrolling mode="virtual"></dxo-scrolling>
+                                    <dxo-paging [enabled]="false"></dxo-paging>
+
+                                    <!-- Grouping Starts Here -->
+                                    <dxi-column id="group1" dataType="string" dataField="dealDAActorTypeName"
+                                          groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true"
+                                          [groupIndex]="0">
+                                    </dxi-column>
+                                    <dxi-column id="group2" dataType="string" dataField="dealDAActorName"
+                                          groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true"
+                                          [groupIndex]="1">
+                                    </dxi-column>
+
+                                    <dxi-column id="group3" dataType="string" dataField="limitTypeName"
+                                          groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true"
+                                          [groupIndex]="2">
+                                    </dxi-column>
+
+                                    <div *dxTemplate="let row of 'selectCellTemplate'">
+                                          {{row.text}}
+                                    </div>
+                                    <!-- Grouping Ends Here -->
+
+                                    <!-- DataFields to Show in the Cells -->
+                                    <dxi-column dataField="exposureAmount" alignment="center" dataType="string"
+                                          cellTemplate="exposureCellTemplate">
+                                    </dxi-column>
+                                    <dxi-column dataField="exposureAmountCv" [caption]="corrLocalize('counterValue')"
+                                          alignment="center" dataType="string" cellTemplate="exposureCellTemplate2">
+                                    </dxi-column>
+
+
+                                    <!-- Exposure Amount -->
+                                    <div *dxTemplate="let row of 'exposureCellTemplate'">
+                                          <div *ngIf="row.text">
+                                                <div>{{row.text}}
+                                                      [{{ gDetailForm.controls.ccyCode.value }}]</div>
+                                          </div>
+                                    </div>
+
+                                    <!-- Exposure Amount CounterValue -->
+                                    <div *dxTemplate="let row of 'exposureCellTemplate2'">
+                                          <div *ngIf="row.text">
+                                                <div>{{row.text}}
+                                                      [{{ counterCcyCode }}]</div>
+                                          </div>
+                                    </div>
+                              </dx-data-grid>
+                        </div>
+                  <!-- </dxi-item> -->
+            </accordian-item>
+
+            </app-accordion>
+            <!-- </dx-accordion> -->
+
+            <!-- Participation Bought Accordion -->
+            <app-accordion  #accordian *ngIf="!isDeal" parentAccordian="2"  [selectedIndex] = "selectindex" style="margin: 1%" [accordianItemObj]="accordians" [multiple]="isMultiple" [collapsible]="isCollapsible">
+            <!-- <dx-accordion #accordion *ngIf="!isDeal" [selectedIndex]="-1" [collapsible]="true" [multiple]="true"
+                  [animationDuration]="300" style="margin: 1%"> -->
+
+                  <!--Transaction Information Accordian-->
+                  <accordian-item  index="0" childAccordian="2"   #accordianItem0    class="accordianItem" [title]="corrLocalize('transactionInfo')"  
+                  [isHidden]="isHidden"  [isExpand]="isExpand">
+                  <!-- <dxi-item title="Transaction Information"> -->
+                        <div class="row myPanelBody" style="padding: 1%">
+
+
+                              <!-- Contract Ref No. -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('contractRefNo')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtContrRefNo" formControlName="contrRefNo" readonly
+                                          class="form-control-plaintext" />
+                              </div>
+                              <!-- Status -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('status')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtStatus"
+                                          [ngClass]="{ 'is-invalid': submitted && f.statusDescr.errors }"
+                                          formControlName="statusDescr" readonly class="form-control-plaintext" />
+                              </div>
+
+                              <!-- Counter Party Name -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('CounterParty')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <input type="text" id="txtCpName"
+                                          [ngClass]="{ 'is-invalid': submitted && f.cpName.errors }"
+                                          formControlName="cpName" readonly class="form-control-plaintext" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3"></div>
+                              <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <a (click)="ShowLookupCPView('viewMoreDetails')"
+                                    class="ct-hotLink-ViewMoreDetail" >{{corrLocalize('viewMoreDetails')}}</a>
+                              </div>
+
+
+                              <!-- Product Name  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Product')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="prodName" readonly
+                                          class="form-control-plaintext" />
+                              </div>
+
+                              <!-- Product Category -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('productCategory')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="prodCategory"
+                                          readonly class="form-control-plaintext" />
+                              </div>
+
+                              <!-- Goods / Commodity -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('Goods')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="gdsName" readonly
+                                          class="form-control-plaintext" />
+                              </div>
+
+                              <!-- maximum Deal Amount -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                    {{corrLocalize('MaximumDealAmount')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="maxTrxAmount"
+                                          readonly class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.gDealDS.ccyCode}}]</div>
+
+                              <!-- maximum Deal Amount  CV -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" formControlName="maxTrxAmountCv"
+                                          readonly class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+                        </div>
+                  </accordian-item>
+
+                  <!-- </dxi-item> -->
+
+                  <!-- Participation Bought Information  Accordian-->
+                  <accordian-item  index="1" childAccordian="2"   #accordianItem1    class="accordianItem" [title]="corrLocalize('partBoughtInfo')"  
+                  [isHidden]="isHidden"  [isExpand]="isExpand">
+                  <!-- <dxi-item title="Participation Bought Information"> -->
+                        <div class="row myPanelBody" style="padding: 1%">
+
+                              <!-- Seller Ref.No.  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Seller Ref.No.</div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtExpDate"
+                                          [ngClass]="{ 'is-invalid': submitted && f.contrRefNo.errors }" readonly
+                                          class="form-control-plaintext" formControlName="sellerRefNo" />
+                              </div>
+
+
+                              <!-- TFS LC REF NO. -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('tfs/LcRefNo')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="text" id="txtExpDate"
+                                          [ngClass]="{ 'is-invalid': submitted && f.contrRefNo.errors }" readonly
+                                          class="form-control-plaintext" formControlName="tfsRefNo" />
+                              </div>
+
+                              <!-- Seller-->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Seller</div>
+                              <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <input type="text" id="txtExpDate"
+                                          [ngClass]="{ 'is-invalid': submitted && f.contrRefNo.errors }" readonly
+                                          class="form-control-plaintext" formControlName="sellerCpName" />
+                              </div>
+                              <!-- Seller-->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Purchase Date</div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="date" id="txtExpDate"
+                                          [ngClass]="{ 'is-invalid': submitted && f.contrRefNo.errors }" readonly
+                                          class="form-control-plaintext" formControlName="purchaseDate" />
+                              </div>
+
+                              <!-- Maturity Date -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('maturityDate')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <input type="date" id="txtContractRefNoHeader" readonly
+                                          formControlName="purchaseMatDate" class="form-control-plaintext" />
+                              </div>
+
+                              <!--   Participation Amount  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Participation Amount</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" readonly
+                                          formControlName="partBoughtamount" class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.gDealDS.ccyCode}}]</div>
+
+                              <!--   Participation Amount CV -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" readonly
+                                          formControlName="partBoughtamountCv" class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+
+                              <!--  Participation Balance Amount  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">Participation Balance Amount</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" readonly
+                                          formControlName="partBoughtbalAmount" class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.gDealDS.ccyCode}}]</div>
+
+                              <!--  Participation Balance Amount CV -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" readonly
+                                          formControlName="partBoughtbalAmountCv" class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+
+                              <!--   Annulized Deal Fee Bppa  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                    {{corrLocalize('annualizedDealFeeBppa')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" readonly
+                                          class="form-control-plaintext-right"/>
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-7 ct-Div-Label"></div>
+
+                              <!--   Annulized Deal Fee Amount  -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                    {{corrLocalize('annualizedDealFeeAmount')}}</div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" readonly
+                                          class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.gDealDS.ccyCode}}]</div>
+
+                              <!--   Annulized Deal Fee Amount CV -->
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('counterValue')}}
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-2">
+                                    <input type="text" id="txtContractRefNoHeader" readonly
+                                          class="form-control-plaintext-right" />
+                              </div>
+                              <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">[{{this.counterCcyCode}}]</div>
+                        </div>
+                  <!-- </dxi-item> -->
+            </accordian-item>
+
+                  <!--PB Exposures Accordian-->
+                  <!-- Participation Bought Exposures starts here -->
+                  <accordian-item  index="2" childAccordian="2"   #accordianItem2    class="accordianItem" [title]="corrLocalize('partBoughtExposures')"  
+                  [isHidden]="isHidden"  [isExpand]="isExpand">
+          <!-- <dxi-item title="{{corrLocalize('partBoughtExposures')}}"> -->
+            <div class="row myPanelBody" style="padding: 1%" >
+              <!-- Grid Meta Data, DataSource etc. -->
+              <dx-data-grid corrCurrencyDirective precision="2" [inputValue]="this.dealExposureGridData"
+                [name]="exposureGridDirectiveValues" id="DealExposureGrid" #lookupGrid
+                [dataSource]="dealExposureGridData" [height]="480" [twoWayBindingEnabled]="true"
+                [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true" [showBorders]="true"
+                [columnHidingEnabled]="false" [remoteOperations]="true" [allowColumnReordering]="true"
+                [allowColumnResizing]="true" [showColumnHeaders]="true">
+                <dxo-scrolling mode="virtual"></dxo-scrolling>
+                <dxo-paging [enabled]="false"></dxo-paging>
+
+                <!-- Grouping Starts Here -->
+                <dxi-column id="group1" dataType="string" dataField="gridHeader" groupCellTemplate="selectCellTemplate"
+                  [autoExpandGroup]="true" [groupIndex]="0">
+                </dxi-column>
+                <!-- <dxi-column id="group2" dataType="string" dataField="dealDAActorName"
+                  groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1">
+                </dxi-column> -->
+
+                <dxi-column id="group2" dataType="string" dataField="limitTypeName"
+                  groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="1">
+                </dxi-column>
+
+                <div *dxTemplate="let row of 'selectCellTemplate'">
+                  {{row.text}}
+                </div>
+                <!-- Grouping Ends Here -->
+
+                <!-- DataFields to Show in the Cells -->
+                <dxi-column dataField="exposureAmount" alignment="center" dataType="string"
+                  cellTemplate="exposureCellTemplate">
+                </dxi-column>
+                <dxi-column dataField="exposureAmountCv" [caption]="corrLocalize('counterValue')" alignment="center"
+                  dataType="string" cellTemplate="exposureCellTemplate2">
+                </dxi-column>
+
+
+                <!-- Exposure Amount -->
+                <div *dxTemplate="let row of 'exposureCellTemplate'">
+                  <div *ngIf="row.text">
+                    <div>{{row.text}}
+                      [{{ gDetailForm.controls.ccyCode.value }}]</div>
+                  </div>
+                </div>
+
+                <!-- Exposure Amount CounterValue -->
+                <div *dxTemplate="let row of 'exposureCellTemplate2'">
+                  <div *ngIf="row.text">
+                    <div>{{row.text}}
+                        [{{ counterCcyCode }}]</div>
+                  </div>
+                </div>
+
+
+
+              </dx-data-grid>
+            </div>
+            <!-- <div class="col-xs-12 col-sm-6 col-md-3 accordionPrevious">
+              <i (click)="Up()" class="material-icons">arrow_back</i>
+            </div> -->
+            <!-- <div class="accordionNext">
+              <i (click)="Down()" class="material-icons">arrow_forward</i>
+            </div> -->
+          <!-- </dxi-item> -->
+      </accordian-item>
+
+           <!-- Participation Bought Exposures end here -->
+      </app-accordion>
+            <!-- </dx-accordion> -->
+      </div>
+</form>
+<div>
+      <ng-template corrLookupHost></ng-template>
+</div>

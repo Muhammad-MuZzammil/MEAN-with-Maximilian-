@@ -1,0 +1,112 @@
+<div class="container-fluid">
+    <div class="row justify-content-between">
+          <!-- Container's Row-1 div-->
+          <div id='subTab0' name='subTab' class='SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+           <div id='divActionNav' class="col-xs-10 col-sm-6">
+
+              <div [hidden]="gIsNew">
+                  <div class='d-flex flex-row-reverse'>
+                      <corr-detail-navigation [datasource]="'lsGridDS'" (loadDetail)="getDetail()"></corr-detail-navigation>
+                      <dx-select-box
+                      id="ActionSelection"
+                      #ActionSelection
+                      [dataSource]="gActionDS"
+                      displayExpr="action"
+                      valueExpr="action"
+                      [(value)]="gActionSelected"
+                      placeholder="Actions..."
+                      (onItemClick)="detailForm.ngSubmit.emit()"
+                      [showClearButton]="false"
+                      width="120px"
+                           >
+                    </dx-select-box>
+                  </div>
+              </div>
+              <div [hidden]="!gIsNew">
+                  <div class='d-flex flex-row-reverse'>
+                      <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+                      <input type="button" form="ngForm"  class='Button' value="{{corrLocalize('save')}}" (click)="detailForm.ngSubmit.emit('save')" />
+                   </div>
+              </div>
+
+          </div>
+
+
+      </div> <!-- Container's Row-1 div-->
+      <div class="row">
+          <!-- Container's Row-2 div-->
+
+          <div class="container-fluid" style="height: 550px; overflow-y: auto; overflow-x: hidden;">
+            <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+                <div class="row">
+                  <div class="col-sm-12  ct-with-icon"
+                      style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                      <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+                      <span
+                          class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+                  </div>
+                </div>
+
+                <div id="divSubTab0">
+
+                      <div class="row">
+
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <!-- {{corrLocalize('limitCategory')}} * -->
+                                    System SysSeq
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-9">
+                                    <input type="number" formControlName="sysSeq"
+                                            class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.sysSeq.errors }"
+                                            placeholder="Enter Limit Category SysSeq"
+                                        valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="50%" />
+
+                                    <div *ngIf="submitted && f.sysSeq.errors" class="invalid-feedback">
+                                        <div *ngIf="f.sysSeq.errors.required">{{corrLocalize('limitCategoryCode')}} {{corrLocalize('isRequired')}}</div>
+                                    </div>
+                                </div>
+                          <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('systemCode')}}</div>
+                          <div class="col-xs-12 col-sm-6 col-md-9">
+                              <input
+                                 formControlName="systemCode"
+                                 class="form-control"
+                                 [ngClass]="{ 'is-invalid': submitted && f.systemCode.errors }"
+                                 type="text"
+                                 id="txtCode" maxLength="'16'" placeholder="enter system code"
+                                  valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                  (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                  (onPaste)="onPasteFunctions($event)" readonly="ctrlReadOnly" isValid="ctrlIsValid"/>
+                                  <div *ngIf="submitted && f.systemCode.errors" class="invalid-feedback" >
+                                    <div *ngIf="f.systemCode.errors.required">{{corrLocalize('systemCode')}} {{corrLocalize('isRequired')}}</div>
+                                </div>
+                          </div>
+
+
+
+                          <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('systemName')}}</div>
+                          <div class="col-xs-12 col-sm-6 col-md-9">
+                              <input
+                                formControlName="systemName"
+                                class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.systemName.errors }"
+                                type="text"
+                                id="txtName" placeholder="enter system name"
+                                valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="100%"/>
+                                <div *ngIf="submitted && f.systemName.errors" class="invalid-feedback" >
+                                    <div *ngIf="f.systemName.errors.required">{{corrLocalize('systemName')}} {{corrLocalize('isRequired')}}</div>
+                                </div>
+                          </div>
+
+
+
+                      </div> <!-- Form's Container's Row-1 div-->
+                  </div> <!-- Form's Container's SubTab div-->
+
+              </form>
+          </div> <!-- Form's Container's div-->
+
+      </div> <!-- Container's Row-2 div-->
+    </div> <!-- Container's div-->
+
+

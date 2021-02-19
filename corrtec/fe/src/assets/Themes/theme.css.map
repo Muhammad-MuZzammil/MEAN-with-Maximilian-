@@ -1,0 +1,10 @@
+{
+    "version": 3,
+    "mappings": "",
+    "sources": [
+        "theme.scss",
+        "_corr-variables.scss"
+    ],
+    "names": [],
+    "file": "theme.css"
+}

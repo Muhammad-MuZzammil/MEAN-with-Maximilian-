@@ -1,0 +1,232 @@
+<div class="container-fluid">
+  <div>
+        <!-- Container's Row-1 div-->
+         <div id='divActionNav' class="col-xs-10 col-sm-6" class="row justify-content-end" style="padding-right: 3%;">
+
+                <dx-select-box
+                id="ActionSelection"
+                #ActionSelection
+                [dataSource]="localActions"
+                displayExpr="action"
+                valueExpr="action"
+                [(value)]="gActionSelected"
+                placeholder="Actions..."
+                (onItemClick)="detailForm.ngSubmit.emit()"
+                [showClearButton]="false"
+                width="120px"
+                     >
+              </dx-select-box>
+            <!-- <div [hidden]="gIsNew">
+                <div class='d-flex flex-row-reverse'>
+                    <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+                    <input type="button" form="ngForm"  class='Button' value="{{corrLocalize('save')}}" (click)="detailForm.ngSubmit.emit('save')" />
+                </div>
+            </div> -->
+
+        </div>
+
+
+    </div> <!-- Container's Row-1 div-->
+    <div class="row">
+        <!-- Container's Row-2 div-->
+        <!-- <div id="accordion" *ngIf= "isDisplayBasicInfo === true" class="col-xs-12 col-sm-6 col-md-12 corrAccordianPadding">
+          <dx-accordion
+              #accordion
+              [selectedIndex]="-1"
+              [collapsible]="true"
+              [multiple]="false"
+              [animationDuration]="300">
+
+          </dx-accordion>
+      </div> -->
+      <div class="container-fluid" style="height: 70vh; overflow-y: auto; overflow-x: hidden;">
+            <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+                <div class="row">
+                  <div class="col-sm-12  ct-with-icon"
+                        style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                        <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+                        <span
+                            class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+                    </div>
+                </div>
+
+                <div id="divSubTab0" *ngIf="selectedSubTab === 'subTab0'">
+
+                    <div class="row">
+
+                           <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('tnrCalRule')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                              <dx-select-box
+                                    [dataSource]="tenorCalRule"
+                                    displayExpr="val"
+                                    valueExpr="id"
+                                    formControlName="tnr_calc_rule"
+                                    class="form-control"
+                                    [ngClass]="{ 'is-invalid': submitted && f.tnr_calc_rule.errors }"
+                                    placeholder="Choose tenor calculation rule"
+                                    [showClearButton]="true"
+                                    (onValueChanged)="disableTenorFields()"
+                                ></dx-select-box>
+                            </div>
+
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('daysInMonth')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <input type="number"
+                                formControlName="tnr_month_days"
+                                class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.tnr_month_days.errors }"
+                                id="txtTenorMonthDays" />
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('daysInYear')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <input type="number" formControlName="tnr_year_days"
+                                class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.tnr_year_days.errors }"
+                                id="txtTenorYearDays" />
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblUWLmts')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkUWLimitsEnabled"  formControlName="is_uw_lmt_enbl" (change)="set_is_uw_lmt_enbl($event)"></dx-check-box>
+                            </div>
+
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblSAF')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkSAFEnabled" formControlName="is_saf_enbl" (onValueChanged)="set_is_saf_enbl()"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('SAFTnrCalRule')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                              <dx-select-box
+                                    [dataSource]="tenorCalRule"
+                                    displayExpr="val"
+                                    valueExpr="id"
+                                    formControlName="saf_lmt_tnr"
+                                    class="form-control"
+                                    [ngClass]="{ 'is-invalid': submitted && f.saf_lmt_tnr.errors }"
+                                    placeholder="Choose tenor calculation rule"
+                                    [showClearButton]="true"
+                                ></dx-select-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('LnkDistWithSAF')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkSAFLinkWithDistribution" formControlName="is_lnk_dist_saf"  (change)="set_is_lnk_dist_saf($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('LnkGuarWithSAF')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkSAFLinkWithGuarantor"  formControlName="is_lnk_guar_saf"  (change)="set_is_lnk_guar_saf($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblMDL')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkMDLEnable" formControlName="is_mdl_enbl"  (change)="set_is_mdl_enbl($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblReservations')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkReservationEnable" formControlName="is_reserve_enbl" (change)="set_is_reserve_enbl($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblCommittedLmts')}} </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkCommittedLmtEnable" formControlName="is_commt_lmt_enbl"  (change)="set_is_commt_lmt_enbl($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblTempLmts')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkTempLmtEnable" formControlName="is_temp_lmt_enbl" (change)="set_is_temp_lmt_enbl($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblOELimtis')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkOELmtEnable" formControlName="is_oe_lmt_enbl"  (onValueChanged)="set_is_oe_lmt_enbl()"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('OETnrDays')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                    <input
+                                    formControlName="def_oe_tnr_days"
+                                    class="form-control"
+                                    [ngClass]="{ 'is-invalid': submitted && f.def_oe_tnr_days.errors }"
+                                    id="txtOETenorDays" />
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('CUIdentity')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                              <dx-select-box
+                                    [dataSource]="cuIdentifyBasis"
+                                    displayExpr="val"
+                                    valueExpr="id"
+                                    formControlName="cu_identify_basis"
+                                    class="form-control"
+                                    [ngClass]="{ 'is-invalid': submitted && f.cu_identify_basis.errors }"
+                                    placeholder="Choose identity basis"
+                                    [showClearButton]="true"
+                                ></dx-select-box>
+
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblLocalForiegn')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkLocalForiegnEnable" formControlName="is_enbl_lcl_forgn"  (change)="set_is_enbl_lcl_forgn($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblBlockParentOfficeLmts')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkBlockPrntEnable" formControlName="is_block_prnt_off_lmt" (change)="set_is_block_prnt_off_lmt($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblChkParentOfficeLmts')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkCheckPrntEnable" formControlName="is_chk_prnt_off_lmt" (change)="set_is_chk_prnt_off_lmt($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblRWTX')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkRWPTXEnable" formControlName="is_risk_wgt_pcnt_tx" (change)="set_is_risk_wgt_pcnt_tx($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblRWTA')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkRWPTAEnable" formControlName="is_risk_wgt_pcnt_txa" (change)="set_is_risk_wgt_pcnt_txa($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblRWPB')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkRWPPBEnable" formControlName="is_risk_wgt_pcnt_pb" (change)="set_is_risk_wgt_pcnt_pb($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblRWPBA')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkRWPPBAEnable" formControlName="is_risk_wgt_pcnt_pba" (change)="set_is_risk_wgt_pcnt_pba($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblRWDist')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkRWPDTEnable" formControlName="is_risk_wgt_pcnt_dt" (change)="set_is_risk_wgt_pcnt_dt($event)"></dx-check-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-5">{{corrLocalize('enblRWDistAmend')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-7">
+                                <dx-check-box id="chkRWPDTAEnable" formControlName="is_risk_wgt_pcnt_dta" (change)="set_is_risk_wgt_pcnt_dta($event)"></dx-check-box>
+                            </div>
+
+                    </div> <!-- Form's Container's Row-1 div-->
+                </div> <!-- Form's Container's SubTab div-->
+
+            </form>
+        </div> <!-- Form's Container's div-->
+
+    </div> <!-- Container's Row-2 div-->
+  </div> <!-- Container's div-->
+
+<div  >
+    <ng-template corrLookupHost></ng-template>
+</div>
+

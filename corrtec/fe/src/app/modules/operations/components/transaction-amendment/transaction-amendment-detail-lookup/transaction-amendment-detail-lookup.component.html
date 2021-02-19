@@ -1,0 +1,121 @@
+<div class="container-fluid">
+  <dx-popup #lookupPopUp [showTitle]="true" [width]="transLookupWidth" [height]="transLookupHeight" [showTitle]="true"
+    [resizeEnabled]="true" [title]='transTitle' (onHiding)="hidePopup($event)" (onHidden)="afterhidePopup(e)"
+    [dragEnabled]="true" [closeOnOutsideClick]="true" [visible]="true">
+
+
+    <dx-data-grid *ngIf="showGrid"
+       #dxDataGrid class="corrPopupGrid" 
+       [dataSource]="gridDataSource"
+       [disabled]="isMaturity" 
+       [rowAlternationEnabled]="true"
+       [showColumnLines]="true" 
+       [showRowLines]="true" 
+       [showBorders]="true" 
+       [columnHidingEnabled]="true"
+       [remoteOperations]="false" 
+       [allowColumnReordering]="true" 
+       [allowColumnResizing]="true"
+       [columnAutoWidth]="true" 
+       [wordWrapEnabled]="true"
+       (onCellClick)="loadDetail($event)">
+
+      <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+      <dxo-load-panel [enabled]="true"></dxo-load-panel>
+
+      <dxo-filter-row [visible]="false" [applyFilter]="'auto'"></dxo-filter-row>
+      <dxo-header-filter [visible]="false"></dxo-header-filter>
+      <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+      <dxo-pager [showPageSizeSelector]="false" [allowedPageSizes]="gGridPageOptions" [showInfo]="true">
+      </dxo-pager>
+      <dxo-search-panel [(text)]="searchText" [visible]="true" [highlightCaseSensitive]="false"></dxo-search-panel>
+
+      <dxi-column cellTemplate="codeDataTemplate" dataField="cpCode" [caption]="corrLocalize('cbcode')" dataType="string">
+      </dxi-column>
+
+      <div *dxTemplate="let cell of 'codeDataTemplate'">
+        <div style="color:blue; cursor:pointer">
+          {{cell.text}}</div>
+      </div>
+
+      <dxi-column dataField="cpName" [caption]="corrLocalize('cpName')" dataType="string" autoExpandGroup="true">
+      </dxi-column>
+
+      <dxi-column dataField="brSiteName" [caption]="corrLocalize('bookingBranchName')" dataType="string"
+        autoExpandGroup="true">
+      </dxi-column>
+
+      <dxi-column dataField="contrRefNo" [caption]="corrLocalize('contractRefNo')" dataType="string"
+        >
+      </dxi-column>
+
+      <dxi-column dataField="maxTrxAmount" cellTemplate="ccyCode" alignment="right"
+        [caption]="corrLocalize('amountForGrid')" dataType="string" autoExpandGroup="true"></dxi-column>
+
+      <dxi-column dataField="origStDate" [caption]="corrLocalize('originalExposureDate')" dataType="string"
+        autoExpandGroup="true" cellTemplate="origStDateTemplate"></dxi-column>
+     
+      <dxi-column dataField="matDate" [caption]="corrLocalize('maturityDate')" dataType="string" autoExpandGroup="true"
+        cellTemplate="matDateTemplate"></dxi-column>
+
+      <div *dxTemplate="let cell of 'matDateTemplate'">
+        <div>
+          {{customDateFormatService.customizeDateFormat(cell.text)}}</div>
+      </div>
+
+      <div *dxTemplate="let cell of 'origStDateTemplate'">
+        <div>
+          {{customDateFormatService.customizeDateFormat(cell.text)}}
+          <!-- <input type="date" readonly class="form-control-plaintext" value="{{customDateFormatService.customizeDateFormat(cell.text)}}"> -->
+        </div>
+      </div>
+
+      <div *dxTemplate="let cell of 'ccyCode'">
+        {{cell.data.maxTrxAmount}} [{{cell.data.ccyCode}}]
+      </div>
+
+      <dxi-column dataField="secStatusDescr" cellTemplate="statusDescrTemplate" [caption]="corrLocalize('status')"
+        dataType="string" autoExpandGroup="true"></dxi-column>
+
+      <dxo-scrolling mode="standard">
+        <!-- or "virtual" | "infinite" -->
+      </dxo-scrolling>
+
+
+    </dx-data-grid>
+
+    <dx-tab-panel *ngIf="showDetail" #tabPanel [selectedIndex]="0" [loop]="false" [animationEnabled]="true"
+      (onTitleClick)="titleClick($event)" [swipeEnabled]="false">
+      <dxi-item title="1. Detail">
+        <corr-transaction-amendment-detail></corr-transaction-amendment-detail>
+      </dxi-item>
+
+      <dxi-item title="2. Collateral">
+        <h1> </h1>
+        <div *ngIf="isCollateral">
+          <corr-transaction-amend-collateral-detail></corr-transaction-amend-collateral-detail>
+        </div>
+      </dxi-item>
+      <!-- SIRF SPELLING CHANGE KI HAI MAINY BAKHUDA BUG NO. 1035 BAAQI KARWAI NATESH KI HAI -->
+      <dxi-item title="3. Guarantor">
+        <h1> </h1>
+        <div *ngIf="isGuaranter">
+          <corr-transaction-amend-guarantor-detail></corr-transaction-amend-guarantor-detail>
+        </div>
+
+      </dxi-item>
+
+      <dxi-item title="4. Maturity / Risk Reduction Schedule ">
+        <corr-maturity-schedule ></corr-maturity-schedule>
+    </dxi-item>
+
+    </dx-tab-panel>
+    <!-- 
+      <h2></h2> -->
+    <!-- <corr-transaction-detail-container>
+  
+</corr-transaction-detail-container> -->
+
+    <!-- <corr-transaction-detail-container-readonly> </corr-transaction-detail-container-readonly> -->
+  </dx-popup>
+</div>

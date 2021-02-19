@@ -1,0 +1,431 @@
+<div class="container-fluid">
+ <div class="row justify-content-between">
+      <!-- Container's Row-1 div-->
+      <div class="col-xs-12 col-sm-6 col-md-3">
+        <div id='subTab0' name='subTab' class='SubTabSelect' (click)="selectSubTab('subTab0')">{{corrLocalize('general')}}</div>
+        <div id='subTab1' name='subTab' class='SubTabUnSelect' (click)="selectSubTab('subTab1')">{{corrLocalize('communication')}}</div>
+        <div id='subTab2' name='subTab' class='SubTabUnSelect' (click)="selectSubTab('subTab2')">{{corrLocalize('otherDetails')}}</div>
+      </div>
+      <div id='divActionNav' class="col-xs-12 col-sm-6 col-md-9">
+          <div [hidden]="gIsNew">
+              <div class='d-flex flex-row-reverse'>
+                  <corr-detail-navigation [datasource]="'lsGridDS'" (loadDetail)="getDetail()"></corr-detail-navigation>
+                  <input type="button" class='Button' value="{{corrLocalize('go')}}" (click)="goSelectedAction()" />
+                  <dx-select-box
+                              [dataSource]="gActionDS"
+                              displayExpr="action"
+                              valueExpr="action"
+                              [(value)]="gActionSelected"
+                              placeholder="Select..."
+                              [showClearButton]="false"
+                          >
+                  </dx-select-box>
+                  <input type="button" class='Button' value="{{corrLocalize('verify')}}" (click)="verify()" />
+                  <input type="button" class='Button' value="{{corrLocalize('update')}}" (click)="update()" />
+                  <input type="button" class='Button' value="{{corrLocalize('new')}}" (click)="create()" />
+                  <input type="button" class='Button' value="{{corrLocalize('back')}}" (click)="showGrid()" />
+
+              </div>
+          </div>
+          <div [hidden]="!gIsNew">
+              <div class='d-flex flex-row-reverse'>
+                  <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+                  <input type="button" class='Button' value="{{corrLocalize('save')}}" (click)="save()" />
+              </div>
+          </div>
+
+      </div>
+
+
+  </div> <!-- Container's Row-1 div-->
+
+  <div class="row">
+      <!-- Container's Row-2 div-->
+      <div id="accordion" *ngIf= "isDisplayBasicInfo === true" class="col-xs-12 col-sm-6 col-md-12 corrAccordianPadding">
+        <dx-accordion
+            #accordion
+            [selectedIndex]="-1"
+            [collapsible]="true"
+            [multiple]="false"
+            [animationDuration]="300">
+
+            <dxi-item title= "{{corrLocalize('viewBasicInfo')}}">
+              <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-left: 26px;">{{corrLocalize('bookingBranch(Site)Code')}}*</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                      <dx-text-box id="txtuserIDBasicInfo" [(value)]="gDetailDS.siteCode" maxLength="'2'"
+                      readOnly="'readOnly'" [disabled]="'disabled'"></dx-text-box>
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('status')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                      <dx-text-box id="txtStatusDescrBasicInfo" value="{{gDetailDS.statusDescr}}" readOnly="'readOnly'"
+                          [disabled]="'disabled'"></dx-text-box>
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-3" style="padding-left: 26px;">{{corrLocalize('bookingBranch(Site)Name')}} *</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                      <dx-text-box id="txtuserNameBasicInfo" [(value)]="gDetailDS.siteName"  readOnly="'readOnly'"
+                      [disabled]="'disabled'"></dx-text-box>
+                  </div>
+              </div>
+        </dxi-item>
+        </dx-accordion>
+    </div>
+
+      <div class="container-fluid">
+          <form #f="ngForm">
+
+              <div id="divSubTab0" *ngIf="selectedSubTab === 'subTab0'">
+
+                  <div class="row">
+
+                    <!--SITE TYPE LIST-->
+                    <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('siteType')}}</div>
+                    <div class="col-xs-12 col-sm-6 col-md-3">
+                        <dx-select-box
+                            [dataSource]="siteTypeList"
+                            displayExpr="val"
+                            valueExpr="id"
+                            (onValueChanged)="siteSelection($event)"
+                            [(value)]="gDetailDS.siteType"
+                        ></dx-select-box>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-3"></div>
+                    <div class="col-xs-12 col-sm-6 col-md-3"></div>
+                  <!--SITE TYPE LIST END-->
+
+                      
+                      <div *ngIf="isIndividual" class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('bookingBranch(Site)Code')}} </div>
+                      <div *ngIf="isIndividual" class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtCode" [(value)]="gDetailDS.siteCode" maxLength="'16'" placeholder="{{corrLocalize('enterSiteCode')}}" [showClearButton]="true"
+                              valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                              (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                              (onPaste)="onPasteFunctions($event)" readonly="ctrlReadOnly" isValid="ctrlIsValid">
+                              <dx-validator>
+                                <dxi-validation-rule type="required" message="{{corrLocalize('siteCodeIsRequired')}}"></dxi-validation-rule>
+                                <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                            </dx-validator>
+                          </dx-text-box>
+                      </div>
+                      <div *ngIf="!isIndividual" class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('bookingBranch(Site)Code')}}  *</div>
+                      <div *ngIf="!isIndividual" class="row col-xs-12 col-sm-6 col-md-3 lookupCol3">
+                        <dx-text-box id="txtCode" class="col-xs-12 col-sm-6 col-md-10" [(value)]="gDetailDS.siteCode" maxLength="'16'" placeholder="{{corrLocalize('enterSiteCode')}}" [showClearButton]="true"
+                            valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                            (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                            (onPaste)="onPasteFunctions($event)" readonly="ctrlReadOnly" isValid="ctrlIsValid">
+                            <dx-validator>
+                              <dxi-validation-rule type="required" message="{{corrLocalize('siteCodeIsRequired')}}"></dxi-validation-rule>
+                              <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                          </dx-validator>
+                        </dx-text-box>
+                        <dx-button class="col-xs-4 col-sm-1 col-md-1"
+                        icon="search"
+                        (click)="ShowLookup('ctrprtyLookup')">
+                       </dx-button>
+                    </div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('status')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtStatusDescr" value="{{gDetailDS.statusDescr}}" readOnly="'readOnly'"
+                              [disabled]="'disabled'"></dx-text-box>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('bookingBranch(Site)Name')}}*</div>
+                      <div class="col-xs-12 col-sm-6 col-md-6">
+                          <dx-text-box id="txtName" [(value)]="gDetailDS.siteName" placeholder="{{corrLocalize('enterSiteName')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                              valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="100%">
+                              <dx-validator>
+                                  <dxi-validation-rule type="required" message="{{corrLocalize('siteNameisRequired')}}"></dxi-validation-rule>
+                                  <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                              </dx-validator>
+                          </dx-text-box>
+                      </div>
+                      <div class="col-xs-12 col-sm-6 col-md-3"></div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('loginSiteID')}}*</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtName" [(value)]="gDetailDS.loginSiteId" placeholder="{{corrLocalize('enterLoginSiteId')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                              valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                              <dx-validator>
+                                  <dxi-validation-rule type="required" message="{{corrLocalize('loginIdIsRequired')}}"></dxi-validation-rule>
+                                  <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                              </dx-validator>
+                          </dx-text-box>
+                      </div>
+                    
+                      <!--ACT AS LIST-->
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('actAs')}}</div>
+                        <div class="col-xs-12 col-sm-6 col-md-3" >
+                            <dx-select-box
+                                [dataSource]="actAsList"
+                                displayExpr="val"
+                                valueExpr="id"
+                                [value]="gDetailDS.siteActAsN"
+                                [disabled]="showSiteMoreDetails"
+                                (onValueChanged)="actAsSelection($event)"
+                            ></dx-select-box>
+                        </div>
+                      <!--ACT AS LIST END-->
+ 
+                            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="showSiteMoreDetails">{{corrLocalize('interfaceCode')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3"  *ngIf="showSiteMoreDetails">
+                                    <dx-text-box id="txtName" [(value)]="gDetailDS.interfaceCode" placeholder="{{corrLocalize('enterInterfaceCode')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'" >
+                                    <dx-validator>
+                                        <dxi-validation-rule type="required" message="{{corrLocalize('interfaceCodeisRequired')}}"></dxi-validation-rule>
+                                        <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                                    </dx-validator>
+                                </dx-text-box>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3"  *ngIf="showSiteMoreDetails">{{corrLocalize('gid')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3"  *ngIf="showSiteMoreDetails">
+                                <dx-text-box id="txtName" value="{{gDetailDS.gid}}" readOnly="'readOnly'"
+                                    [disabled]="'disabled'"></dx-text-box>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3"  *ngIf="showSiteMoreDetails">{{corrLocalize('cpCustGrp')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-6"  *ngIf="showSiteMoreDetails">
+                                    <dx-text-box id="txtName" [(value)]="gDetailDS.customerGroup"  [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'" >
+                                </dx-text-box>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="showSiteMoreDetails"></div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3"  *ngIf="showSiteMoreDetails  && !actAsFlag">{{corrLocalize('branchofCode')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-6"  *ngIf="showSiteMoreDetails  && !actAsFlag">
+                                    <dx-text-box id="txtName" value="{{gDetailDS.branchCode}}"  [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'" >
+                                </dx-text-box>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="showSiteMoreDetails && !actAsFlag"></div>
+                            <div class="col-xs-12 col-sm-6 col-md-3"  *ngIf="showSiteMoreDetails && !actAsFlag" >{{corrLocalize('branchofName')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-6"  *ngIf="showSiteMoreDetails && !actAsFlag">
+                                    <dx-text-box value="{{gDetailDS.branchName}}" readOnly="'readOnly'"
+                                    [disabled]="'disabled'"></dx-text-box>
+                            </div>
+
+
+                            <div class="col-xs-12 col-sm-6 col-md-3"  *ngIf="showSiteMoreDetails && actAsFlag">{{corrLocalize('cpSubOf')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-6"  *ngIf="showSiteMoreDetails && actAsFlag">
+                                    <dx-text-box id="txtName" value="{{gDetailDS.SubsdryCode}}"  [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'" >
+                                </dx-text-box>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="showSiteMoreDetails && actAsFlag"></div>
+                            <div class="col-xs-12 col-sm-6 col-md-3"  *ngIf="showSiteMoreDetails && actAsFlag">{{corrLocalize('subsidiaryofAffiliatedName')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-6"  *ngIf="showSiteMoreDetails && actAsFlag">
+                                    <dx-text-box value="{{gDetailDS.SubsdryName}}" readOnly="'readOnly'"
+                                    [disabled]="'disabled'"></dx-text-box>
+                            </div>
+
+
+                            <div class="col-xs-12 col-sm-6 col-md-3" *ngIf="showSiteMoreDetails"></div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('address')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-9">
+                          <dx-text-box id="txtName" [(value)]="gDetailDS.address" placeholder="{{corrLocalize('enterValidEmailaddress')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                              valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="100%">
+
+                          </dx-text-box>
+                      </div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('beneCtryCode')}}</div>
+                      <div class="row col-xs-12 col-sm-6 col-md-3 lookupCol3">
+                          <dx-text-box id="txtCode" class="col-xs-12 col-sm-6 col-md-10" [(value)]="gDetailDS.ctryCode" maxLength="'16'" [showClearButton]="true">
+                            <dx-validator>
+                                <dxi-validation-rule type="required" message="{{corrLocalize('nameisRequired')}}"></dxi-validation-rule>
+                                <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                            </dx-validator>
+                          </dx-text-box>
+                          <dx-button class="col-xs-4 col-sm-1 col-md-1"
+                           icon="search"
+                           (click)="ShowLookup('CtryLookup')">
+                          </dx-button>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('countryName')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtName" value="{{gDetailDS.ctryName}}" readOnly="'readOnly'"
+                              [disabled]="'disabled'"></dx-text-box>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('cityPlaceCode')}}*</div>
+                      <div class="row col-xs-12 col-sm-6 col-md-3 lookupCol3">
+                          <dx-text-box id="txtCode" class="col-xs-12 col-sm-6 col-md-10" [(value)]="gDetailDS.cpCode" maxLength="'16'" placeholder="{{corrLocalize('codeMustHave3Characters')}}" [showClearButton]="true">
+                            <dx-validator>
+                                <dxi-validation-rule type="required" message="{{corrLocalize('cityPlaceIsRequired')}}"></dxi-validation-rule>
+                                <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                            </dx-validator>
+                          </dx-text-box>
+                          <dx-button class="col-xs-4 col-sm-1 col-md-1"
+                           icon="search"
+                           (click)="ShowLookupCP('CpLookup')">
+                          </dx-button>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('cpCityName')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtName" value="{{gDetailDS.cpName}}" readOnly="'readOnly'"
+                              [disabled]="'disabled'"></dx-text-box>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('legalEntityCode')}}*</div>
+                      <div class="row col-xs-12 col-sm-6 col-md-3 lookupCol3">
+                          <dx-text-box id="txtCode" class="col-xs-12 col-sm-6 col-md-10" [(value)]="gDetailDS.leCode" maxLength="'16'"  [showClearButton]="true">
+                            <dx-validator>
+                                <dxi-validation-rule type="required" message="{{corrLocalize('legalEntityIsRequired')}}"></dxi-validation-rule>
+                                <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                            </dx-validator>
+                          </dx-text-box>
+                          <dx-button class="col-xs-4 col-sm-1 col-md-1"
+                           icon="search"
+                           (click)="ShowLookup('leLookup')">
+                          </dx-button>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('legalEntityName')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtName" value="{{gDetailDS.leName}}" readOnly="'readOnly'"
+                              [disabled]="'disabled'"></dx-text-box>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('controllingUnitCode')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtStatusDescr" value="{{gDetailDS.cuCode}}" readOnly="'readOnly'"
+                              [disabled]="'disabled'"></dx-text-box>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('controllingUnitName')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtName" value="{{gDetailDS.cuName}}" readOnly="'readOnly'"
+                              [disabled]="'disabled'"></dx-text-box>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('appZipCode')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-text-box id="txtName" [(value)]="gDetailDS.postalCode" placeholder="{{corrLocalize('enterZipCode')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                              valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                              <dx-validator>
+                                  <dxi-validation-rule type="pattern" [pattern]="regExpressions.onlyDigits" message="Postal code should be number"></dxi-validation-rule>
+                            </dx-validator>
+                          </dx-text-box>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3"> {{corrLocalize('BNSSubsidiary')}}</div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <dx-check-box id="chkReferrerRequired" [(value)]="gDetailDS.bnsSubsid" (onValueChanged)="setBnsSubid($event)"></dx-check-box>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('UOLAllowSTP')}}</div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <dx-check-box id="chkReferrerRequired" [value]="gDetailDS.isUsageofLimit" (onValueChanged)="setIsUsageofLimit($event)"></dx-check-box>
+                        </div>
+
+                  </div> <!-- Form's Container's Row-1 div-->
+              </div> <!-- Form's Container's SubTab div General-->
+
+                <!-- Form's SubTab's div Communication-->
+                   <div id="divSubTab1" *ngIf="selectedSubTab === 'subTab1'">
+                        <div class="row rowPadding">
+
+                               <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('cpRltnshpMgr')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-6">
+                                <dx-text-box id="txtName" [(value)]="gDetailDS.cntc_prsn" placeholder="{{corrLocalize('enterContactPerson')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                                <dx-validator>
+                                  <dxi-validation-rule type="required" message="{{corrLocalize('relationshpManagerIsRequired')}}"></dxi-validation-rule>
+                                  <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                                </dx-validator>
+                                </dx-text-box>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3"></div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('phone1')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <dx-text-box id="txtName" [(value)]="gDetailDS.phone1" placeholder="{{corrLocalize('enterPhone1')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                                  <dx-validator>
+                                        <dxi-validation-rule type="pattern" [pattern]="regExpressions.onlyDigits" message="phone number should be number"></dxi-validation-rule>
+                                  </dx-validator>
+                                </dx-text-box>
+                            </div>
+
+                             <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('phone2')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <dx-text-box id="txtName" [(value)]="gDetailDS.phone2" placeholder="{{corrLocalize('enterPhone2')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                                <dx-validator>
+                                    <dxi-validation-rule type="pattern" [pattern]="regExpressions.onlyDigits" message="phone number should be number"></dxi-validation-rule>
+                                </dx-validator>
+                                </dx-text-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('fax')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <dx-text-box id="txtName" [(value)]="gDetailDS.fax" placeholder="{{corrLocalize('enterFax')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                                <dx-validator>
+                                    <dxi-validation-rule type="pattern" [pattern]="regExpressions.onlyDigits" message="fax should be number"></dxi-validation-rule>
+                                </dx-validator>
+                                </dx-text-box>
+                            </div>
+                            
+                            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('cpSwiftCode')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <dx-text-box id="txtName" [(value)]="gDetailDS.swiftCode" placeholder="{{corrLocalize('enterSwiftCode')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                                    <dx-validator>
+                                        <dxi-validation-rule type="pattern" [pattern]="regExpressions.Swift" message="swift code is invalid"></dxi-validation-rule>
+                                    </dx-validator>
+                                </dx-text-box>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('appTelex')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <dx-text-box id="txtName" [(value)]="gDetailDS.telex" placeholder="{{corrLocalize('enterTelex')}} " [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                                </dx-text-box>
+                            </div>
+
+                             <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('emailAddress')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <dx-text-box id="txtName" [(value)]="gDetailDS.email" placeholder="{{corrLocalize('enterValidEmailaddress')}}" [showClearButton]="true" [showMaskMode]="onFocus"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'">
+                                <dx-validator>
+                                 <dxi-validation-rule type="email" message="{{corrLocalize('emailisInvalid')}}"></dxi-validation-rule>  </dx-validator>
+                                </dx-text-box>
+                            </div>
+
+                    </div> <!-- Form's Container's Row-2 div-->
+
+
+                    </div> <!-- Form's SubTab's div Other Detail -->
+                    <div id="divSubTab1" *ngIf="selectedSubTab === 'subTab2'">
+
+                            <div class="row rowPadding">
+
+                                <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('sitebelongstoPolicy')}}*</div>
+                                <div class="row col-xs-12 col-sm-6 col-md-3 lookupCol3">
+                                    <dx-text-box id="txtName" class="col-xs-12 col-sm-6 col-md-10" value="{{gDetailDS.policyName}}">
+                                        <dx-validator>
+                                                <dxi-validation-rule type="required" message="{{corrLocalize('policyIsRequired')}}"></dxi-validation-rule>
+                                                <dxi-validation-rule type="pattern" [pattern]="regExpressions.alphaPattern" message="{{corrLocalize('donotUseDigitsInTheName')}}"></dxi-validation-rule>
+                                         </dx-validator>    
+                                    </dx-text-box>
+                                    <dx-button class="col-xs-4 col-sm-1 col-md-1"
+                                     icon="search"
+                                     (click)="ShowLookup('policyLookup')">
+                                    </dx-button>
+                                </div>
+
+                            </div>
+                        </div> <!-- Form's SubTab's div Other Detail-->
+
+          </form>
+      </div> <!-- Form's Container's div-->
+
+  </div> <!-- Container's Row-2 div-->
+</div> <!-- Container's div-->
+
+
+<div  >
+    <ng-template corrLookupHost></ng-template>
+</div>

@@ -1,0 +1,235 @@
+<div class="container-fluid"><!-- Container's div-->
+
+<div class="row">
+
+
+
+
+        <div id='divActionNav' class="col-xs-12 col-sm-6 col-md-12">
+            <div [hidden]="gIsNew">
+                <div class='d-flex flex-row-reverse'>
+                    <corr-detail-navigation [datasource]="'lsGridDS'" (loadDetail)="getDetail()"></corr-detail-navigation>
+                    <!-- <input type="button" class='Button' value="{{corrLocalize('go')}}" (click)="goSelectedAction()" /> -->
+                    <dx-select-box
+                    id="ActionSelection"
+                    #ActionSelection
+                    [dataSource]="gActionDS"
+                    displayExpr="action"
+                    valueExpr="action"
+                    [(value)]="gActionSelected"
+                    placeholder="Actions..."
+                    (onItemClick)="detailForm.ngSubmit.emit()"
+                    [showClearButton]="false"
+                    width="120px"
+                >
+                   </dx-select-box>
+                </div>
+            </div>
+            <div [hidden]="!gIsNew">
+                <div class='d-flex flex-row-reverse'>
+                    <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+                    <input type="button" form="ngForm"  class='Button' value="{{corrLocalize('save')}}" (click)="detailForm.ngSubmit.emit('save')" />
+                </div>
+            </div>
+            <!-- [disabled]="!detailForm.form.valid" -->
+        </div>
+
+
+
+          <!-- <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm"> -->
+
+                  <!-- Container's Row-2 div-->
+
+                  <div class="container-fluid" style="height: 67vh; overflow-y: auto; overflow-x: hidden;">
+            <div class="row">
+                <div class="col-sm-12  ct-with-icon" style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                    <mat-icon class="ct-mat-icon-DetailInfoMessage" >info</mat-icon>
+                        <span class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+                </div>
+            </div>
+        <div class="row">
+
+                    <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">{{corrLocalize('limit/FacilityType')}} *</div>
+                    <div class="col-xs-12 col-sm-6 col-md-6">
+                          <div class="row">
+                                  <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                          <input id="txtucrCode"
+                                          class="form-control"
+                                        />
+                                  </div>
+                                  <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                          <dx-button
+                                              icon="search"
+                                             >
+                                          </dx-button>
+                                  </div>
+                              </div>
+                    </div>
+
+                    <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">{{corrLocalize('expiryDate')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input
+                          type="date"
+                          min="rdMinDate"
+
+
+                         class="form-control"
+                          displayFormat="yyyy-MM-dd"
+                          />
+
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">{{corrLocalize('accountNumber')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-6">
+                        <div class="row">
+                                <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                        <input id="txtucrCode"
+                                        class="form-control"
+                                      />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                        <dx-button
+                                            class="form-control"
+                                            icon="search"
+                                           >
+                                        </dx-button>
+                                </div>
+                            </div>
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-4"></div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('limitThresholdPerctg')}} *</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+
+                      </div>
+
+                              <div class="col-xs-12 col-sm-6 col-md-6">  </div>
+
+
+                              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                    <input
+                                     type="radio" (click)="isTenorInput($event)"  value="0">
+                                      {{corrLocalize('tenorlimit')}}
+                                </div>
+                                 <div class="col-xs-12 col-sm-6 col-md-1">
+                                     <input
+                                         type="number"
+
+                                         class="form-control"
+                                         style="width:70px;"
+                                         />
+                                 </div>
+                                 <div class="col-xs-12 col-sm-6 col-md-2">
+                                   <dx-select-box
+                                               class="form-control"
+
+                                               [dataSource]="tenorList" displayExpr="val" valueExpr="id"
+                                               [showClearButton]="false">
+                                           </dx-select-box>
+                                 </div>
+
+
+
+                                 <!-- <div class="col-xs-12 col-sm-6 col-md-1"><input  type="radio" name="date" value="expiryDate"> </div> -->
+                                 <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                     <input   type="radio" (click)="isTenorInput($event)" value="1">
+                                     {{corrLocalize('expiryDate')}}
+                                 </div>
+                                 <div class="col-xs-12 col-sm-6 col-md-3">
+                                     <input
+                                         type="date"
+                                         min="rdMinDate"
+
+
+                                        class="form-control"
+                                         displayFormat="yyyy-MM-dd"
+                                         />
+
+                                 </div>
+
+
+                                 <div class="col-xs-12 col-sm-6 col-md-2 ct-Div-Label">{{corrLocalize('Currency')}}</div>
+                                 <div class="col-xs-12 col-sm-6 col-md-6">
+                                       <div class="row">
+                                               <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                                       <input id="txtucrCode"
+                                                       class="form-control"
+                                                     />
+                                               </div>
+                                               <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                                       <dx-button
+                                                           class="form-control"
+                                                           icon="search"
+                                                          >
+                                                       </dx-button>
+                                               </div>
+                                           </div>
+                                 </div>
+                                 <div class="col-xs-12 col-sm-6 col-md-4"></div>
+                                 <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cumulativeAllocationAmount')}}</div>
+                                 <div class="col-xs-12 col-sm-6 col-md-3">
+                                   <input
+                                   type="number"
+
+
+                                         class="form-control-right"
+                                         valueChangeEvent="keyup" (blur)="CVclac()" width="100%"
+                                         />
+                                 </div>
+
+
+                                 <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('countervalue')}}</div>
+                                 <div class="col-xs-12 col-sm-6 col-md-3">
+                                   <input
+                                   type="number"
+
+
+                                         class="form-control-plaintext"
+                                         width="100%"
+                                         [readonly] = "isReadonly"
+                                         />
+                                 </div>
+
+                                 <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('revolving')}}</div>
+                                 <div class="col-xs-12 col-sm-6 col-md-3">
+                                   <input
+                                   type="number" class="form-control"
+                                         valueChangeEvent="keyup" (blur)="CVclac()" width="100%"
+                                         />
+                                 </div>
+                                 <div class="col-xs-12 col-sm-6 col-md-6"></div>
+
+                                 <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('shareLimitsWithSpBranches')}}</div>
+                                 <div class="col-xs-12 col-sm-6 col-md-3">
+
+                                         <dx-select-box
+
+                                         class="form-control"
+                                         [dataSource]="shareLimitsWithSpBranchesList"
+                                         displayExpr="val"
+                                         valueExpr="id"
+                                         placeholder="{{corrLocalize('chooseProductCategory')}}"
+                                         [showClearButton]="true"
+                                     ></dx-select-box>
+                                 </div>
+                                 <div class="col-xs-12 col-sm-6 col-md-6"></div>
+
+                                 <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('sharedLimitamount')}}</div>
+                                 <div class="col-xs-12 col-sm-6 col-md-3">
+                                   <input type="number" class="form-control-right" valueChangeEvent="keyup" (blur)="CVclac()" width="100%"/>
+                                 </div>
+                        </div>
+
+                      </div>
+
+
+      </div>
+
+       </div>
+
+
+
+
+
+

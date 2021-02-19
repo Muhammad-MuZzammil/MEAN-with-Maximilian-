@@ -1,0 +1,58 @@
+<div class="container-fluid">
+  <dx-popup #lookupPopUp minHeight="500" [resizeEnabled]="true" [showTitle]="true" [title]='lookupTitle'
+    [dragEnabled]="true" [closeOnOutsideClick]="true" (onHiding)="closePopupCond($event)"
+    [(visible)]="dynamicLookupVisibleCom">
+    <div *dxTemplate="let data of 'content'">
+
+      <div>
+        <div class='d-flex flex-row-reverse' style="padding-bottom:15px; padding-right: 15px;">
+
+
+          <input type="button" class='Button' value="{{corrLocalize('expandAll')}}" (click)="expandAll()" />
+          <input type="button" class='Button' value="{{corrLocalize('collapseAll')}}" (click)="collapseAll()" />
+
+        </div>
+
+        <dx-data-grid id="commitedDetailDto" #lookupGrid
+        corrCurrencyDirective precision="2" [inputValue]="this.commitedDetailDto" [name]="amountValues"
+        [dataSource]="commitedDetailDto" [height]="530"
+          [twoWayBindingEnabled]="true" [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true"
+          [showBorders]="true" [columnHidingEnabled]="false" [remoteOperations]="true" [allowColumnReordering]="true"
+          [allowColumnResizing]="true">
+          <dxo-scrolling mode="virtual"></dxo-scrolling>
+          <dxo-paging [enabled]="false"></dxo-paging>
+
+          <dxi-column id="group1" dataField="actorName" groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true"
+            [groupIndex]="0">
+          </dxi-column>
+
+          <div *dxTemplate="let row of 'selectCellTemplate'">
+            {{row.text}}
+          </div>
+
+          <dxi-column dataField="committedLimitAmt" [caption]="corrLocalize('committedLimitAmount')" dataType="string" cellTemplate="cmtdlmtAmntDataTemplate">
+          </dxi-column>
+          <div *dxTemplate="let cell of 'cmtdlmtAmntDataTemplate'">
+            <div style="color:blue; cursor:pointer; padding-left: 12rem;">
+                    {{cell.text}} [{{cell.data.commitedLimitCcyCode}}]
+            </div>
+        
+          </div>
+          <dxi-column dataField="committedLimitAmtCV" [caption]="CVFieldLocalizationCrncy('countervalue')" dataType="string" style="padding-left: 13rem;" cellTemplate="cmtdlmtAmntCVDataTemplate">
+          </dxi-column>
+          <div *dxTemplate="let cell of 'cmtdlmtAmntCVDataTemplate'">
+            <div style=" padding-left: 14rem;">
+                    {{cell.text}} 
+            </div>
+          </div>
+
+          <dxi-column dataField="committedLimitComments" [caption]="corrLocalize('Comments')" dataType="string">
+          </dxi-column>
+
+
+        </dx-data-grid>
+      </div>
+
+    </div>
+  </dx-popup>
+</div>

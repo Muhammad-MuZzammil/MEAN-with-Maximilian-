@@ -1,0 +1,65 @@
+<div *ngIf="isShowGrid">
+  <dx-data-grid  corrCurrencyDirective precision="2" [inputValue]="gridDataResult" [name]="directiveValues"
+   #grid id="gridContainer" [dataSource]="gridDataResult" [twoWayBindingEnabled]="false"
+  [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true" [showBorders]="true"
+  [columnHidingEnabled]="true" [remoteOperations]="false" [allowColumnReordering]="true"
+  [allowColumnResizing]="true"  (onRowPrepared)="onRowPrepared($event)"
+  (onCellClick)="loadDetail($event)" [columnAutoWidth]="true"
+  [wordWrapEnabled]="true">
+
+  <dxo-filter-row [visible]="false" [applyFilter]="'auto'">
+  </dxo-filter-row>
+  <dxo-header-filter [visible]="false">
+  </dxo-header-filter>
+
+    <dxo-paging [enabled]="isPaging"></dxo-paging>
+    <dxo-pager [showPageSizeSelector]="false" [showNavigationButtons]="isPaging" 
+    [visible]="true" [showInfo]="true" [infoText]="infoText" [allowedPageSizes]="gGridPageOptions"
+    >
+    </dxo-pager>
+
+  <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel>
+  <dxo-group-panel [visible]="false"></dxo-group-panel>
+  <dxo-grouping [autoExpandAll]="false"></dxo-grouping>
+  <dxo-selection mode="single"></dxo-selection>
+
+
+  <dxi-column dataField="cpCode" caption="Counter Party Code" dataType="string" autoExpandGroup="true" cellTemplate="codeDataTemplate">
+  </dxi-column>
+  <div *dxTemplate="let cell of 'codeDataTemplate'">
+      <div style="color:blue; cursor:pointer;">
+          {{cell.text}}</div>
+  </div>
+
+  <dxi-column dataField="cpName" caption="Counter Party Name" dataType="string" autoExpandGroup="true"></dxi-column>
+  <dxi-column dataField="branchCode" caption="Booking Branch" dataType="string" autoExpandGroup="true"></dxi-column>
+  <dxi-column sortOrder="asc" dataField="tfsRefNo" caption="Reference No." dataType="string" autoExpandGroup="true"></dxi-column>
+  <dxi-column dataField="dealType" caption="T" dataType="string" autoExpandGroup="true"></dxi-column>
+  <dxi-column dataField="dcrName" caption="DCR" dataType="string" autoExpandGroup="true"></dxi-column>
+  <dxi-column dataField="icrName" caption="ICR" dataType="string" autoExpandGroup="true"></dxi-column>
+
+  <dxi-column dataField="amount" cellTemplate="ccyCode" alignment="right"
+  [caption]="Amount" dataType="string" autoExpandGroup="true"></dxi-column>
+
+<div *dxTemplate="let cell of 'ccyCode'">
+  {{cell.data.amount}} [{{cell.data.ccyCode}}]
+</div>
+
+  <!-- <dxi-column dataField="amount" caption="Amount" dataType="string" autoExpandGroup="true"></dxi-column> -->
+  <dxi-column dataField="matDate" caption="Maturity Date" dataType="string" autoExpandGroup="true"cellTemplate="globalMatDateTemplate"></dxi-column>
+  <div *dxTemplate="let cell of 'globalMatDateTemplate'" >
+    <div  >
+        {{customDateFormatService.customizeDateFormat(cell.text)}}</div>
+</div>
+  <dxi-column dataField="statusDescr" caption="Status" dataType="string" autoExpandGroup="true"></dxi-column>
+
+  <dxo-scrolling mode="standard">
+  </dxo-scrolling>
+
+
+
+</dx-data-grid>
+
+
+
+</div>

@@ -1,0 +1,328 @@
+<div class="container-fluid">
+  <dx-popup #lookupPopUp [height]="violationlookupheight" [width]="violationlookupwidth" [resizeEnabled]="true"
+      [showTitle]="true" [title]='lookupTitle' [dragEnabled]="true" [closeOnOutsideClick]="true"
+      (onHiding)="closePopupCond($event)" [(visible)]="isShowLookupApprLmtExcptnsVar">
+      <div *dxTemplate="let data of 'content'">
+          <div class="col-md-12">
+
+              <div class='d-flex flex-row-reverse col-xs-12 col-sm-12 col-md-12'
+                  style="padding-bottom:15px; padding-right: 15px;">
+                  <div class="col-md-9">
+                      <input style="float: right;" type="button" class='Button'
+                          value="{{corrLocalize('closeWindow')}}" (click)="closePopupCond()" />
+                      <input style="float: right;" type="button" class='Button' value="{{corrLocalize('print')}}"
+                          (click)="cancel()" />
+                      <input style="float: right;" type="button" class='Button' value="{{corrLocalize('expandAll')}}"
+                          (click)="expandAll()" />
+                      <input style="float: right;" type="button" class='Button'
+                          value="{{corrLocalize('collapseAll')}}" (click)="collapseAll()" />
+                      <input style="float: right;" type="button" class='Button'
+                          value="{{corrLocalize('viewAllCommittedLimits')}}" (click)="AllCommitedLimitsLookup()" />
+                      <input style="float: right;" type="button" class='Button'
+                          value="{{corrLocalize('viewAllRestrictions')}}" (click)="AllRestrictionsLookup()" />
+                  </div>
+
+                  <div style="float: left;" class="col-md-3">
+                      <h1><strong>Global Limit
+                              Exceptions</strong></h1>
+                  </div>
+
+              </div>
+
+
+              <div [style.height.px]="violationlookupContentheight" style="overflow-y: auto; overflow-x: hidden;"
+                  class="col-xs-12 col-sm-12 col-md-12">
+                  <dx-data-grid id="LimitExcessViolationDto" [dataSource]="limitCheckMasterWindowDto" [height]="120"
+                      [twoWayBindingEnabled]="true" [rowAlternationEnabled]="true" [showColumnLines]="true"
+                      [showRowLines]="true" [showBorders]="true" [columnHidingEnabled]="false"
+                      [remoteOperations]="true" [allowColumnReordering]="true" [allowColumnResizing]="true"
+                      [columnAutoWidth]="true"
+                      [wordWrapEnabled]="true">
+                      <dxo-scrolling mode="virtual"></dxo-scrolling>
+                      <dxo-paging [enabled]="false"></dxo-paging>
+
+                      <dxi-column dataField="globalLimitPosition" [caption]="corrLocalize('globalLimitsPosition')" dataType="string">
+                      </dxi-column>
+
+                      <dxi-column dataField="expiryDate" cellTemplate="expiryDateCellTemplate" [caption]="corrLocalize('expiryDate')"
+                          dataType="date">
+                      </dxi-column>
+
+                      <dxi-column dataField="isRestrictedViolation" [caption]="corrLocalize('restricted')"
+                          cellTemplate="isRestrictedViolationCellTemplate" dataType="string"></dxi-column>
+
+
+                      <dxi-column dataField="isStatusViolation" [caption]="corrLocalize('deactivated')"
+                          cellTemplate="isStatusViolationCellTemplate" dataType="string"></dxi-column>
+
+                      <dxi-column dataField="isReferrerRequired" [caption]="corrLocalize('refererReq')"
+                          cellTemplate="isReferrerRequiredCellTemplate" dataType="string">
+                      </dxi-column>
+
+                      <dxi-column dataField="restrictions" [caption]="corrLocalize('restrictions')" cellTemplate="codeDataTemplate"
+                          dataType="string">
+                      </dxi-column>
+
+                      <div *dxTemplate="let cell of 'codeDataTemplate'">
+                          <div style="color:red"> <!--  (click)="showRestrictionLookup(cell)" -->
+                              {{cell.text}}</div>
+                      </div>
+
+                      <div *dxTemplate="let cell of 'isStatusViolationCellTemplate'">
+                          <div *ngIf="cell.text == 'NO'">
+                              <div>{{cell.text}}</div>
+                          </div>
+                          <div *ngIf="cell.text == 'YES'">
+                              <div style="color: red">{{cell.text}}</div>
+                          </div>
+                      </div>
+
+                      <div *dxTemplate="let cell of 'expiryDateCellTemplate'">
+                          <div *ngIf="limitCheckMasterWindowDto[0].isExpiryDateViolation == 'NO'">
+                              <div>{{cell.text}}</div>
+                          </div>
+                          <div *ngIf="limitCheckMasterWindowDto[0].isExpiryDateViolation == 'YES'">
+                              <div style="color: red">{{cell.text}}</div>
+                          </div>
+                      </div>
+
+                      <div *dxTemplate="let cell of 'isRestrictedViolationCellTemplate'">
+                          <div *ngIf="cell.text == 'NO'">
+                              <div>{{cell.text}}</div>
+                          </div>
+                          <div *ngIf="cell.text == 'YES'">
+                              <div style="color: red">{{cell.text}}</div>
+                          </div>
+                      </div>
+
+                      <div *dxTemplate="let cell of 'isReferrerRequiredCellTemplate'">
+                          <div *ngIf="cell.text == 'NO'">
+                              <div>{{cell.text}}</div>
+                          </div>
+                          <div *ngIf="cell.text == 'YES'">
+                              <div style="color: red">{{cell.text}}</div>
+                          </div>
+                      </div>
+
+                  </dx-data-grid>
+
+<!--*****************************************************************************-->
+<div>
+
+    <dx-data-grid id="approvedLimitexceptionRowGrid" #approvedLimitexceptionRowGrid
+    
+            [dataSource]="limitCheckDetailWindowDtosLocalized" [height]="400"
+            [twoWayBindingEnabled]="true" [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true"
+            [showBorders]="true" [columnHidingEnabled]="false" [remoteOperations]="true" [allowColumnReordering]="false"
+            [allowColumnResizing]="false"
+            (onRowPrepared)="onRowPrepared($event)"
+            [wordWrapEnabled]="true"
+           
+    >
+    <dxo-scrolling scrollByThumb="true" [useNative]="false" showScrollbar="always"></dxo-scrolling>
+              <dxo-paging [enabled]="false"></dxo-paging>
+              <dxo-load-panel [enabled]="true"></dxo-load-panel>
+              <dxo-sorting
+              mode="single"> <!-- or "multiple" | "none" -->
+              </dxo-sorting>
+    
+         
+            <dxi-column    dataField="actorSort"  sortOrder="asc"  caption="" [groupIndex]="0" hidden ></dxi-column>
+              <dxi-column id="group1" dataField="actorName" groupCellTemplate="selectCellTemplate1" [autoExpandGroup]="true"
+                [groupIndex]="1">
+              </dxi-column>
+              <dxi-column    dataField="sortGroupIndex"   sortOrder="asc"  caption="" [groupIndex]="2" hidden ></dxi-column>
+              <dxi-column id="group2" dataField="groupKey" groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true"
+                [groupIndex]="3">
+              </dxi-column>
+              <dxi-column id="group3" dataField="subKey" [caption]="corrLocalize('LimitCapsTenorDate')"  cellTemplate="selectCellTemplate" [autoExpandGroup]="true"
+              [groupIndex]="4" >
+              </dxi-column>
+              <div *dxTemplate="let row of 'selectCellTemplate'">
+                {{row.text}}
+              </div>
+              <div *dxTemplate="let row of 'selectCellTemplate1'">
+                <div class="col-xs-7 col-sm-7 col-md-7" style="padding-left:0;">{{row.text}}</div>
+    
+                <div class="col-xs-5 col-sm-5 col-md-5"  >
+    
+                  <div class="row">
+                  <div style="margin-right: 5px" *ngIf = "row && row.data && row.data.items && row.data.items[0] && row.data.items[0].items && row.data.items[0].items[0] && row.data.items[0].items[0].items && row.data.items[0].items[0].items[0] && row.data.items[0].items[0].items[0].items &&  row.data.items[0].items[0].items[0].items[0] && row.data.items[0].items[0].items[0].items[0].isCommitedLimitCommentEmpty === 0">
+                    <dx-button style="color: blue;" (onClick)="showCommitedLookup(row)">{{corrLocalize('viewCommittedLimit')}}</dx-button>
+                  </div>
+                  <div style="margin-right: 5px" *ngIf = "row && row.data && row.data.items && row.data.items[0] && row.data.items[0].items && row.data.items[0].items[0] && row.data.items[0].items[0].items && row.data.items[0].items[0].items[0] && row.data.items[0].items[0].items[0].items &&  row.data.items[0].items[0].items[0].items[0] && row.data.items[0].items[0].items[0].items[0].isRestrictions === 1">
+                    <dx-button style="color: blue;" (onClick)="showRestrictionLookup(row)">{{corrLocalize('viewRestriction')}}</dx-button>
+                  </div>
+                </div>
+              </div>
+              </div>
+             
+    
+    
+              <dxi-column dataField="prntSysSeq" alignment="left"  [caption]="corrLocalize('LimitCapsTenorDate')" dataType="string"   cellTemplate="cutomcellTemplateforUnlmtd2">
+              </dxi-column>
+              <div *dxTemplate="let cell of 'cutomcellTemplateforUnlmtd2'">
+    
+                <div *ngIf="cell.data.prntSysSeq === null || cell.data.prntSysSeq === 0" style="font-weight: bolder">
+                  {{cell.data.subKey}}
+                </div>
+                <div *ngIf="cell.data.prntSysSeq !== null && cell.data.prntSysSeq !== 0">
+    
+                    <div *ngIf="cell.data.isUnLimitedLines === 0">
+                        {{cell.data.tenors}}
+                    </div>
+                    <div *ngIf="cell.data.isUnLimitedLines === 1">
+                       Max Tenor
+                    </div>
+                    
+                </div>
+    
+                
+              </div>
+    
+              <dxi-column [caption]="systemBaseCurrency" alignment="center">
+                <dxi-column dataField="totalAllocation" alignment="right" [caption]="corrLocalize('totalAllocated')" dataType="string" cellTemplate="cutomcellTemplateforUnlmtd" ></dxi-column>
+                <dxi-column dataField="availableReservedAmt" alignment="right" [caption]="corrLocalize('availableReserved')" dataType="string" cellTemplate="cutomcellTemplateforUnlmtd" ></dxi-column>
+                <dxi-column dataField="blockedAmtCountervalue" alignment="right" [caption]="corrLocalize('Blocked')" dataType="string" cellTemplate="cutomcellTemplateforDrillDown"></dxi-column>
+                <dxi-column dataField="utilizedAmtCountervalue" alignment="right" [caption]="corrLocalize('Utilized')" dataType="string" cellTemplate="cutomcellTemplateforDrillDown" ></dxi-column>
+                <dxi-column dataField="mitigatedAmtCountervalue" alignment="right" [caption]="corrLocalize('Mitigated')" dataType="string" cellTemplate="cutomcellTemplateforDrillDown" ></dxi-column>
+               
+                <dxi-column dataField="availableAmt" alignment="right" [caption]="corrLocalize('available')" dataType="string"
+                cellTemplate="cutomcellTemplate2" ></dxi-column>
+                
+
+                <dxi-column dataField="amountExcess" alignment="right" caption="Amount Excess" dataType="string" 
+                cellTemplate="cutomcellTemplate3" ></dxi-column>
+
+                <div *dxTemplate="let row of 'cutomcellTemplate3'">
+                    <div *ngIf="getNormalValue(row.text) >= 0">
+                        <div style="color: red">{{row.text}}</div>
+                    </div>
+                    <div *ngIf="getNormalValue(row.text) < 0">
+                        <div>{{row.text}}</div>
+                    </div>
+                </div>
+
+                <div *dxTemplate="let row of 'cutomcellTemplate2'">
+                    <div *ngIf="row.data.isUnLimitedLines === 1">
+                        Unlimited
+                    </div>
+    
+                  <div *ngIf="row.data.isUnLimitedLines === 0">
+                  <div *ngIf="getNormalValue(row.text) >= 0">
+                    <div>{{row.text}}</div>
+                  </div>
+                  <div *ngIf="getNormalValue(row.text) < 0">
+                    <div style="color: red">{{row.text}}</div>
+                  </div>
+                  </div>
+    
+                </div>
+    
+              
+
+                <dxi-column dataField="thresholdExcessAmtPercent" alignment="right" caption="Threshold Excess %" 
+                 dataType="string" cellTemplate="cutomcellTemplate4"></dxi-column>
+                 <div *dxTemplate="let row of 'cutomcellTemplate4'">
+                    <div *ngIf="getNormalValue(row.text) >= 0">
+                        <div style="color: red">{{row.text}}%</div>
+                    </div>
+                    <div *ngIf="row.text === 'N/A'">
+                        <div>{{row.text}}</div>
+                    </div>
+                </div>
+
+
+              </dxi-column>
+    
+              <dxi-column dataField="tenorExcess" [caption]="corrLocalize('tenorExcess')" dataType="string" cellTemplate="cutomcellTemplate1" >
+              </dxi-column>
+              <div *dxTemplate="let row of 'cutomcellTemplate1'">
+                <div style="color: red">{{tenorExcessformat(row.text)}}</div>
+            </div>
+
+              <div *dxTemplate="let cell of 'cutomcellTemplateforUnlmtd'">
+    
+                <div *ngIf="cell.data.isUnLimitedLines === 0">
+                {{cell.text}}
+              </div>
+              <div *ngIf="cell.data.isUnLimitedLines === 1">
+               Unlimited
+              </div>
+              </div>
+    
+              <div *dxTemplate="let cell of 'cutomcellTemplateforDrillDown'">
+                  <div *ngIf="getNormalValue(cell.text) > 0">
+                    {{cell.text}}
+                  </div>
+                  <div *ngIf="getNormalValue(cell.text) <= 0">
+                      {{cell.text}}
+                  </div>
+                </div>
+    
+            
+            </dx-data-grid>
+          </div>               
+<!--*****************************************************************************-->
+
+
+                
+
+
+                  <form [formGroup]="limitExcessWindowForm" id="ngForm"
+                      #limitExcessForm="ngForm">
+
+                      <div class="col-xs-12 col-sm-12 col-md-12 ct-Div-Label" style="padding-bottom: 8px">
+                        {{corrLocalize('approvalCommentsOptional')}}</div>
+                      <div class="col-xs-12 col-sm-12 col-md-12">
+
+                          <dx-text-area class="form-control" formControlName="comments"
+                              placeholder="{{corrLocalize('enterComments')}}" [height]="42" [width]="auto" readOnly="'readOnly'">
+                          </dx-text-area>
+
+
+                      </div>
+
+                      <div class="col-xs-2 col-sm-2 col-md-2">{{corrLocalize('externalApproval')}}</div>
+                      <div class="col-xs-6 col-sm-6 col-md-6">
+                          <dx-check-box
+                              formControlName="extApprover" readOnly="'readOnly'"></dx-check-box>
+                      </div>
+
+                      <div class="col-xs-12 col-sm-12 col-md-12">
+                          <dx-text-area class="form-control" id="externalComm"
+                              formControlName="externalComments" placeholder="{{corrLocalize('enterComments')}}"
+                             [height]="42"
+                              [width]="auto"
+                              readOnly="'readOnly'">
+                          </dx-text-area>
+
+                      </div>
+                  </form>
+
+                  <div class="row">
+                      <div class="col-sm-12  ct-with-icon"
+                          style="background-color: rgb(204,244,235); padding-right: 1px; margin: 1px">
+                          <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+                          <span class="ct-Detail-info" style="color: red">{{corrLocalize('NoteFutureAvailableamountsreflectstheimpactoftheselecteddealonly')}}</span>
+                      </div>
+                  </div>
+
+                  <div class="row">
+                      <div class="col-sm-12  ct-with-icon"
+                          style="background-color: rgb(204,244,235); padding-right: 1px; margin: 1px">
+                          <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+                          <span class="ct-Detail-info" style="color: red">{{corrLocalize('NoteTheMitigatedcolumnfortheGrossLimitsonlydisplaysamountsthataredistributedasRiskParticipationSale')}}</span>
+                      </div>
+                  </div>
+
+              </div>
+
+          </div>
+      </div>
+  </dx-popup>
+</div>
+
+<div>
+  <ng-template corrLookupHost></ng-template>
+</div>

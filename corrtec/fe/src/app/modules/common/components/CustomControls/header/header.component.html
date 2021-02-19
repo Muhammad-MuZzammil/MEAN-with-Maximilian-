@@ -1,0 +1,174 @@
+<div class="row justify-content-start header">
+    <div class="col-xs-2 col-sm-2 col-md-2" style="box-align: left; padding :10px;  height: 12vh;">
+        <!-- <img src="./../../../../../../assets/images/CorrRisk.gif" /> -->
+        <picture>
+          <source srcset="./../../assets/images/CorrRisk-ReLoaded.png" media="(max-width: 600px)">
+          <source srcset="./../../assets/images/CorrRisk-ReLoaded.png" media="(max-width: 1500px)" >
+          <source srcset="./../../assets/images/CorrRisk-ReLoaded.png">
+
+          <img src="./../../assets/images/CorrRisk-ReLoaded.png" alt="./../../assets/images/CorrRisk-ReLoaded.png" style="border-right-color: rgb(171,171,171); border-right-width: 1px; border-right-style: solid" >
+        </picture>
+
+        <!-- <picture>
+            <source srcset="./../../assets/images/CorrRisk-small.gif" media="(max-width: 600px)">
+            <source srcset="./../../assets/images/CorrRisk.gif" media="(max-width: 1500px)">
+            <source srcset="./../../assets/images/CorrRisk-small.gif">
+            <img src="./../../assets/images/CorrRisk-small.gif" alt="./../../assets/images/CorrRisk-small.gif">
+          </picture> -->
+
+
+    </div>
+    <div class="col-xs-10 col-sm-10 col-md-10">
+    <div class="" id="headerdiv10"  *ngIf="isShowIcons">
+     <div class="col-xs-1 col-sm-1 col-md-1"  style="padding: 0; margin:0; text-align: left; padding-top: 25px; box-align: left; ">
+        <dx-toolbar *ngIf="isShowIcons" style=" background-color: rgb(75,75,75); box-align: left; padding: 0; margin: 0; align-content: flex-start; text-align: start;"
+		[items]="toolbarContent">
+    </dx-toolbar>
+
+    <!-- <template id = 1>
+        <dx-drawer
+
+           [openedStateMode]="'shrink'"
+           template="template"
+           [opened]="true"
+
+           [closeOnOutsideClick]="true">
+
+               <div *dxTemplate="let data of 'template'" class=" menu" >
+                   <div style= "background-color: rgb(45,45,45); font-size:45; color: white; padding : 8px ">Settings Menu</div>
+
+                   <corr-menu></corr-menu>
+
+
+               </div>
+
+
+               <div id="content" >
+                       <router-outlet></router-outlet>
+                  </div>
+           </dx-drawer>
+
+       </template> -->
+ <!-- <div *ngIf="isShowIcons" ><breadcrumb [allowBootstrap]="true"></breadcrumb></div> -->
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-3" *ngIf="isShowIcons" style="padding-left: -50px ; margin-left:-90px; box-align:left; text-align:start; padding-top:25px; font-size: 22px; font-weight:450">{{corrLocalize('administrationModule')}}</div>
+    <div class="col-xs-6 col-sm-6 col-md-3" *ngIf="isShowIcons"></div>
+
+    <div class="col-xs-6 col-sm-6 col-md-6" *ngIf="!isShowIcons"></div>
+
+    <div class="col-xs-3 col-sm-3 col-md-3">
+        <div style="padding-top: 15px; float:right; padding-right: 0; box-align: right; margin-right: -30px;">
+            <!-- <div *ngIf="isShowIcons"><i class="fa fa-home" style="cursor:pointer" (click)="backToHome()" >Home</i></div> &nbsp;&nbsp;
+            <div *ngIf="isShowIcons"><i class="fa fa-sign-out-alt" style="cursor:pointer" (click)="logout()" >Logout</i> </div> <br> -->
+
+            <!-- <mat-icon *ngIf="isShowIcons" style="cursor:pointer" title="Back to Home" (click)="backToHome()">home</mat-icon> &nbsp;&nbsp;
+            <mat-icon *ngIf="isShowIcons" style="cursor:pointer" title="Global Search" (click)="globalSearch()">search</mat-icon> &nbsp;&nbsp;
+            <mat-icon *ngIf="isShowIcons" style="cursor:pointer" title="User Preferences" (click)="userPreferences($event)">person</mat-icon> &nbsp;&nbsp;
+
+            <mat-icon *ngIf="isShowIcons" style="cursor:pointer" title="Logout" (click)="logout()">logout</mat-icon> -->
+
+            <!-- <div *ngIf="isShowIcons"><i class="fas fa-file-alt"  style="cursor:pointer; color : white" title="Back to Home" (click)="backToHome()" ></i></div> &nbsp;&nbsp; -->
+            <div class = "row" >
+            <mat-icon *ngIf="isShowIcons" style="cursor:pointer" title="Back to Home" (click)="backToHome()">home</mat-icon>
+            <mat-icon *ngIf="isShowIcons" style="cursor:pointer ; margin : 0; padding :0; background-color: rgb(75,75,75); color: white" title="User Preferences" (click)="backToHome()" >arrow_drop_down</mat-icon>&nbsp;&nbsp;
+            <mat-icon *ngIf="isShowIcons" style="cursor:pointer" title="User Preferences" >person</mat-icon>
+            <mat-icon *ngIf="isShowIcons" style="cursor:pointer ; margin : 0; padding :0; background-color: rgb(75,75,75); color: white" title="User Preferences" (click)="userPreferences($event)" >arrow_drop_down</mat-icon> &nbsp;&nbsp;
+            <div style="border-left-color:white ; border-width: 3px;"><mat-icon *ngIf="isShowIcons" style="cursor:pointer ;  " title="Logout" (click)="logout()">logout</mat-icon></div>
+            </div>
+            <div class ="row" *ngIf="isShowIcons" style="font-size :12px; ">
+              &nbsp;<div >{{corrLocalize('MIS')}}</div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+               <div>{{corrLocalize('User')}}</div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+               <div>{{corrLocalize('logOut')}}</div>
+            </div>
+<!--
+            <div class = "row" *ngIf="isShowIcons">
+                <div class="col-xs-6 col-sm-4 col-md-4">
+                     <div class="row">
+                        <div class="col-xs-6 col-sm-12 col-md-12">
+                            <div class="col-xs-6 col-sm-12 col-md-12 row">
+                        <mat-icon *ngIf="isShowIcons" style="cursor:pointer" title="Back to Home" (click)="backToHome()">home</mat-icon>
+                        <mat-icon *ngIf="isShowIcons" style="cursor:pointer ; margin : 0; padding :0; background-color: rgb(75,75,75); color: white" title="User Preferences" (click)="backToHome()" >arrow_drop_down</mat-icon>
+                            </div>
+                        <div  class="row" >{{corrLocalize('MIS')}}</div>
+                    </div>
+                    </div>
+                </div>
+                <div class="col-xs-6 col-sm-4 col-md-4">
+                        <div class="row">
+                                <div class="row">
+                                <mat-icon *ngIf="isShowIcons" style="cursor:pointer" title="User Preferences" >person</mat-icon>
+                                <mat-icon *ngIf="isShowIcons" style="cursor:pointer ; margin : 0; padding :0; background-color: rgb(75,75,75); color: white" title="User Preferences" (click)="userPreferences($event)" >arrow_drop_down</mat-icon>
+                                </div>
+                                <div  class="row" >
+                                        {{corrLocalize('User')}}
+                                </div>
+
+                        </div>
+                </div>
+
+                <div class="col-xs-6 col-sm-4 col-md-4">
+                        <div class="row">
+                        <div class="row">
+                        <mat-icon *ngIf="isShowIcons" style="cursor:pointer ;  " title="Logout" (click)="logout()">logout</mat-icon>
+                        </div>
+                        <div class="row">
+                        {{corrLocalize('logOut')}}
+                        </div>
+                    </div>
+                </div>
+
+                </div> -->
+
+
+            <!-- <span>{{currentBusinessDate | date: 'dd/MM/yyyy hh:mm:ss'}}</span><br> -->
+            <span *ngIf="!isShowIcons">Release: 7.0.0.0</span>
+
+
+    </div>
+
+    <!-- <dx-list (onItemClick)="itemClick($event)">
+        <dxi-item *ngFor="let contact of contacts">
+            <div>{{contact.name}}</div>
+            <div>{{contact.phone}}</div>
+            <div>{{contact.email}}</div>
+        </dxi-item>
+    </dx-list> -->
+    <!-- <dx-action-sheet
+        [items]="commands"
+        title="User Preferences"
+        [usePopover]="true"
+        [(visible)]="actionSheetVisible"
+        [target]="actionSheetTarget"
+        (onItemClick)="showNotify($event.itemData.text)"
+    ></dx-action-sheet> -->
+        <dx-popover
+                    [target]="actionSheetTarget"
+                    position="bottom"
+
+                    [shading]="false"
+                    shadingColor="rgba(0, 0, 0, 0.5)"
+                    [(visible)]="actionSheetVisible">
+                    <div *dxTemplate="let data of 'content'">
+                        <dx-menu
+
+                                #menu
+                                [dataSource]="userPreferencesMenuDS"
+                                displayExpr="text"
+                                [showFirstSubmenuMode]="{ name: 'onHover', delay: { show: 50, hide: 300 } }"
+                                [showSubmenuMode]="{ name: 'onHover', delay: { show: 50, hide: 300 } }"
+                                orientation="vertical"
+                                submenuDirection="RightOrBottom"
+                                [hideSubmenuOnMouseLeave]="true"
+                                (onItemClick)="onMenuClick($event)"
+                                (onItemRendered)="onItemRenderedEventHandler($event)"
+                                (onSubmenuShowing) = "onSubmenuShowing($event)"
+                                >
+                            </dx-menu>
+                    </div>
+            </dx-popover>
+        </div>
+        </div>
+    </div>
+</div>
+
+<!-- <div *ngIf="!isShowIcons" class="row justify-content-start ct-menu">&nbsp;</div> -->
