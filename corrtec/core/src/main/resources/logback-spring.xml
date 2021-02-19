@@ -1,0 +1,104 @@
+<configuration>
+
+	<springProperty name="LOG_DIR" source="log.dir.path" defaultValue="log"/>
+    <appender name="consoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <Pattern>%d{HH:mm:ss} %-5level - %msg%n</Pattern>
+        </encoder>
+    </appender>
+
+    <!--
+        Rolling File based Appender for Application Related Logs.
+    -->
+    <appender name="textfileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${LOG_DIR}/CorrTecCore.log</File>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!--  daily rollover  -->
+            <FileNamePattern>${LOG_DIR}/CorrTecCore.%d{yyyy-MM-dd}.log</FileNamePattern>
+            <!--  keep 7 days' worth of history  -->
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+
+        <encoder>
+            <Pattern> %d{HH:mm:ss.SSS}  %-5level %class{3} [%thread] - %msg %n </Pattern>
+        </encoder>
+    </appender>
+    
+    <appender name="logfileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${LOG_DIR}/ProcessLog.log</File>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!--  daily rollover  -->
+            <FileNamePattern>${LOG_DIR}/ProcessLog.%d{yyyy-MM-dd}.log</FileNamePattern>
+            <!--  keep 7 days' worth of history  -->
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+
+        <encoder>
+            <Pattern> %d{HH:mm:ss.SSS}  %-5level : %msg %n </Pattern>
+        </encoder>
+    </appender>
+    
+    
+    
+
+    <appender name="ORMfileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${LOG_DIR}/hibernateCorrTecCore.log</File>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!--  daily rollover  -->
+            <FileNamePattern>${LOG_DIR}/hibernateCorrTecCore.%d{yyyy-MM-dd}.log</FileNamePattern>
+            <!--  keep 7 days' worth of history  -->
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+
+        <encoder>
+            <Pattern>
+                %d{HH:mm:ss.SSS}  %-5level %class{3} [%thread] - %msg %n
+            </Pattern>
+            <!--  What is the difference between <Pattern> and <pattern>?? -->
+            <pattern>%date [%thread] %-5level %logger{36} - %message%n </pattern>
+        </encoder>
+    </appender>
+
+    <!--This Appender is a wrapper over file appender so that logging to -->
+    <!--file can be done in async manner-->
+    <appender name="asyncFileAppender" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="textfileAppender" />
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+    </appender>
+    
+    <appender name="logFileAsyncAppender" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="logfileAppender" />
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+    </appender>
+ 
+
+    <!--  Application Logger for logging messages to a file and console -->
+    <logger name="corrteccore">
+        <appender-ref ref="asyncFileAppender" />
+    </logger>
+    
+    <logger name="processlog">
+        <appender-ref ref="logFileAsyncAppender" />
+    </logger>
+
+    <!-- Hibernate SQL logger for recording SQL queries in a file -->
+    <logger name="org.hibernate.SQL"  additivity="false">
+        <appender-ref ref="ORMfileAppender" />
+    </logger>
+    
+    <logger name="org.springframework" level="WARN" />
+	
+	<logger name="org.springframework.transaction" level="ERROR" />
+	
+    <!--  This is the default logger that captures all the logs  -->
+    <root >
+        <appender-ref ref="consoleAppender" />
+    </root>
+
+</configuration>
+
