@@ -27,24 +27,28 @@ const store = new MongoDBStore({
   uri: MONGODB_URI,
   collection: "sessions",
 });
-
 const csrfProtection = csrf();
-const fileFilter = (req, file, cb) => {
-  if (file.mimetype === 'image/jpeg' || file.mimetype === 'image/jpg' || file.mimetype === 'image/png') {
-    cb(null, true)
-  }
-  else {
-    cb(null, false)
-  }
-}
+
 const fileStorage = multer.diskStorage({
-  diskStorage: (req, file, cb) => {
-    cb(null, 'images')
+  destination: (req, file, cb) => {
+    cb(null, 'images');
   },
   filename: (req, file, cb) => {
-    cb(null, new Date().toISOString() + "-" + file.originalname)
+    cb(null, new Date().toISOString() + '-' + file.originalname);
   }
-})
+});
+
+const fileFilter = (req, file, cb) => {
+  if (
+    file.mimetype === 'image/png' ||
+    file.mimetype === 'image/jpg' ||
+    file.mimetype === 'image/jpeg'
+  ) {
+    cb(null, true);
+  } else {
+    cb(null, false);
+  }
+};
 
 app.set("view engine", "ejs");
 app.set("views", "views");
@@ -56,18 +60,20 @@ const authRoutes = require("./routes/auth");
 // const userRoutes = require("./routes/user");
 
 app.use(bodyParser.urlencoded({ extended: false }));
-app.use(multer({ storage: fileStorage, fileFilter: fileFilter }).single('image'))
-app.use(express.static(path.join(__dirname, "public")));
+app.use(
+  multer({ storage: fileStorage, fileFilter: fileFilter }).single('image') // single means we use only one file in the form and the input name is image
+);
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/images',express.static(path.join(__dirname, 'images')));
 
 app.use(
   session({
-    secret: "my secret",
+    secret: 'my secret',
     resave: false,
     saveUninitialized: false,
-    store: store,
+    store: store
   })
 );
-
 app.use(csrfProtection);
 app.use(flash());
 
@@ -100,68 +106,77 @@ app.use(flash());
 
 // locals used for global object which can be available on any ejs file.
 app.use((req, res, next) => {
+  console.log(req.session.isLoggedIn, 'app.js 108')
   res.locals.isAuthenticated = req.session.isLoggedIn;
   res.locals.csrfToken = req.csrfToken();
   next();
-})
+});
+
 
 
 
 app.use((req, res, next) => {
-  // * key point outsude then,catch and callback or in sunc code you have to call throw new error in async code (then,catch,callback) you have to call next new Error(err). 
-  // console.log("Req Session MIddleware")
-  //throw new Error('sync Dummy') // In synchronous code outside then and catch and callbacks you  (throw new Error) and express will detect and execute your next error handling middleware . 
+  //   // * key point outsude then,catch and callback or in sunc code you have to call throw new error in async code (then,catch,callback) you have to call next new Error(err). 
+  //   // console.log("Req Session MIddleware")
+  //   //throw new Error('sync Dummy') // In synchronous code outside then and catch and callbacks you  (throw new Error) and express will detect and execute your next error handling middleware . 
 
+  // throw new Error('Sync Dummy');
   if (!req.session.user) {
     return next();
   }
-
   User.findById(req.session.user._id)
     .then(user => {
-      //throw new Error('Dummy')
+      //       //throw new Error('Dummy')
+
+      if (!user) {
+        return next();
+      }
       req.user = user;
       next();
     })
     .catch(err => {
-      console.log(err)
-      //throw new Error('') // insight of callback , then and catch throw will not work however, insight of that you have to use next() like this 
-      next(new Error(err)) // so this can detect express global middleware again  
-    })
-})
+      next(new Error(err));
+      // console.log(err)
+      //       //throw new Error('') // insight of callback , then and catch throw will not work however, insight of that you have to use next() like this 
+      //       next(new Error(err)) // so this can detect express global middleware again 
+    });
+});
 
 
-app.use("/admin", adminRoutes);
+app.use('/admin', adminRoutes);
 app.use(shopRoutes);
-
 app.use(authRoutes);
 
-app.get('/500', errorController.get500)
+app.get('/500', errorController.get500);
 
 app.use(errorController.get404);
 
-// app.use((req, res, next, err) => {
-//   console.log("Error found")
-// });
-
 app.use((error, req, res, next) => {
+
   // you should avoid infinite loop  triggered through your error handling middleware as we see initially here.
   // res.status(error.httpStatusCode).render(...) you can send more info from controller and you can used that info here with error parameter.
   // res.redirect('/500') redirect generates a new request thats why it creates a infinite loop with csrf token middleware so we switch csrf token position before the user fetch anything.
-  res.status(500).render('500',
-    {
-      pageTitle: 'Error!',
-      path: '/500',
-      isAuthenticated: req.session.isLoggedIn
-    });
-})
+
+  // res.status(error.httpStatusCode).render(...);
+  // res.redirect('/500');
+  res.status(500).render('500', {
+    pageTitle: 'Error!',
+    path: '/500',
+    isAuthenticated: req.session.isLoggedIn
+  });
+});
+
+
+
 
 mongoose
-  .connect(MONGODB_URI, { useNewUrlParser: true })
-  .then((result) => {
+  .connect(MONGODB_URI)
+  .then(result => {
+
     app.listen(3000);
-    // console.log(result);
-    console.log("connected");
+    console.log("Connected ...")
   })
-  .catch((err) => {
+  .catch(err => {
     console.log(err);
   });
+

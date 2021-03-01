@@ -1,4 +1,4 @@
-const { validationResult } = require('express-validator/check')
+const { validationResult } = require('express-validator')
 const Product = require("../models/product");
 const mongoose = require('mongoose')
 
@@ -14,54 +14,66 @@ exports.getAddProduct = (req, res, next) => {
 };
 
 exports.postAddProduct = (req, res, next) => {
-  
   const title = req.body.title;
+  const image = req.file;
   const price = req.body.price;
-  const imageUrl = req.file;
   const description = req.body.description;
-  const errors = validationResult(req)
-console.log(imageUrl)
-  if (!errors.isEmpty()) {
-    console.log(errors.array())
-    return res.status(422).render("admin/edit-product", {
-      pageTitle: "Add Product",
-      path: "/admin/add-product",
+  if (!image) {
+    return res.status(422).render('admin/edit-product', {
+      pageTitle: 'Add Product',
+      path: '/admin/add-product',
       editing: false,
       hasError: true,
       product: {
         title: title,
-        imageUrl: imageUrl,
+        price: price,
+        description: description
+      },
+      errorMessage: 'Attached file is not an image.',
+      validationErrors: []
+    });
+  }
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    console.log(errors.array());
+    return res.status(422).render('admin/edit-product', {
+      pageTitle: 'Add Product',
+      path: '/admin/add-product',
+      editing: false,
+      hasError: true,
+      product: {
+        title: title,
+        imageUrl: image,
         price: price,
         description: description
       },
       errorMessage: errors.array()[0].msg,
-      validationErrors:errors.array()
+      validationErrors: errors.array()
     });
   }
 
+  const imageUrl = image.path;
+
   const product = new Product({
-    // _id : new mongoose.Types.ObjectId('6017a45720bc0d2e8e43e0e6'),
+    // _id: new mongoose.Types.ObjectId('5badf72403fd8b5be0366e81'),
     title: title,
     price: price,
-    imageUrl: imageUrl,
     description: description,
-    // userId: req.user,
-    userId: req.user,
+    imageUrl: imageUrl,
+    userId: req.user
   });
-
   product
     .save()
-    .then((result) => {
-      console.log("Created Product");
-      console.log(result);
-
-
-      res.redirect("/admin/products");
+    .then(result => {
+      // console.log(result);
+      console.log('Created Product');
+      res.redirect('/admin/products');
     })
-    .catch((err) => {
-      // return res.status(500).render("admin/edit-product", { // different types of error handling (1) 
-      //   pageTitle: "Add Product",
-      //   path: "/admin/add-product",
+    .catch(err => {
+      // return res.status(500).render('admin/edit-product', {
+      //   pageTitle: 'Add Product',
+      //   path: '/admin/add-product',
       //   editing: false,
       //   hasError: true,
       //   product: {
@@ -70,16 +82,16 @@ console.log(imageUrl)
       //     price: price,
       //     description: description
       //   },
-      //   errorMessage: 'Database Operation failed, please try again',
-      //   validationErrors:[]
+      //   errorMessage: 'Database operation failed, please try again.',
+      //   validationErrors: []
       // });
-      // res.redirect('/500'); (2)
-      const error = new Error(err); //(3)
-      error.httpstatusCode = 500
-      return next(error)
+      // res.redirect('/500');
+      console.log("Saad")
+      const error = new Error(err);
+      error.httpStatusCode = 500;
+      return next(error);
     });
 };
-
 exports.getEditProduct = (req, res, next) => {
   const editMode = req.query.edit;
   if (!editMode) {
@@ -113,12 +125,26 @@ exports.getEditProduct = (req, res, next) => {
 exports.postEditProduct = (req, res, next) => {
   const prodId = req.body.productId;
   const updatedTitle = req.body.title;
-  const updatedImageUrl = req.body.imageUrl;
+  const image = req.file;
   const updatedPrice = req.body.price;
   const updatedDesc = req.body.description;
   const errors = validationResult(req)
 
-
+if(!image){
+  return res.status(422).render('admin/edit-product', {
+    pageTitle: 'Add Product',
+    path: '/admin/add-product',
+    editing: false,
+    hasError: true,
+    product: {
+        title: title,
+        price: price,
+        description: description
+    },
+    errorMessage: 'Attached file is not an image.',
+    validationErrors: []
+});
+}
 
 
   if (!errors.isEmpty()) {
@@ -129,7 +155,6 @@ exports.postEditProduct = (req, res, next) => {
       hasError: true,
       product: {
         title: updatedTitle,
-        imageUrl: updatedImageUrl,
         price: updatedPrice,
         description: updatedDesc,
         _id: prodId
@@ -141,16 +166,22 @@ exports.postEditProduct = (req, res, next) => {
 
   Product.findById(prodId)
     .then((product) => {
-      (product.title = updatedTitle),
-        (product.price = updatedPrice),
-        (product.imageUrl = updatedImageUrl),
-        (product.description = updatedDesc);
-      return product.save();
+      if(product.userId.toString() !== req.user._id.toString()){
+        res.redirect("/")
+      }
+      product.title = updatedTitle;
+        product.price = updatedPrice;
+        if(image){
+
+          product.imageUrl = image.path;
+        }
+        product.description = updatedDesc;
+      return product.save().then((result) => {
+        console.log(result);
+        res.redirect("/admin/products");
+      });
     })
-    .then((result) => {
-      console.log(result);
-      res.redirect("/admin/products");
-    })
+    
     .catch((err) => {
       console.log(err)
       const error = new Error(err); 

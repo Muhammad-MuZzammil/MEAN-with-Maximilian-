@@ -3,7 +3,7 @@ const User = require("../models/user");
 const bcrypt = require('bcryptjs'); // here is used for compare and hash passwords
 const nodemailer = require("nodemailer"); // here is used for mailing 
 const sendGridTransport = require('nodemailer-sendgrid-transport'); // here is used for mailing 
-const { validationResult } = require('express-validator/check') //used for error validations i.e store validation errors
+const { validationResult } = require('express-validator') //used for error validations i.e store validation errors
 
 const transporter = nodemailer.createTransport(sendGridTransport({
   auth: {
@@ -57,22 +57,23 @@ exports.getSignup = (req, res, next) => {
   });
 };
 
+
 exports.postLogin = (req, res, next) => {
-  // console.log("AUTH POST LOGIN")
   const email = req.body.email;
   const password = req.body.password;
 
   const errors = validationResult(req);
-console.log(errors.array())
   if (!errors.isEmpty()) {
     return res.status(422).render('auth/login', {
       path: '/login',
       pageTitle: 'Login',
       errorMessage: errors.array()[0].msg,
-      oldInput:{email:email,password:password},
-    validationErrors:errors.array()
-
-    })
+      oldInput: {
+        email: email,
+        password: password
+      },
+      validationErrors: errors.array()
+    });
   }
 
   User.findOne({ email: email })
@@ -81,53 +82,56 @@ console.log(errors.array())
         return res.status(422).render('auth/login', {
           path: '/login',
           pageTitle: 'Login',
-          errorMessage: 'Invalid email and password',
-          oldInput:{email:email,password:password},
-        validationErrors:[{param:'email',param:'password'}],
-        // validationErrors:[]
-    
-        })
+          errorMessage: 'Invalid email or password.',
+          oldInput: {
+            email: email,
+            password: password
+          },
+          validationErrors: []
+        });
       }
-      bcrypt.compare(password, user.password)
-        .then(doMatach => {
-          if (doMatach) {
-            console.log(user)
-            req.session.isLoggedIn = true; // seesion
+      bcrypt
+        .compare(password, user.password)
+        .then(doMatch => {
+          if (doMatch) {
+            req.session.isLoggedIn = true;
             req.session.user = user;
-            return req.session.save((err) => { // you normally don't need save method but you need to do that 
-              // when you need to be sure that your session was created before you continue because here
-              //  you can pass function that will be called once you are done saving the session
-              // Normally you dont need to call that but you need to call it if you need that guarantee
-              // which typically is the case when you do redirect for example because in such scenario 
-              //  the redirect will be fired independent from the session being saved. And therefore 
-              // the redirect might be finished and the new page might be rendered befire your session
-              //  was updated on the server and in the database.  
+            // you normally don't need save method but you need to do that 
+//               // when you need to be sure that your session was created before you continue because here
+//               //  you can pass function that will be called once you are done saving the session
+//               // Normally you dont need to call that but you need to call it if you need that guarantee
+//               // which typically is the case when you do redirect for example because in such scenario 
+//               //  the redirect will be fired independent from the session being saved. And therefore 
+//               // the redirect might be finished and the new page might be rendered befire your session
+//               //  was updated on the server and in the database. 
+            return req.session.save(err => {
               console.log(err);
-              res.redirect("/")
-            })
+              res.redirect('/');
+            });
           }
           return res.status(422).render('auth/login', {
             path: '/login',
             pageTitle: 'Login',
-            errorMessage: 'Invalid email and password',
-            oldInput:{email:email,password:password},
-          validationErrors:[]
-      
-          })
+            errorMessage: 'Invalid email or password.',
+            oldInput: {
+              email: email,
+              password: password
+            },
+            validationErrors: []
+          });
         })
         .catch(err => {
           console.log(err);
-          res.redirect('/login')
-        })
+          res.redirect('/login');
+        });
+    })
+    .catch(err => {
+      const error = new Error(err);
+      error.httpStatusCode = 500;
+      return next(error);
+    });
+//   // res.setHeader("Set-Cookie", "loggedIn=true"); //cookie without session
 
-    })
-    .catch((err) =>{
-      console.log(err)
-      const error = new Error(err); 
-      error.httpstatusCode = 500
-      return next(error)
-    })
-  // res.setHeader("Set-Cookie", "loggedIn=true"); //cookie without session
 };
 
 

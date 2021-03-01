@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 // check will check everywhere like body,params, cookie,header etc. But you can also use just body, just params , just header etc.
-const { check, body } = require("express-validator/check")
+const { check, body } = require("express-validator")
 const authController = require("../controllers/auth.js");
 const User = require('../models/user');
 router.get("/login", authController.getLogin);
