@@ -15,7 +15,7 @@
                             <h1 class="orderId">Order - # <%= order._id %></h1>
                             <ul class="itemUl">
                                 <% order.products.forEach(item => { %>
-                                <li class="itemli"> <%= item.product.title %> (<%= item.quantity %>)</li>
+                                <li class="itemli"> <%= item.product.title %> (<%= item.quantity %>) - <a href="/orders/<%= order._id %>">Invoice</a></li>
                                 <% }) %>
                             </ul>
                         </li>
