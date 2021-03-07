@@ -1,6 +1,7 @@
 const { validationResult } = require('express-validator')
 const Product = require("../models/product");
 const mongoose = require('mongoose')
+const fileHelper = require('../util/file')
 
 exports.getAddProduct = (req, res, next) => {
   res.render("admin/edit-product", {
@@ -9,7 +10,7 @@ exports.getAddProduct = (req, res, next) => {
     editing: false,
     hasError: false,
     errorMessage: null,
-    validationErrors:[]
+    validationErrors: []
   });
 };
 
@@ -111,12 +112,12 @@ exports.getEditProduct = (req, res, next) => {
         product: product,
         hasError: false,
         errorMessage: null,
-        validationErrors:[]
+        validationErrors: []
       });
     })
     .catch((err) => {
       console.log(err);
-      const error = new Error(err); 
+      const error = new Error(err);
       error.httpstatusCode = 500
       return next(error)
     });
@@ -130,21 +131,21 @@ exports.postEditProduct = (req, res, next) => {
   const updatedDesc = req.body.description;
   const errors = validationResult(req)
 
-if(!image){
-  return res.status(422).render('admin/edit-product', {
-    pageTitle: 'Add Product',
-    path: '/admin/add-product',
-    editing: false,
-    hasError: true,
-    product: {
+  if (!image) {
+    return res.status(422).render('admin/edit-product', {
+      pageTitle: 'Add Product',
+      path: '/admin/add-product',
+      editing: false,
+      hasError: true,
+      product: {
         title: title,
         price: price,
         description: description
-    },
-    errorMessage: 'Attached file is not an image.',
-    validationErrors: []
-});
-}
+      },
+      errorMessage: 'Attached file is not an image.',
+      validationErrors: []
+    });
+  }
 
 
   if (!errors.isEmpty()) {
@@ -160,31 +161,31 @@ if(!image){
         _id: prodId
       },
       errorMessage: errors.array()[0].msg,
-      validationErrors:errors.array()
+      validationErrors: errors.array()
     });
   }
 
   Product.findById(prodId)
     .then((product) => {
-      if(product.userId.toString() !== req.user._id.toString()){
+      if (product.userId.toString() !== req.user._id.toString()) {
         res.redirect("/")
       }
       product.title = updatedTitle;
-        product.price = updatedPrice;
-        if(image){
-
-          product.imageUrl = image.path;
-        }
-        product.description = updatedDesc;
+      product.price = updatedPrice;
+      if (image) {
+        fileHelper.deleteFile(product.imageUrl);
+        product.imageUrl = image.path;
+      }
+      product.description = updatedDesc;
       return product.save().then((result) => {
         console.log(result);
         res.redirect("/admin/products");
       });
     })
-    
+
     .catch((err) => {
       console.log(err)
-      const error = new Error(err); 
+      const error = new Error(err);
       error.httpstatusCode = 500
       return next(error)
     });
@@ -230,7 +231,7 @@ exports.getProducts = (req, res, next) => {
     })
     .catch((err) => {
       console.log(err);
-      const error = new Error(err); 
+      const error = new Error(err);
       error.httpstatusCode = 500
       return next(error)
     });
@@ -238,14 +239,22 @@ exports.getProducts = (req, res, next) => {
 
 exports.postDeleteProduct = (req, res, next) => {
   const prodId = req.body.productId;
-  Product.findByIdAndRemove(prodId)
+  Product.findById(prodId)
+    .then(product => {
+      if (!product) {
+        return next(new Error('Product not found.'))
+      }
+      fileHelper.deleteFile(product.imageUrl);
+      // Product.findByIdAndRemove(prodId)
+      return Product.deleteOne({ _id: prodId, userId: req.user._id })
+    })
     .then((result) => {
       console.log(result);
       res.redirect("/admin/products");
     })
-    .catch((err) =>{
+    .catch((err) => {
       console.log(err)
-      const error = new Error(err); 
+      const error = new Error(err);
       error.httpstatusCode = 500
       return next(error)
     })
