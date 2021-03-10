@@ -168,22 +168,23 @@ exports.postOrders = (req, res, next) => {
 };
 
 exports.getOrders = (req, res, next) => {
-  // console.log(req.user);
-  console.log(req.user);
+  console.log(req.user._id);
 
-  // Order.find({ "user.userId": req.user._id }).then((orders) => {
+
   Order.find({ "user.userId": req.user._id }).then((orders) => {
+  // Order.find({ 'user.userId': req.user._id }).then((orders) => {
     console.log("Saad");
-    console.log(orders);
-    res.render("shop/orders", {
-      path: "/orders",
-      pageTitle: "Your Orders",
-      orders: orders,
-      // isAuthenticated: req.isLoggedIn,
+    console.log(orders,"orders");
+  
+
+    res.render('shop/orders', {
+      path: '/orders',
+      pageTitle: 'Your Orders',
+      orders: orders
     });
   })
     .catch((err) => {
-      console.log(err)
+      console.log(err,"ERROR")
       const error = new Error(err);
       error.httpstatusCode = 500
       return next(error)

@@ -12,10 +12,10 @@
                     <% orders.forEach(order => { %>
                         
                         <li class="card ">
-                            <h1 class="orderId">Order - # <%= order._id %></h1>
+                            <h1 class="orderId">Order - # <%= order._id %> - <a href="/orders/<%= order._id %>">Invoice</a></h1>
                             <ul class="itemUl">
                                 <% order.products.forEach(item => { %>
-                                <li class="itemli"> <%= item.product.title %> (<%= item.quantity %>) - <a href="/orders/<%= order._id %>">Invoice</a></li>
+                                <li class="itemli"> <%= item.product.title %> (<%= item.quantity %>) </li>
                                 <% }) %>
                             </ul>
                         </li>
