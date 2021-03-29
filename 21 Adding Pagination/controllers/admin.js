@@ -124,29 +124,14 @@ exports.getEditProduct = (req, res, next) => {
 };
 
 exports.postEditProduct = (req, res, next) => {
+  console.log("postEditProduct")
   const prodId = req.body.productId;
   const updatedTitle = req.body.title;
-  const image = req.file;
   const updatedPrice = req.body.price;
+  const image = req.file;
   const updatedDesc = req.body.description;
+
   const errors = validationResult(req)
-
-  if (!image) {
-    return res.status(422).render('admin/edit-product', {
-      pageTitle: 'Add Product',
-      path: '/admin/add-product',
-      editing: false,
-      hasError: true,
-      product: {
-        title: title,
-        price: price,
-        description: description
-      },
-      errorMessage: 'Attached file is not an image.',
-      validationErrors: []
-    });
-  }
-
 
   if (!errors.isEmpty()) {
     return res.status(422).render("admin/edit-product", {
@@ -172,20 +157,23 @@ exports.postEditProduct = (req, res, next) => {
       }
       product.title = updatedTitle;
       product.price = updatedPrice;
+      product.description = updatedDesc;
       if (image) {
+        
         fileHelper.deleteFile(product.imageUrl);
         product.imageUrl = image.path;
+        
+  console.log(product.imageUrl,"product.imageUrl")
+
       }
-      product.description = updatedDesc;
       return product.save().then((result) => {
         console.log(result);
         res.redirect("/admin/products");
       });
     })
-
     .catch((err) => {
-      console.log(err)
       const error = new Error(err);
+      console.log(error,"error")
       error.httpstatusCode = 500
       return next(error)
     });
