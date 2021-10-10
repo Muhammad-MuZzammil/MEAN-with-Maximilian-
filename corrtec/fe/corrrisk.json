@@ -1,0 +1,26 @@
+{
+  "name": "CorrRisk",
+  "title": "CorrRisk",
+  "description": "A front-end application for CorrRisk Api.",
+  "version": "0.0.1",
+  "homepage": "https://www.corrtec.com/",
+  "author": {
+    "name": "CorrTec",
+    "url": "https://www.corrtec.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "bugs": "",
+  "licenses": [
+    {
+      "type": "MIT",
+      "url": ""
+    }
+  ],
+  "dependencies": {
+    
+  },
+  "keywords": ["CorrRisk", "Risk", "Limits"]
+}

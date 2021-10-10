@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.16.0-48579d909b7943b64690c65c71e07e0b80981928  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TransCollateral" pageWidth="612" pageHeight="52" columnWidth="612" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="54329234-269e-48e6-b784-095e01f7dccc">
+	
+	<property name="net.sf.jasperreports.print.keep.full.text" value="true"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="commentTimeStamp" class="java.util.Date">
+		<fieldDescription><![CDATA[commentTimeStamp]]></fieldDescription>
+	</field>
+	<field name="commentUserName" class="java.lang.String">
+		<fieldDescription><![CDATA[commentUserName]]></fieldDescription>
+	</field>
+	<field name="siteCode" class="java.lang.String">
+		<fieldDescription><![CDATA[siteCode]]></fieldDescription>
+	</field>
+	<field name="commentText" class="java.lang.String">
+		<fieldDescription><![CDATA[commentText]]></fieldDescription>
+	</field>
+	<field name="commentStatus" class="java.lang.String">
+		<fieldDescription><![CDATA[commentStatus]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="20">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="10" y="5" width="590" height="15" uuid="5079fdaa-0cb0-4702-bc14-f8e5b3abe9cd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[COMMENTS:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="12" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="10" y="0" width="118" height="11" uuid="ddd1392f-4f14-46db-a9d4-ad3a1ad7a655">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date / Time]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="482" y="0" width="118" height="11" uuid="eff47034-17d2-4e17-9515-198a4741ee98">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="364" y="0" width="118" height="11" uuid="1cfb3202-fcb2-42fc-8b19-a85aef42e7b1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comments]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="246" y="0" width="118" height="11" uuid="c6ab9eac-3372-408a-85e0-b9560b5b4a41">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Site ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="128" y="0" width="118" height="11" uuid="18c07456-5c8b-421e-b262-c4ede65d9509">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[User ID]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="11" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="StretchHeight" evaluationTime="Band" pattern="MMM-dd-yyyy   hh:mm:ss">
+				<reportElement positionType="Float" x="10" y="0" width="118" height="10" uuid="a4bcaf9b-b12e-49ce-88b3-22c2a1ab1587">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{commentTimeStamp}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" evaluationTime="Band">
+				<reportElement positionType="Float" x="246" y="0" width="118" height="10" uuid="92d88503-a9ef-4513-b972-80e92f85e7a5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{siteCode}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" evaluationTime="Band">
+				<reportElement positionType="Float" x="128" y="0" width="118" height="10" uuid="0d5d111b-49ee-4718-a7fc-96b6883279d6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{commentUserName}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" evaluationTime="Band">
+				<reportElement positionType="Float" x="364" y="0" width="118" height="10" uuid="3ca9394c-e7b2-4b3d-9544-07f7e60017a4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{commentText}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" evaluationTime="Band">
+				<reportElement positionType="Float" x="482" y="0" width="118" height="10" uuid="b5719e56-f333-40b9-a5db-a6b8b24618fe">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{commentStatus}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

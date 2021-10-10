@@ -1,0 +1,1326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.16.0-48579d909b7943b64690c65c71e07e0b80981928  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TransactionOnePageRportPdf" pageWidth="612" pageHeight="792" columnWidth="612" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="99063395-386f-4bfc-b44d-d3d9e97c788d">
+	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<parameter name="userId" class="java.lang.String"/>
+	<parameter name="userName" class="java.lang.String"/>
+	<parameter name="siteId" class="java.lang.String"/>
+	<parameter name="leName" class="java.lang.String"/>
+	<parameter name="ReportTitle" class="java.lang.String"/>
+	<parameter name="subreportParameter" class="net.sf.jasperreports.engine.JasperReport"/>
+	<parameter name="subreportParameterCltr" class="net.sf.jasperreports.engine.JasperReport"/>
+	<parameter name="subreportParameterComments" class="net.sf.jasperreports.engine.JasperReport"/>
+	<parameter name="subreportParameterDistribution" class="net.sf.jasperreports.engine.JasperReport"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="sysSeq" class="java.lang.Long">
+		<fieldDescription><![CDATA[sysSeq]]></fieldDescription>
+	</field>
+	<field name="amount" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[amount]]></fieldDescription>
+	</field>
+	<field name="amountCv" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[amountCv]]></fieldDescription>
+	</field>
+	<field name="balAmount" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[balAmount]]></fieldDescription>
+	</field>
+	<field name="balAmountCv" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[balAmountCv]]></fieldDescription>
+	</field>
+	<field name="beneName" class="java.lang.String">
+		<fieldDescription><![CDATA[beneName]]></fieldDescription>
+	</field>
+	<field name="branchName" class="java.lang.String">
+		<fieldDescription><![CDATA[branchName]]></fieldDescription>
+	</field>
+	<field name="ccyName" class="java.lang.String">
+		<fieldDescription><![CDATA[ccyName]]></fieldDescription>
+	</field>
+	<field name="sysCcyName" class="java.lang.String">
+		<fieldDescription><![CDATA[sysCcyName]]></fieldDescription>
+	</field>
+	<field name="contrRefNo" class="java.lang.String">
+		<fieldDescription><![CDATA[contrRefNo]]></fieldDescription>
+	</field>
+	<field name="custName" class="java.lang.String">
+		<fieldDescription><![CDATA[custName]]></fieldDescription>
+	</field>
+	<field name="dcrName" class="java.lang.String">
+		<fieldDescription><![CDATA[dcrName]]></fieldDescription>
+	</field>
+	<field name="deffPyDays" class="java.lang.Long">
+		<fieldDescription><![CDATA[deffPyDays]]></fieldDescription>
+	</field>
+	<field name="docDays" class="java.lang.Long">
+		<fieldDescription><![CDATA[docDays]]></fieldDescription>
+	</field>
+	<field name="expDate" class="java.util.Date">
+		<fieldDescription><![CDATA[expDate]]></fieldDescription>
+	</field>
+	<field name="extMatDate" class="java.util.Date">
+		<fieldDescription><![CDATA[extMatDate]]></fieldDescription>
+	</field>
+	<field name="gdsName" class="java.lang.String">
+		<fieldDescription><![CDATA[gdsName]]></fieldDescription>
+	</field>
+	<field name="icrName" class="java.lang.String">
+		<fieldDescription><![CDATA[icrName]]></fieldDescription>
+	</field>
+	<field name="icr2Name" class="java.lang.String">
+		<fieldDescription><![CDATA[icr2Name]]></fieldDescription>
+	</field>
+	<field name="lastShipDate" class="java.util.Date">
+		<fieldDescription><![CDATA[lastShipDate]]></fieldDescription>
+	</field>
+	<field name="lgdName" class="java.lang.String">
+		<fieldDescription><![CDATA[lgdName]]></fieldDescription>
+	</field>
+	<field name="matDate" class="java.util.Date">
+		<fieldDescription><![CDATA[matDate]]></fieldDescription>
+	</field>
+	<field name="maxTrxAmount" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[maxTrxAmount]]></fieldDescription>
+	</field>
+	<field name="maxTrxAmountCv" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[maxTrxAmountCv]]></fieldDescription>
+	</field>
+	<field name="origStDate" class="java.util.Date">
+		<fieldDescription><![CDATA[origStDate]]></fieldDescription>
+	</field>
+	<field name="othRefNo" class="java.lang.String">
+		<fieldDescription><![CDATA[othRefNo]]></fieldDescription>
+	</field>
+	<field name="prodName" class="java.lang.String">
+		<fieldDescription><![CDATA[prodName]]></fieldDescription>
+	</field>
+	<field name="shipComments" class="java.lang.String">
+		<fieldDescription><![CDATA[shipComments]]></fieldDescription>
+	</field>
+	<field name="shipDate" class="java.util.Date">
+		<fieldDescription><![CDATA[shipDate]]></fieldDescription>
+	</field>
+	<field name="stDate" class="java.util.Date">
+		<fieldDescription><![CDATA[stDate]]></fieldDescription>
+	</field>
+	<field name="tfsRefNo" class="java.lang.String">
+		<fieldDescription><![CDATA[tfsRefNo]]></fieldDescription>
+	</field>
+	<field name="valueDate" class="java.util.Date">
+		<fieldDescription><![CDATA[valueDate]]></fieldDescription>
+	</field>
+	<field name="isBidDeal" class="java.lang.Long">
+		<fieldDescription><![CDATA[isBidDeal]]></fieldDescription>
+	</field>
+	<field name="isRefrReq" class="java.lang.Long">
+		<fieldDescription><![CDATA[isRefrReq]]></fieldDescription>
+	</field>
+	<field name="tolAmount" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[tolAmount]]></fieldDescription>
+	</field>
+	<field name="tolAmountCv" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[tolAmountCv]]></fieldDescription>
+	</field>
+	<field name="feeAmt" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[feeAmt]]></fieldDescription>
+	</field>
+	<field name="feeAmtCntrval" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[feeAmtCntrval]]></fieldDescription>
+	</field>
+	<field name="anulizeFeeBpa" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[anulizeFeeBpa]]></fieldDescription>
+	</field>
+	<field name="anulizeFee" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[anulizeFee]]></fieldDescription>
+	</field>
+	<field name="anulizeFeeCntrval" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[anulizeFeeCntrval]]></fieldDescription>
+	</field>
+	<field name="applName" class="java.lang.String">
+		<fieldDescription><![CDATA[applName]]></fieldDescription>
+	</field>
+	<field name="cpName" class="java.lang.String">
+		<fieldDescription><![CDATA[cpName]]></fieldDescription>
+	</field>
+	<field name="cityName" class="java.lang.String">
+		<fieldDescription><![CDATA[cityName]]></fieldDescription>
+	</field>
+	<field name="statusDescr" class="java.lang.String">
+		<fieldDescription><![CDATA[statusDescr]]></fieldDescription>
+	</field>
+	<field name="bidCredit" class="java.lang.String">
+		<fieldDescription><![CDATA[bidCredit]]></fieldDescription>
+	</field>
+	<field name="refrReq" class="java.lang.String">
+		<fieldDescription><![CDATA[refrReq]]></fieldDescription>
+	</field>
+	<field name="cbIg" class="java.lang.String">
+		<fieldDescription><![CDATA[cbIg]]></fieldDescription>
+	</field>
+	<field name="dcrIg" class="java.lang.String">
+		<fieldDescription><![CDATA[dcrIg]]></fieldDescription>
+	</field>
+	<field name="icrIg" class="java.lang.String">
+		<fieldDescription><![CDATA[icrIg]]></fieldDescription>
+	</field>
+	<field name="dealTenor" class="java.lang.Long">
+		<fieldDescription><![CDATA[dealTenor]]></fieldDescription>
+	</field>
+	<field name="bidTrxRefNo" class="java.lang.String">
+		<fieldDescription><![CDATA[bidTrxRefNo]]></fieldDescription>
+	</field>
+	<field name="shipFinlDestCtryName" class="java.lang.String">
+		<fieldDescription><![CDATA[shipFinlDestCtryName]]></fieldDescription>
+	</field>
+	<field name="shipFromCtryName" class="java.lang.String">
+		<fieldDescription><![CDATA[shipFromCtryName]]></fieldDescription>
+	</field>
+	<field name="shipToCtryName" class="java.lang.String">
+		<fieldDescription><![CDATA[shipToCtryName]]></fieldDescription>
+	</field>
+	<field name="shipViaCtryName" class="java.lang.String">
+		<fieldDescription><![CDATA[shipViaCtryName]]></fieldDescription>
+	</field>
+	<field name="bookingBranchComments" class="java.lang.String">
+		<fieldDescription><![CDATA[bookingBranchComments]]></fieldDescription>
+	</field>
+	<field name="firstApprDate" class="java.util.Date">
+		<fieldDescription><![CDATA[firstApprDate]]></fieldDescription>
+	</field>
+	<field name="firstApprUsername" class="java.lang.String">
+		<fieldDescription><![CDATA[firstApprUsername]]></fieldDescription>
+	</field>
+	<field name="firstApprComments" class="java.lang.String">
+		<fieldDescription><![CDATA[firstApprComments]]></fieldDescription>
+	</field>
+	<field name="secndApprDate" class="java.util.Date">
+		<fieldDescription><![CDATA[secndApprDate]]></fieldDescription>
+	</field>
+	<field name="secndApprUsername" class="java.lang.String">
+		<fieldDescription><![CDATA[secndApprUsername]]></fieldDescription>
+	</field>
+	<field name="secndApprComments" class="java.lang.String">
+		<fieldDescription><![CDATA[secndApprComments]]></fieldDescription>
+	</field>
+	<field name="dtoDAAExposuresAll" class="java.util.List"/>
+	<field name="transCollateralList" class="java.util.List"/>
+	<field name="commentGridDto" class="java.util.List"/>
+	<field name="distributionGridDto" class="java.util.List"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="120">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="149" y="62" width="150" height="15" uuid="b7d18d3f-1ad7-4745-90e7-10e9485cdd52">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{userId}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="220" y="30" width="180" height="19" uuid="549d7034-de58-43e1-b393-e5288e1f6aa8"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TRANSACTION REPORT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="77" width="139" height="15" uuid="a3a6896f-4513-40c5-8276-ee5b9f2e63c3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SITE ID :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="449" y="62" width="150" height="15" uuid="4c5421d9-1427-4e82-9132-65b3dcb00136">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{userName}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="10" y="114" width="589" height="1" uuid="ef53523e-fb71-48b2-b9c7-dcfd198e6f31"/>
+			</line>
+			<textField>
+				<reportElement x="149" y="77" width="150" height="15" uuid="8552b71a-b99a-4dbf-bdb5-11bf359997db"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{siteId}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="310" y="77" width="139" height="15" uuid="a815dacf-57bf-41f1-aec8-e264769be1f6">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LEGAL ENTITY NAME:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="149" y="92" width="150" height="15" uuid="adce040b-7053-455a-bd0e-3b1d2c73b1a9"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="449" y="77" width="150" height="15" uuid="1d79f6db-fcaf-476c-98c2-1db10298ffac">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{leName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="310" y="62" width="139" height="15" uuid="cadfff70-279f-47e9-9acb-9f32fbcfdb21">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[USER NAME:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="92" width="139" height="15" uuid="b2928221-d8b3-4ca3-a111-f6389d6aed63">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DATE    :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="62" width="139" height="15" uuid="6d12d492-9dda-4172-8fe5-0ee7a8ac9d6f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[UER ID  :]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="672">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="11" width="190" height="15" uuid="730f86f7-40ed-4c48-820b-f0342d365fbd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TRANSACTION GENERAL DETAILS:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="29" width="139" height="11" uuid="2ff817fa-28cb-48d9-8681-8dde60309212"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Booking Branch Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="29" width="150" height="11" uuid="de6756e4-f044-4036-9804-9d4c68ec59f0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{branchName}!=null?$F{branchName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="40" width="139" height="11" uuid="9a6d27fe-4a02-4ca5-bd90-c664aa59540f"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Contract Ref. No.:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="40" width="150" height="11" uuid="1b232c24-46d4-4b80-a8b1-bf143ed570ff">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{contrRefNo}!=null?$F{contrRefNo}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="51" width="139" height="11" uuid="61094273-2022-49a7-9977-7897621cbb33"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Linked to Bid Ref. No.:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="51" width="150" height="11" uuid="66f4d6e4-d667-421e-9ff4-167570edce5e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bidTrxRefNo}!=null?$F{bidTrxRefNo}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="62" width="139" height="11" uuid="3475c203-9406-4ecf-b9d9-056367ea5fd0"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TFS / LC Ref. No.:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="62" width="150" height="11" uuid="03f225cd-2413-49ae-9afe-e282d035e800">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tfsRefNo}!=null?$F{tfsRefNo}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="73" width="139" height="11" uuid="5e0b6c24-e179-48d0-82ac-e80f36d92291"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Counter Party Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="73" width="150" height="11" uuid="20ba094a-5b6c-4e6a-84de-a3549cc53040">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cpName}!=null?$F{cpName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="84" width="139" height="11" uuid="c35e9765-103d-4d2b-869f-d9724db1fcfc"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[City Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="84" width="150" height="11" uuid="b3ae5bc7-4cdd-4f1b-9072-1e32cbdb9224">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cityName}!=null?$F{cityName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="149" y="95" width="150" height="11" uuid="8f4fcd78-4bfa-41af-a157-33a2438808b0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dcrName}!=null?$F{dcrName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="95" width="139" height="11" uuid="fed5ea48-43c3-4db9-af6f-ad2028162a28"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Direct Country Risk (DCR):]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="106" width="150" height="11" uuid="149794d8-14f2-40f7-a933-2f95e0e3f40a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{icrName}!=null?$F{icrName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="106" width="139" height="11" uuid="776be489-5d5d-4910-ab40-a3a1dde0a468"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Indirect Country Risk (ICR):]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="117" width="150" height="11" uuid="d6205dfb-2a3a-44ae-9b4e-32ecde41a797">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prodName}!=null?$F{prodName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="117" width="139" height="11" uuid="2941fa78-a341-4431-b384-7e33e3e22f3e"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Product Name:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement positionType="Float" x="149" y="128" width="150" height="11" uuid="01182271-d978-429c-8471-2f0b8cd22ff3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{origStDate}!=null?$F{origStDate}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="128" width="139" height="11" uuid="5df5fc75-9e06-4af8-a6b0-3c624ba312a0"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Original Exposure Date:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement positionType="Float" x="149" y="139" width="150" height="11" uuid="4274d626-c9e7-4da3-b3b1-e63cf1688879">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{valueDate}!=null?$F{valueDate}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="139" width="139" height="11" uuid="7e8f48a9-2233-4c47-be8c-00dd03e7f740"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Value Date:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement positionType="Float" x="149" y="150" width="150" height="11" uuid="665408d3-292a-4a3e-9aad-9e0d64159953">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lastShipDate}!=null?$F{lastShipDate}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="150" width="139" height="11" uuid="3bdf8eee-7c08-471c-a83f-e4e356d83a53"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Latest Shipment Date:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="161" width="60" height="11" uuid="5da77550-4acb-44d3-898e-108111c14adb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{docDays}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="161" width="139" height="11" uuid="b9c79f97-6360-42ce-b69d-b457718538a5"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Documentation Days:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="172" width="60" height="11" uuid="f9406b0a-bf74-42e9-aa75-3e37ae512c17">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dealTenor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="172" width="139" height="11" uuid="973b8960-6481-4f59-8fe5-3aceda4b97f1"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Deal Tenor:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="183" width="150" height="11" uuid="f45680a4-0795-4263-bdf4-bbf9e9c8cf39">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{gdsName}!=null?$F{gdsName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="183" width="139" height="11" uuid="4088d0dd-778f-42af-a27a-abbd47a3963b"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Goods / Commodity Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="194" width="150" height="11" uuid="a0e645e0-6592-4e18-a265-3e40be8f4b26">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{applName}!=null?$F{applName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="194" width="139" height="11" uuid="f02659c7-a062-4a28-9175-870a3e4e6788"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Applicant Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="149" y="205" width="150" height="11" uuid="1101477d-c8b0-4d10-912f-751704fa8a08">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{beneName}!=null?$F{beneName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="205" width="139" height="11" uuid="ca6452c9-d9d8-4179-8669-48f81c9af5e1"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Beneficiary Name:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="216" width="105" height="11" uuid="a65b57c4-dec9-4e40-951b-db2987c49311">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Maximum Trans. Amount:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="449" y="150" width="60" height="11" uuid="57b7f727-e211-4324-a76e-6d1d519c19bc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{deffPyDays}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="40" width="139" height="11" uuid="d46d2acc-619f-4607-b836-4b7eee9a5632"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bid or Credit:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="62" width="139" height="11" uuid="4ddfd49a-b6f9-4988-b27a-d691b97666a7"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Referrer Required:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="161" width="139" height="11" uuid="fb55f7f5-93b4-40ae-aebc-ed6942d4bbce"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Maturity Date:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="449" y="106" width="150" height="11" uuid="08e4e6b8-52c7-4ed9-b3ea-34a527d84be2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{icrIg}!=null?$F{icrIg}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00#;(#,##0.00#)" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="415" y="216" width="135" height="11" uuid="d05b046b-1eff-4df8-b9a2-55a33e31839a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box rightPadding="9"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{maxTrxAmountCv}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="449" y="73" width="150" height="11" uuid="d875589c-e200-4229-a09e-2a2ffdaff396">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{othRefNo}!=null?$F{othRefNo}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="95" width="139" height="11" uuid="0813998d-11d8-4960-af11-b7a2547627fb"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Risk Rating (IG) for DCR:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="73" width="139" height="11" uuid="2fff3ebf-5aa4-4810-9881-446797cfb844"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Other Ext. Ref. No.:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="139" width="139" height="11" uuid="0cd2f306-9cb0-47a9-84f2-e11ec4666f30"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LC Expiry Date:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="449" y="84" width="150" height="11" uuid="dbdd616a-b897-4ecc-a77b-a237295a85db">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cbIg}!=null?$F{cbIg}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="84" width="139" height="11" uuid="7405eafe-a6aa-46ac-b006-3c4a53138226"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Risk Rating (IG) for Counter Party:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="216" width="105" height="11" uuid="d9b66180-43bb-426a-a07e-8ed98a29733e"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Countervalue:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="128" width="139" height="11" uuid="d9a613c1-d4bf-4517-8a41-359077e49264"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Exposure Date:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="449" y="95" width="150" height="11" uuid="54cb8667-6fa2-49e5-b6db-e4fa0fe1d0b6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dcrIg}!=null?$F{dcrIg}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="106" width="139" height="11" uuid="6143559b-ff5d-4652-b8e0-eeccf39a7ed4"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Risk Rating (IG) for ICR:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="117" width="139" height="11" uuid="54611ae1-1383-4bd6-840d-b697a91b3cde"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LGD:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="150" width="139" height="11" uuid="2e89cee4-f167-4b61-bff2-0e2eb4b943c3"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tenor Period:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement positionType="Float" x="449" y="161" width="150" height="11" uuid="f8c4b617-cb31-436a-80ee-72706a1ac413">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{matDate}!=null?$F{matDate}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="449" y="117" width="150" height="11" uuid="b4332a53-2e65-456a-86e2-fa17c6872ea5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lgdName}!=null?$F{lgdName}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="29" width="139" height="11" uuid="84ec6287-c5dc-4c2b-87af-0bd95af15b3e"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Deal Status:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement positionType="Float" x="449" y="139" width="150" height="11" uuid="68507063-a797-4def-8305-044593e2293b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{expDate}!=null?$F{expDate}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="449" y="29" width="150" height="11" uuid="c1893d14-32f1-4859-bf20-4d848610ca5f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{statusDescr}!=null?$F{statusDescr}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="449" y="62" width="150" height="11" uuid="15231fe6-8668-499b-aac6-9f0e0a07e225">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{refrReq}!=null?$F{refrReq}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="449" y="40" width="150" height="11" uuid="e0c83d1e-3693-46ac-b255-5e49bc65d96a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bidCredit}!=null?$F{bidCredit}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement positionType="Float" x="449" y="128" width="150" height="11" uuid="f6b7a654-76df-4724-bcca-8e1bd5bb242b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{stDate}!=null?$F{stDate}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00#;(#,##0.00#)" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="115" y="249" width="134" height="11" uuid="8cb51f59-2742-4b41-9393-dc57ad206af0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box rightPadding="7"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anulizeFeeBpa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="249" y="238" width="50" height="11" uuid="295542e9-155b-4627-ac1e-ce44f76aa2f9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["[" + String.valueOf($F{ccyName}) +"]"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="238" width="105" height="11" uuid="a0f05e33-d1b5-496b-8164-3209e037ad6d"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Countervalue:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="549" y="238" width="50" height="11" uuid="737d4187-3d2d-4ff3-aa8e-66c81ce4f9a2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["[" + String.valueOf($F{sysCcyName}) +"]"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00#;(#,##0.00#)" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="115" y="238" width="134" height="11" uuid="88ab2673-ef30-4ee1-b23a-8d805a9b3ec9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box rightPadding="7"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{feeAmt}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="238" width="105" height="11" uuid="aedc55fe-ea9b-4e14-87e9-00d877e3791a"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fee Amount:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="310" y="260" width="105" height="11" uuid="9faf93b7-aea8-4116-a034-5d48672425ae"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Countervalue:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="260" width="105" height="11" uuid="fb1d39a9-b762-4412-b6d1-6ef9bb69b19e"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Annualized Fee Amount:]]></text>
+			</staticText>
+			<textField pattern="#,##0.00#;(#,##0.00#)" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="415" y="260" width="134" height="11" uuid="b52c5445-c1f4-4c5e-8708-19077472501c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box rightPadding="7"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anulizeFeeCntrval}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00#;(#,##0.00#)" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="415" y="238" width="134" height="11" uuid="6e652152-95fd-4002-9124-66de5cfccd84">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box rightPadding="7"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{feeAmtCntrval}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="549" y="260" width="50" height="11" uuid="5e1b0ac3-09ce-46ce-87fc-186721ac381f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["[" + String.valueOf($F{sysCcyName}) +"]"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="249" y="249" width="50" height="11" uuid="469d9c5f-07e7-4a14-befc-1e3a6ecb5266">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["[" + String.valueOf($F{ccyName}) +"]"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00#;(#,##0.00#)" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="115" y="260" width="134" height="11" uuid="83169440-8cd7-4caf-bac0-bc12ef5f825b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box rightPadding="7"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{anulizeFee}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="249" y="260" width="50" height="11" uuid="ab22f2f5-b3ea-4f97-b986-83915adf2dd7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["[" + String.valueOf($F{ccyName}) +"]"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="249" width="105" height="11" uuid="b5d6339c-d438-48b7-9911-29a67147d7b1"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Annualized Fee Bppa:]]></text>
+			</staticText>
+			<frame>
+				<reportElement positionType="Float" x="9" y="282" width="589" height="108" uuid="8dc7c925-740d-4e09-92ac-81570b8ac766"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<staticText>
+					<reportElement x="12" y="20" width="122" height="15" uuid="c9a388f1-3418-40bf-9990-64a83f761432">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[OTHER INFO. / LC DETAILS:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="12" y="39" width="112" height="11" uuid="07da43a2-b3ad-4243-80dc-d7d62902203e">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Shipment From Country:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="12" y="62" width="112" height="11" uuid="8ecca1a2-ac59-4a12-8355-2e3f0a93c4b8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Shipment Via Country:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="12" y="86" width="112" height="11" uuid="aae9d580-179a-470f-95a4-d3242a94ba38">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Shipment Detail Comments:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="306" y="39" width="112" height="11" uuid="6c177f5f-f643-4f1c-92cb-f115286bda04">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Shipment To Country:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="306" y="62" width="112" height="19" uuid="9b2d45f7-427b-40a6-b9c6-2dd9f685cb06"/>
+					<textElement>
+						<font size="7" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Shipment Final Destination
+Country:]]></text>
+				</staticText>
+				<textField pattern="#,##0.00#;(#,##0.00#)">
+					<reportElement positionType="Float" x="131" y="39" width="125" height="11" uuid="0871f670-7379-4d47-b44f-718cd31c8ae3"/>
+					<box rightPadding="7"/>
+					<textElement textAlignment="Left">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{shipFromCtryName}!=null?$F{shipFromCtryName}:"N/A"]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00#;(#,##0.00#)">
+					<reportElement positionType="Float" x="426" y="64" width="125" height="11" uuid="c0da953e-69f8-4ce3-946a-28d37e2f2a4e"/>
+					<box rightPadding="7"/>
+					<textElement textAlignment="Left">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{shipFinlDestCtryName}!=null?$F{shipFinlDestCtryName}:"N/A"]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00#;(#,##0.00#)">
+					<reportElement positionType="Float" x="425" y="39" width="125" height="11" uuid="80b28131-1071-4317-a5c4-36308f2fded4"/>
+					<box rightPadding="7"/>
+					<textElement textAlignment="Left">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{shipToCtryName}!=null?$F{shipToCtryName}:"N/A"]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00#;(#,##0.00#)">
+					<reportElement positionType="Float" x="133" y="63" width="125" height="11" uuid="244a16fe-6f16-43af-aebf-8daf825be473"/>
+					<box rightPadding="7"/>
+					<textElement textAlignment="Left">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{shipViaCtryName}!=null?$F{shipViaCtryName}:"N/A"]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" pattern="#,##0.00#;(#,##0.00#)">
+					<reportElement positionType="Float" x="132" y="87" width="418" height="11" uuid="686dbd00-c6db-461d-8b85-df6eba91a632"/>
+					<box rightPadding="7"/>
+					<textElement textAlignment="Left">
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{shipComments}!=null?$F{shipComments}:"N/A"]]></textFieldExpression>
+				</textField>
+			</frame>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="141" y="400" width="410" height="11" uuid="022df477-7717-43f9-80ba-ae716fca2db2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bookingBranchComments}!=null?$F{bookingBranchComments}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="9" y="400" width="132" height="11" uuid="efcad420-72a1-431c-9abb-346a1b207956"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Booking Branch Comments:]]></text>
+			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="229" width="612" height="4" uuid="971780a0-5d31-4080-b7c0-c67f3dadf23f">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dtoDAAExposuresAll})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{subreportParameter}]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" x="250" y="216" width="50" height="11" uuid="c5de0067-5ebb-44e9-93fb-d926a87ba2bb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["[" + String.valueOf($F{ccyName}) +"]"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="550" y="216" width="50" height="11" uuid="87ba9ef6-48ef-435b-bb4d-5d848b4738bf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["[" + String.valueOf($F{sysCcyName}) +"]"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00#;(#,##0.00#)" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="115" y="216" width="135" height="11" uuid="97fadd16-0a57-4302-9417-d29bf5233bfc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box rightPadding="9"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{maxTrxAmount}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement style="Table_TD" positionType="Float" x="-2" y="274" width="612" height="4" uuid="348470cd-494a-431d-818e-c13c37d14453">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{transCollateralList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{subreportParameterCltr}]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" x="9" y="456" width="132" height="11" uuid="8f4618b3-c766-457d-a9a9-b0672632e26d"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Approver 2:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="141" y="414" width="410" height="11" uuid="9785b7c2-94ea-4b3e-8aa3-05342d0ff038">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{firstApprUsername}!=null?$F{firstApprUsername}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="9" y="428" width="132" height="11" uuid="f3696951-2b46-43ff-a92b-19bd5ffcd235"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date of Approval:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="141" y="470" width="410" height="11" uuid="7cc85ef9-a5fc-443f-8427-5e8343dbad83">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{secndApprDate}!=null?$F{secndApprDate}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="9" y="484" width="132" height="11" uuid="dca158fb-ea21-4b7a-b9ce-48d1a0281ffa"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comments at Approval 2:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="9" y="470" width="132" height="11" uuid="de6a9ebd-6f39-46ae-9bd1-f9f0a6f27937"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date of Approval:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="9" y="414" width="132" height="11" uuid="070a6de3-900b-4dfa-ab29-4f5ac6b51ac1"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Approver 1:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="141" y="484" width="410" height="11" uuid="c6f5e1c6-5db4-438d-a595-5e4eafb1a8cb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{secndApprComments}!=null?$F{secndApprComments}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="141" y="442" width="410" height="11" uuid="8fcbcb61-17aa-4633-b0dc-07af99a08783">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{firstApprComments}!=null?$F{firstApprComments}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="141" y="456" width="410" height="11" uuid="62f1c880-d6ad-4da6-a700-524e37140880">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{secndApprUsername}!=null?$F{secndApprUsername}:"N/A"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="9" y="442" width="132" height="11" uuid="ce553b1b-f9a3-4341-8265-69a2c8ca76cc"/>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comments at Approval 1:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="141" y="428" width="410" height="11" uuid="afbb52c5-2917-4dd7-ac22-294ee951150d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{firstApprDate}!=null?$F{firstApprDate}:"N/A"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="209" y="172" width="90" height="11" uuid="a5b45ff2-7c94-49a9-920b-8d506c13125e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Day(s)"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="508" y="150" width="90" height="11" uuid="4ec45e78-d030-4017-a71e-a601b37a3344">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Day(s)"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="209" y="161" width="90" height="11" uuid="53e64fae-40fa-43e0-b0f5-5759483497e4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Day(s)"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="505" width="612" height="4" uuid="1f1bc50a-dffb-4813-9179-7e025568c9f6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{commentGridDto})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{subreportParameterComments}]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="519" width="612" height="4" uuid="1f1bc50a-dffb-4813-9179-7e025568c9f6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{distributionGridDto})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{subreportParameterDistribution}]]></subreportExpression>
+			</subreport>
+			<line>
+				<reportElement style="Table_TH" positionType="Float" mode="Transparent" x="0" y="411" width="597" height="1" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="976ee4fc-08c7-489a-a489-cc2ac1316c32">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement style="Table_TH" positionType="Float" mode="Transparent" x="0" y="425" width="597" height="1" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="a8b39b15-86a5-4e23-b403-26b2e51b9148"/>
+			</line>
+			<line>
+				<reportElement style="Table_TH" positionType="Float" mode="Transparent" x="0" y="439" width="597" height="1" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="56877b4a-9626-4faf-9458-c1a6ff9a4191"/>
+			</line>
+			<line>
+				<reportElement style="Table_TH" positionType="Float" mode="Transparent" x="0" y="453" width="597" height="1" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="e92a26a2-5718-41d2-b2e4-4de6a086313b"/>
+			</line>
+			<line>
+				<reportElement style="Table_TH" positionType="Float" mode="Transparent" x="0" y="481" width="597" height="1" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="8b727210-6897-42d9-849e-257683a9c23b"/>
+			</line>
+			<line>
+				<reportElement style="Table_TH" positionType="Float" mode="Transparent" x="0" y="495" width="597" height="1" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="099a580d-56ac-49e4-b75f-59e5e0d5ecd6"/>
+			</line>
+			<line>
+				<reportElement style="Table_TH" positionType="Float" mode="Transparent" x="0" y="467" width="597" height="1" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="041e0b0e-09af-4515-9fc9-44498d5988fa"/>
+			</line>
+		</band>
+	</detail>
+</jasperReport>

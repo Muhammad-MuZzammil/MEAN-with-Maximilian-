@@ -1,0 +1,241 @@
+<div class="container-fluid"><!-- Container's div-->
+
+  <div class="row">
+ 
+          <div id='divActionNav' class="col-xs-12 col-sm-6 col-md-12">
+           
+                  <div class='d-flex flex-row-reverse'>
+                    <input type="button" class='Button' value="Modify"  />
+                    <input type="button" class='Button' value="Back"  />
+                     <!-- <dx-select-box
+                     id="ActionSelection"
+                     #ActionSelection
+                     [dataSource]="gActionDS"
+                     [(value)]="id"
+                     displayExpr="val"
+                     valueExpr="id"
+                     placeholder="Actions..."
+                     [showClearButton]="false"
+                     (onItemClick)="onSubmit($event)"
+                    
+                     width="120px" >
+                    </dx-select-box> -->
+  
+                  </div>
+             
+             
+              <!-- [disabled]="!detailForm.form.valid" -->
+          </div>
+    
+  
+   
+                
+                    <!-- Container's Row-2 div-->
+              
+                    <div class="container-fluid" style="height: 64vh; overflow-y: auto; overflow-x: hidden;">
+            <!-- <form [formGroup]="gListDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm"> 
+
+          <div class="row">                      
+                    <div class="col-xs-12 col-sm-6 col-md-2">{{corrLocalize('accountNumber')}}</div>
+                    <div class="col-xs-12 col-sm-6 col-md-4">
+                                          <input id="txtucrCode"
+                                          class="form-control"
+                                          formControlName="accountNo"
+                                        /> 
+                    </div>
+          </div>
+  </form> -->
+  
+  <div class="row">                      
+    <div class="col-xs-12 col-sm-6 col-md-2" style="margin-left: 50px; margin-top: 30px">Query</div>
+    <div class="col-xs-12 col-sm-6 col-md-6">
+                          <input id="txtucrCode" style="margin-left: -120px; height: 100px"
+                          class="form-control"
+                        
+                        /> 
+    </div>
+</div>
+
+  <dx-data-grid #dxDataList
+  [dataSource]="dataset"    
+  
+  [twoWayBindingEnabled]="false"
+  [rowAlternationEnabled]="true"
+  [showColumnLines]="true"
+  [showRowLines]="true"
+  [showBorders]="true"
+  [columnHidingEnabled]="true"
+  [remoteOperations]="false"
+  [allowColumnReordering]="true"
+  [allowColumnResizing]="true"
+  (onToolbarPreparing)="ConditionalObjectonToolbarPreparing($event)"
+  
+
+  
+  
+  
+  >
+  <!-- (onRowPrepared)="onRowPrepared($event)" -->
+  
+  <dxo-filter-row 
+        [visible]="false" 
+        [applyFilter]="'auto'">
+  </dxo-filter-row>
+  <dxo-header-filter 
+        [visible]="false">
+  </dxo-header-filter>
+  
+  <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+  <dxo-pager
+      [showPageSizeSelector]="false"
+      [allowedPageSizes]="gGridPageOptions"
+      [showInfo]="true">
+  </dxo-pager>
+  <!-- <dxo-search-panel
+      [visible]="true"
+      [highlightCaseSensitive]="true"
+  ></dxo-search-panel> -->
+  <dxo-group-panel 
+      [visible]="false"
+  ></dxo-group-panel>
+  <dxo-grouping
+      [autoExpandAll]="true"
+  ></dxo-grouping>
+  <dxo-selection mode="single"></dxo-selection>
+  
+  <!-- <dxo-editing
+        mode="batch"
+        
+        [allowUpdating]="true"
+        >
+    </dxo-editing>  -->
+
+
+   <dxi-column 
+  [allowEditing]="false" 
+  [allowSorting]="false" 
+  cellTemplate="selectCellTemplate"
+  
+  width="50px"></dxi-column> 
+
+  
+  
+  <div *dxTemplate="let data of 'selectHeaderCellTemplate'">
+      <a class="dx-link"  (click)="deleteAll($event, data.component)">{{corrLocalize('deleteAll')}}</a>
+    </div>
+    <div *dxTemplate="let data of 'selectCellTemplate'">
+      <dx-button  text=""
+      icon="remove"
+      (click)="delete()">
+      </dx-button>
+    </div> 
+   
+  
+    
+  
+  <dxi-column dataField="GroupingColumn" caption="GroupingColumn" [groupIndex]="0" dataType="string" [visible]="false" groupCellTemplate="codeDataTemplate">
+  </dxi-column>
+
+  <!-- <div *dxTemplate="let cell of 'codeDataTemplate'" >
+    <div> isExlusive </div>
+    <div>{{cell.summaryItems[1].value}}</div> -->
+    
+
+        <!-- <div> isExlusive </div>
+        <div>
+            <dx-check-box id="isExlusive" [(value)]="hellOisExlusive"
+            (onValueChanged)="isExlusive($event)" >
+                
+            </dx-check-box> -->
+       
+     
+  <!-- </div> -->
+
+  <dxi-column  [allowEditing]="false"  dataField="FirstFieldName" caption="FirstFieldName" dataType="string" >
+  </dxi-column>
+  <dxi-column dataField="SecondFieldName" caption="SecondFieldName" dataType="string" >
+  </dxi-column>
+  <!-- <dxi-column dataField="isExlusive"  type="checkbox"  cellTemplate="cutomcellTemplate"   caption="isExlusive"  ></dxi-column> -->
+  <dxi-column dataField="isExlusive"   [groupIndex]="1" groupCellTemplate="codeDataTemplate2"   caption="isExlusive" [visible]="false" ></dxi-column>
+  <div *dxTemplate="let cell of 'codeDataTemplate2'" >
+    <div class="row">
+   <div class="col-xs-12 col-sm-6 col-md-1"></div>
+    <div class="col-xs-12 col-sm-6 col-md-2" style="margin-left: -40px">is Exclusive</div>
+    <div class="col-xs-12 col-sm-6 col-md-9" style="margin-left: -60px">
+    <dx-check-box id="isExlusive" [(value)]="cell.value"
+     >
+    </dx-check-box>
+  </div>
+  </div>
+  </div>
+  <!-- <div *dxTemplate="let row of 'cutomcellTemplate'" >
+    </div>
+    <dxo-summary>
+      <dxi-group-item
+          column="isExlusive"
+          summaryType="sum"
+          [customizeText]="customizeTextFun"
+          [showInGroupFooter]="false"
+          [alignByColumn]="true"
+        
+         
+        
+          >
+      </dxi-group-item>
+    </dxo-summary> -->
+
+    <div *dxTemplate="let cell of 'codeDataTemplate'" >
+        <div class="col-xs-12 col-sm-6 col-md-1" style="">OR</div>
+        
+        <!-- <dx-button  text=""
+        icon="remove"
+        (click)="kkk(cell)">
+        </dx-button>
+     <label>{{cell}}</label> -->
+      <!-- <div>{{cell.summaryItems[2].value}}</div> --> 
+    </div>
+
+    
+      <!-- <div>{{cell.text}}</div> -->
+      <!-- <div>afreeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeen</div>
+      <input type="checkbox" checked/> -->
+        <!-- <dx-check-box id="isExlusive" [(value)]="cell.text"
+        (onValueChanged)="isExlusive($event)" >
+        </dx-check-box> -->
+        <!-- <dx-button  text=""
+        icon="remove"
+        (click)="kkk(cell)">
+        </dx-button>
+     <label>{{cell}}</label> -->
+      <!-- <div>{{cell.summaryItems[2].value}}</div> -->
+    
+
+    <!-- <div *dxTemplate="let cell of 'codeDataTemplateaff'" >
+        <dx-check-box id="isExlusive" [(value)]="cell.text"
+        (onValueChanged)="isExlusive($event)" >
+            
+        </dx-check-box>
+      </div> -->
+
+  <dxo-scrolling
+      mode="standard"> <!-- or "virtual" | "infinite" -->
+  </dxo-scrolling>
+      
+  </dx-data-grid>
+  
+  <div class="row"></div>
+                        </div>
+  
+        
+        </div>              
+  
+         </div>   
+        
+  
+         <div>
+              <ng-template corrLookupHost></ng-template>
+          </div>          
+  
+  
+  
+  
