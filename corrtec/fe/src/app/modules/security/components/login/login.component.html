@@ -1,0 +1,72 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<div class='container-fluid'>
+  <div class="row justify-content-between">
+      <div class="col-md-12">
+        <corr-header [isShowIcons] = 'false'></corr-header>
+      </div>
+</div>
+
+<div class='container-fluid'>
+
+      <div class="row avbg">
+      <!-- <div class="col-md-12"></div> -->
+      <div class="col-md-2"></div>
+      <div class="col-md-8" style="margin-top: 4em">
+            <div class="row">
+                <div class="col-md-3"></div>
+                <div class="col-md-6">
+                    <h2>{{corrLocaleService.corrLocalize('login')}}</h2>
+                    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                        <div class="form-group">
+                          <label for="username">{{corrLocaleService.corrLocalize('userName')}}</label>
+                          <input
+                              type="text"
+                              formControlName="username"
+                              class="form-control"
+                              [ngClass]="{'is-invalid': submitted && f.username.errors }"
+                              oninput="this.value = this.value.toUpperCase()"
+                            />
+                          <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
+                            <div *ngIf="f.username.errors.required">{{corrLocaleService.corrLocalize('usernameIsRequired')}}</div>
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <label for="password">{{corrLocaleService.corrLocalize('password')}}</label>
+                          <input
+                              type="password"
+                              formControlName="password"
+                              class="form-control"
+                              [ngClass]="{'is-invalid': submitted && f.password.errors }"
+                            />
+                          <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+                              <div *ngIf="f.password.errors.required">{{corrLocaleService.corrLocalize('passwordIsRequired')}}</div>
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <button [disabled]="loading" class="button">{{corrLocaleService.corrLocalize('login')}}</button>
+                        </div>
+                    </form>
+                  </div>
+                  <div class="col-md-3"></div>
+                </div>
+                <div class="row">
+                  <div class="col-md-1"></div>
+
+                      <div class="col-md-10">
+                        <div class="divLoginHeaderLeft">{{corrLocaleService.corrLocalize('Warning')}} :</div>
+                        <div  class="divLoginWarningText" style="margin-top: 8px !important">{{corrLocaleService.corrLocalize('loginDisclaimer')}}</div>
+                        <div class="divLoginWarningText" style="margin-top: 8px !important">{{corrLocaleService.corrLocalize('loginDisclaimer1')}}</div>
+                        <div class="divLoginWarningText"  style="margin-top: 8px !important">{{corrLocaleService.corrLocalize('loginDisclaimer2')}}</div>
+                        <br><br>
+                        <br>
+                        <div class="divLoginHeaderCenter">{{corrLocaleService.corrLocalize('copyRightWarning')}}</div>
+                      </div>
+
+                      <div class="col-md-2"></div>
+                </div>
+        </div>
+      </div>
+        <div class="col-md-2"></div>
+  </div>
+</div>
+

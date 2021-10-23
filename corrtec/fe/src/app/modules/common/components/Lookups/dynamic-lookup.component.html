@@ -1,0 +1,51 @@
+<dx-popup
+        [width]="660"
+        [height]="540"
+        [showTitle]="true"
+        [title]='lookupTitle'
+        [dragEnabled]="false"
+        [closeOnOutsideClick]="true"
+        (onHiding)="closePopup($event)"
+        [(visible)]="dynamicLookupVisible">
+        <div *dxTemplate="let data of 'content'">
+            <div>
+                    <dx-data-grid id="gridContainer"
+                    #grid
+                        [dataSource]="gLookupDS"
+                        [remoteOperations]="false"
+                        [allowColumnReordering]="true"
+                        [rowAlternationEnabled]="true"
+                        (onContentReady)="contentReady($event)"
+                        (onCellClick)="selectRecord($event)">
+                
+                        <dxo-paging [pageSize]="2"></dxo-paging>
+                        <dxo-pager
+                            [showPageSizeSelector]="true"
+                            [allowedPageSizes]="[2, 5, 10, 100]"
+                            [showInfo]="true">
+                        </dxo-pager>
+                        <dxo-search-panel
+                            [visible]="true"
+                            [highlightCaseSensitive]="true"
+                        ></dxo-search-panel>
+                        <dxo-group-panel
+                            [visible]="true"
+                        ></dxo-group-panel>
+                        <dxo-grouping
+                            [autoExpandAll]="false"
+                        ></dxo-grouping>
+                        <dxo-selection mode="single"></dxo-selection>
+                        <dxi-column dataField="code" caption="Code" dataType="string" cellTemplate="codeDataTemplate">
+                        </dxi-column>
+                        <div *dxTemplate="let cell of 'codeDataTemplate'" >
+                            <div style="color:blue">
+                                {{cell.text}}</div>
+                        </div>
+                
+                        <dxi-column dataField="name" dataType="string"></dxi-column>
+                        <dxi-column dataField="statusDescr" dataType="string"></dxi-column>
+                        
+                    </dx-data-grid>
+            </div>
+        </div>
+    </dx-popup>

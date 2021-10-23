@@ -1,0 +1,211 @@
+<div class="container-fluid">
+
+  <div class="row">
+
+      <div class="container-fluid" style="height: 64vh; overflow-y: auto; overflow-x: hidden;">
+
+
+          <div class="row">
+              <div class="col-sm-12  ct-with-icon"
+                  style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                  <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+                  <span
+                      class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+              </div>
+          </div>
+
+          <form [formGroup]="gListDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+              <div class="row">
+
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('collateralCode')}} *</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ">
+                   <input type="text" readonly class="form-control-plaintext" formControlName="cltrlCode" >
+                  </div>
+                              
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('name')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input id="txtucrName" readonly formControlName="cltrlName"
+                        class="form-control-plaintext" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('collateralInformation')}}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3">
+                      <input type="text"formControlName="cltrlInformation" class="form-control" />
+
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-6"></div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('amountCollateralized')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+
+                      <input #cltrlAmount corrCurrencyDirective precision="2" [inputValue]="cltrlAmount.value"
+                          (change)="counterValueCalc($event.target.attributes['formcontrolname'].nodeValue)"
+                          type="text"formControlName="cltrlAmount" class="form-control-right"
+                          [ngClass]="{ 'is-invalid': submitted && l.cltrlAmount.errors }" step="0.0001" min="0" />
+                  </div>
+
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                      <div>[{{ccyName}}]</div>
+                  </div>
+                  <div *ngIf="submitted && l.cltrlAmount.errors" class="invalid-feedback">
+                      <div *ngIf="l.cltrlAmount.errors?.required">{{corrLocalize('required')}}</div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cntrValue')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                      <input #cltrlAmountCv corrCurrencyDirective precision="2" [inputValue]="cltrlAmountCv.value"
+                          type="text"formControlName="cltrlAmountCv" class="form-control-plaintext-right"
+                          readOnly="'readOnly'" step="0.0001" min="0" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                      <div>[{{sysBaseCurrency}}]</div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('applicablePercent')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                      <input (change)="Calculate()" (input)="limit()" type="number"formControlName="cltrlPcnt"
+                          class="form-control-right" step="1" minlength="0" maxlength="3" min="0" max="100"
+                          [readOnly]="!IsEffective" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-1">
+                      <div class="ct-Div-Label"> % </div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      {{corrLocalize('reduceCollateralFromTransAmount')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                      <input (change)="isEffective()" type="checkbox" id="chkColReduceFromTransAmount"
+                         formControlName="isEffective" (onValueChanged)="updateColReduceFromTransAmount($event);" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('applicableAmount')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                      <input #effCltrlAmount corrCurrencyDirective precision="2" [inputValue]="effCltrlAmount.value"
+                          (change)="cltrlCountervalueCal($event.target.attributes['formcontrolname'].nodeValue)"
+                          type="text"formControlName="effCltrlAmount" class="form-control-right" id='effCltrlAmount'
+                          [readOnly]="!IsEffective" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                      <div>[{{ccyName}}]</div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cntrValue')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                      <input #effCltrlAmountCv corrCurrencyDirective precision="2"
+                          [inputValue]="effCltrlAmountCv.value" type="text"formControlName="effCltrlAmountCv"
+                          class="form-control-plaintext-right" readOnly="'readOnly'" step="0.0001" min="0" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                      <div>[{{sysBaseCurrency}}]</div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('effectiveCollateralAmount')}}
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                      <input #effCltrlAmount2
+                          (change)="cltrlCountervalueCal($event.target.attributes['formcontrolname'].nodeValue)"
+                          corrCurrencyDirective precision="2" [inputValue]="effCltrlAmount2.value" type="text"
+                         formControlName="effCltrlAmount" class="form-control-plaintext-right" id='effCltrlAmount'
+                          readonlyc step="0.0001" min="0" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                      <div>[{{ccyName}}]</div>
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('cntrValue')}}</div>
+                  <div class="col-xs-12 col-sm-6 col-md-2">
+                      <input #effCltrlAmountCv2 corrCurrencyDirective precision="2"
+                          [inputValue]="effCltrlAmountCv2.value" type="text"formControlName="effCltrlAmountCv"
+                          class="form-control-plaintext-right" readOnly="'readOnly'" step="0.0001" min="0" />
+                  </div>
+                  <div class="col-xs-12 col-sm-6 col-md-1 ct-Div-Label">
+                      <div>[{{sysBaseCurrency}}]</div>
+                  </div>
+
+              </div>
+          </form>
+
+          <!-- gridwork -->
+
+          <div class="row">
+              <div class="col-md-12 ct-with-icon"
+                  style="background-color: rgb(231,231,231); padding: 5px; margin: 5px">
+                  <span style="font-weight: bold">{{corrLocalize('collateralDetail')}}</span>
+              </div>
+          </div>
+
+          <dx-data-grid corrCurrencyDirective precision="2" [inputValue]="this.gridListDS" [name]="directiveValues"
+              #dxDataList [dataSource]="gridListDS" [twoWayBindingEnabled]="false" [rowAlternationEnabled]="true"
+              [showColumnLines]="true" [showRowLines]="true" [showBorders]="true" [columnHidingEnabled]="true"
+              [remoteOperations]="false" [allowColumnReordering]="true" [allowColumnResizing]="true"
+              (onCellClick)="loadData($event)">
+
+              <dxo-filter-row [visible]="false" [applyFilter]="'auto'">
+              </dxo-filter-row>
+              <dxo-header-filter [visible]="false">
+              </dxo-header-filter>
+
+              <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+              <dxo-pager [showPageSizeSelector]="false" [allowedPageSizes]="gGridPageOptions" [showInfo]="true">
+              </dxo-pager>
+              <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel>
+              <dxo-group-panel [visible]="false"></dxo-group-panel>
+              <dxo-grouping [autoExpandAll]="false"></dxo-grouping>
+              <dxo-selection mode="single"></dxo-selection>
+
+
+
+
+
+              <dxi-column dataField="cltrlName" caption="{{corrLocalize('name')}}" dataType="string"
+                  cellTemplate="codeDataTemplate">
+              </dxi-column>
+              <div *dxTemplate="let cell of 'codeDataTemplate'">
+                  <div style="color:blue; cursor:pointer;">
+                      {{cell.text}}</div>
+              </div>
+
+              <dxi-column dataField="cltrlAmount" alignment="right" caption="{{corrLocalize('amountCollateralized')}}"
+                  dataType="string">
+              </dxi-column>
+              <!-- cellTemplate="codeDataTemplate2" -->
+              <!-- <div *dxTemplate="let cell of 'codeDataTemplate2'">
+                  <div>
+                      {{limitCapdisplayValue(cell.text)}}</div>
+              </div> -->
+
+              <dxi-column dataField="cltrlAmountCv" alignment="right"
+                  caption="{{corrLocalize('cntrValue')}} [{{sysBaseCurrency}}]" dataType="string"> </dxi-column>
+
+              <dxi-column dataField="cltrlPcnt" alignment="right" caption="{{corrLocalize('applicablePercent')}}"
+                  dataType="string">
+              </dxi-column>
+
+              <dxi-column dataField="effCltrlAmount" alignment="right" caption="{{corrLocalize('applicableAmount')}}"
+                  dataType="string">
+              </dxi-column>
+
+              <dxi-column dataField="effCltrlAmountCv" alignment="right"
+                  caption="{{corrLocalize('cntrValue')}} [{{sysBaseCurrency}}]" dataType="string"> </dxi-column>
+
+        
+              <dxi-column width="30px;" dataField="isEffective"
+                  caption="{{corrLocalize('reduceCollateralFromTransAmount')}}" dataType="number"
+                  cellTemplate="checkbox"></dxi-column>
+              <div width="30px;" *dxTemplate="let cell of 'checkbox'">
+                  <div>
+                      <dx-check-box [(value)]="cell.value" [disabled]="true"></dx-check-box>
+                  </div>
+              </div>
+              <dxo-scrolling mode="standard">
+                  <!-- or "virtual" | "infinite" -->
+              </dxo-scrolling>
+
+          </dx-data-grid>
+
+          <div class="row"></div>
+
+          <!-- end grid work -->
+
+
+      </div>
+  </div>
+</div>
+
+
+
+<div  >
+  <ng-template corrLookupHost></ng-template>
+</div>

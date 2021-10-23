@@ -1,0 +1,101 @@
+<div class="container-fluid">
+
+  <!-- Container's Row-1 div-->
+  <!-- <div class="row justify-content-between">
+      
+      <div id='subTab0' name='subTab' class='col-xs-1 col-sm-3  SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+
+      <div id='divActionNav' class="col-xs-10 col-sm-6 ">
+              <div class='d-flex flex-row-reverse'>
+                  <input type="button" class='Button' value="{{corrLocalize('new')}}" (click)="newRecord()" />
+                  <input type="button" class='Button' value="{{corrLocalize('back')}}" (click)="showGrid()" />
+              </div>
+
+      </div>
+
+
+  </div> -->
+   <!-- Container's Row-1 div-->
+
+<dx-data-grid #dxDataList
+    [dataSource]="gListDS"    
+
+    [twoWayBindingEnabled]="false"
+    [rowAlternationEnabled]="true"
+    [showColumnLines]="true"
+    [showRowLines]="true"
+    [showBorders]="true"
+    [columnHidingEnabled]="true"
+    [remoteOperations]="false"
+    [allowColumnReordering]="true"
+    [allowColumnResizing]="true"
+    (onToolbarPreparing)="onToolbarPreparing($event)"
+  
+    >
+    
+    <dxo-filter-row 
+          [visible]="false" 
+          [applyFilter]="'auto'">
+    </dxo-filter-row>
+    <dxo-header-filter 
+          [visible]="false">
+    </dxo-header-filter>
+
+    <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+    <dxo-pager
+        [showPageSizeSelector]="false"
+        [allowedPageSizes]="gGridPageOptions"
+        [showInfo]="true">
+    </dxo-pager>
+    <dxo-search-panel
+        [visible]="true"
+        [highlightCaseSensitive]="true"
+    ></dxo-search-panel>
+    <dxo-group-panel
+        [visible]="false"
+    ></dxo-group-panel>
+    <dxo-grouping
+        [autoExpandAll]="false"
+    ></dxo-grouping>
+    <dxo-selection mode="single"></dxo-selection>
+    
+
+    <!-- <dxi-column 
+    [allowEditing]="false" 
+    [allowSorting]="false" 
+    cellTemplate="selectCellTemplate"
+    
+    width="50px"></dxi-column> -->
+    
+      <!-- <div *dxTemplate="let data of 'selectHeaderCellTemplate'">
+        <a class="dx-link" (click)="dissociateAll($event, data.component)">{{corrLocalize('deleteAll')}}</a>
+      </div>
+      <div *dxTemplate="let data of 'selectCellTemplate'">
+        <dx-button  text=""
+        icon="remove"
+        (click)="dissociate()">
+        </dx-button>
+      </div> -->
+
+    <dxi-column dataField="cbcode" caption= "{{corrLocalize('cbcode')}}" dataType="string" cellTemplate="codeDataTemplate">
+    </dxi-column>
+    <div *dxTemplate="let cell of 'codeDataTemplate'" >
+        <div style="color:blue; cursor:pointer;">
+            {{cell.text}}</div>
+    </div>
+
+    <dxi-column dataField="cbname" caption= "{{corrLocalize('cbname')}}" dataType="string"></dxi-column>
+    
+    <dxo-scrolling
+        mode="standard"> <!-- or "virtual" | "infinite" -->
+    </dxo-scrolling>
+        
+</dx-data-grid>
+
+</div>
+
+
+
+<div  >
+    <ng-template corrLookupHost></ng-template>
+</div>

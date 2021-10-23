@@ -1,0 +1,85 @@
+
+<div class="container-fluid">
+  <!-- Container's Row-1 div-->
+  <!-- <div class="row justify-content-between">
+
+      <div id='subTab0' name='subTab' class='col-xs-1 col-sm-3 SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+      <div id='divActionNav' class="col-xs-10 col-sm-6">
+
+          <div>
+              <div class='d-flex flex-row-reverse'>
+                  <input type="button" class='Button' value="{{corrLocalize('new')}}" (click)="create()" />
+              </div>
+          </div>
+      </div>
+
+
+  </div> -->
+   <!-- Container's Row-1 div-->
+
+  <div  class="row">
+  <dx-data-grid #dxDataGrid
+  class="corrMainDataGrid"
+    [dataSource]="gridDataSource"
+
+    [twoWayBindingEnabled]="false"
+    [rowAlternationEnabled]="true"
+    [showColumnLines]="true"
+    [showRowLines]="true"
+    [showBorders]="true"
+    [columnHidingEnabled]="true"
+    [remoteOperations]="false"
+    [allowColumnReordering]="true"
+    [allowColumnResizing]="true"
+
+    (onContentReady)="contentReady($event)"
+    (onCellClick)="loadDetail($event)"
+    (onRowPrepared)="onRowPrepared($event)"
+    (onToolbarPreparing)="onToolbarPreparing($event)"
+    >
+    <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+      <dxo-load-panel [enabled]="true"></dxo-load-panel>
+    <dxo-filter-row
+          [visible]="false"
+          [applyFilter]="'auto'">
+    </dxo-filter-row>
+    <dxo-header-filter
+          [visible]="false">
+    </dxo-header-filter>
+
+    <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+    <dxo-pager
+        [showPageSizeSelector]="false"
+        [allowedPageSizes]="gGridPageOptions"
+        [showInfo]="true">
+    </dxo-pager>
+    <dxo-search-panel
+        [visible]="true" [(text)]="searchText"
+        [highlightCaseSensitive]="true"
+    ></dxo-search-panel>
+    <!--<dxo-group-panel
+        [visible]="true"
+    ></dxo-group-panel>
+    <dxo-grouping
+        [autoExpandAll]="false"
+    ></dxo-grouping>
+    <dxo-selection mode="single"></dxo-selection>-->
+
+    <dxi-column  sortOrder="asc" dataField="siteCode" [allowReordering]="false" caption= "{{corrLocalize('bookingBranch(Site)Code')}}" dataType="string" cellTemplate="codeDataTemplate">
+    </dxi-column>
+    <div *dxTemplate="let cell of 'codeDataTemplate'" >
+        <div style="color:blue; cursor:pointer;">
+            {{cell.text}}</div>
+    </div>
+
+    <dxi-column dataField="siteName" caption= "{{corrLocalize('bookingBranch(Site)Name')}}"  dataType="string"></dxi-column>
+    <dxi-column dataField="statusDescr"   caption= "{{corrLocalize('status')}}" dataType="string"></dxi-column>
+
+    <dxo-scrolling
+        mode="standard"> <!-- or "virtual" | "infinite" -->
+    </dxo-scrolling>
+
+</dx-data-grid>
+
+</div><!-- Container's Row-2 div-->
+</div>

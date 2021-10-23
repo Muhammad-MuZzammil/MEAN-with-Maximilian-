@@ -1,0 +1,62 @@
+<div class="container-fluid">
+
+  <div class="row justify-content-between">
+     
+      <div id='subTab0' name='subTab' class='col-xs-1 col-sm-3  SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+
+      <div id='divActionNav' class="col-xs-10 col-sm-6 ">
+              <div class='d-flex flex-row-reverse'>
+                  <!-- <input type="button" class='Button' value="{{corrLocalize('update')}}" (click)="updateGroupPrivilege()" />
+                  <input type="button" class='Button' value="{{corrLocalize('back')}}" (click)="showGrid()" /> -->
+
+
+                <dx-button
+                  icon="edit"
+                  (click)="updateGroupPrivilege()"
+                  hint= "{{corrLocalize('update')}}" 
+                 >
+                 </dx-button>
+&nbsp;&nbsp;&nbsp;
+                 <dx-button
+                  icon="arrowleft"
+                  (click)="showGrid()"
+                  hint= "{{corrLocalize('back')}}" 
+                 >
+                 </dx-button>
+
+              </div>
+
+      </div>
+
+
+  </div> 
+<!-- for row gap-->
+  <div class="container-fluid">
+
+    <div class="row">
+    </div>
+
+  </div>
+<!--row gap div end-->
+
+
+    <dx-tree-view style="height: 63vh; "
+          id="selection-treeview"
+          [items]="groupPrivilegeListDS"
+          [virtualModeEnabled]="true"
+          showCheckBoxesMode="normal"
+          (onItemSelectionChanged)="selectionChanged($event)"
+          
+        >
+          <div *dxTemplate="let data of 'item'">
+              {{data.text}}
+          </div>
+  </dx-tree-view>
+
+</div>
+
+
+
+<div  >
+    <ng-template corrLookupHost></ng-template>
+</div>

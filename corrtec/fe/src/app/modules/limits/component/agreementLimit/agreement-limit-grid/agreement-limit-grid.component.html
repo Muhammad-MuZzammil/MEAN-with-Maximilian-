@@ -1,0 +1,91 @@
+
+<div class="container-fluid">
+
+
+<div  class="row">
+    <dx-data-grid
+      [dataSource]="gridDataSource"
+      [showBorders]="true"
+      [allowColumnReordering]="true"
+      [allowColumnResizing]="true"
+      [twoWayBindingEnabled]="false"
+      [showRowLines]="true"
+      (onContentReady)="contentReady($event)"
+      (onRowPrepared)="onRowPrepared($event)"
+      (onToolbarPreparing)="onToolbarPreparing($event)"
+      [columnAutoWidth]="true"
+      [wordWrapEnabled]="true"
+    >
+
+     <dxo-selection mode="single"></dxo-selection>
+     <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+     <dxo-load-panel [enabled]="true"></dxo-load-panel>
+     <!-- (onRowClick)="loadDetail($event)" -->
+     <dxo-filter-row
+     [visible]="false"
+     [applyFilter]="'auto'"></dxo-filter-row>
+     <dxo-header-filter
+
+     [visible]="false"></dxo-header-filter>
+     <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+     <dxo-pager
+         [showPageSizeSelector]="false"
+         [allowedPageSizes]="gGridPageOptions"
+         [showInfo]="true">
+     </dxo-pager>
+     <dxo-search-panel
+     [visible]="true" [(text)]="searchText"
+     [highlightCaseSensitive]="true"
+    ></dxo-search-panel>
+
+      <dxi-column dataField="agreementName" groupCellTemplate="codeDataTemplate" [autoExpandGroup]="true" [groupIndex]="0" >
+    </dxi-column>
+    <!-- <div *dxTemplate="let cell of 'codeDataTemplate'" >
+        <div style="color:blue; cursor:pointer">
+            {{cell.text}}</div>
+    </div> -->
+    <div *dxTemplate="let data of 'codeDataTemplate'" style="box-align: right">
+        <div  style="color:blue;" >
+          <u style="cursor:pointer" (click)="loadDetail(data)">  {{data.text}} </u>
+        </div>
+      </div>
+      <!-- <dxi-column dataField="agreementCode" sortOrder="asc" [caption]="corrLocalize('agreementCode')" dataType="string" cellTemplate="codeDataTemplate">
+      </dxi-column>
+      <div *dxTemplate="let cell of 'codeDataTemplate'" >
+          <div style="color:blue; cursor:pointer">
+              {{cell.text}}</div>
+      </div>
+
+      <dxi-column dataField="agreementName" [caption]="corrLocalize('agreementName')" dataType="string"></dxi-column> -->
+
+      <dxi-column dataField="grp_KEY"  [caption]="corrLocalize('limit')" dataType="string" ></dxi-column>
+      <dxi-column dataField="allocationAmt" alignment="right" [caption]="corrLocalize('Allocated')" dataType="string" ></dxi-column>
+      <dxi-column dataField="blockAmt" alignment="right" [caption]="corrLocalize('Blocked')" dataType="string"></dxi-column>
+      <dxi-column dataField="utilizeAmt" alignment="right" [caption]="corrLocalize('Utilized')" dataType="string" ></dxi-column>
+      <dxi-column dataField="availableAmt" alignment="right" [caption]="corrLocalize('available')" dataType="string"></dxi-column>
+      <dxi-column dataField="submitAmt" alignment="right" [caption]="corrLocalize('submitted')"  dataType="string"></dxi-column>
+      <dxi-column dataField="st_sysSeq" alignment="left" [caption]="corrLocalize('statusDescr')" cellTemplate="cutomcellTemplate" ></dxi-column>
+      <div *dxTemplate="let row of 'cutomcellTemplate'" >
+        <div>   </div>
+      </div>
+      <!-- <dxi-column dataField="st_sysSeq" alignment="left"  [width]="0" ></dxi-column> -->
+      <dxo-summary>
+        <dxi-group-item
+            column="st_sysSeq"
+            summaryType="avg"
+            [customizeText]="customizeTextFun"
+            [showInGroupFooter]="false"
+            [alignByColumn]="true"
+            >
+        </dxi-group-item>
+      </dxo-summary>
+
+      <dxo-scrolling
+          mode="standard"> <!-- or "virtual" | "infinite" -->
+      </dxo-scrolling>
+
+
+  </dx-data-grid>
+</div><!-- Container's Row-2 div-->
+</div>
+

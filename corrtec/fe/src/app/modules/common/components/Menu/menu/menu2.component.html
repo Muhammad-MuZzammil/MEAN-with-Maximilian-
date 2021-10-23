@@ -1,0 +1,18 @@
+
+		
+			<dx-menu
+				#menu
+				[adaptivityEnabled] = "true"
+				[dataSource]="menu$ | async"
+				displayExpr="text"
+				[showFirstSubmenuMode]="{ name: 'onHover', delay: { show: 50, hide: 300 } }"
+				[showSubmenuMode]="{ name: 'onHover', delay: { show: 50, hide: 300 } }"
+				
+				submenuDirection="auto"
+				[hideSubmenuOnMouseLeave]="true"
+				(onItemClick)="onMenuClick($event)"
+				(onItemRendered)="onItemRenderedEventHandler($event)"
+				(onSubmenuShowing) = "onSubmenuShowing($event)"
+				>
+				</dx-menu>
+		

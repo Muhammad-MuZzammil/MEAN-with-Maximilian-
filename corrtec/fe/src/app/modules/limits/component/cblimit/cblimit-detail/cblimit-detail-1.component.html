@@ -1,0 +1,346 @@
+<input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+<input type="button" form="ngForm"  class='Button' value="{{corrLocalize('save')}}" (click)="detailForm.ngSubmit.emit('save')" />
+
+<form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+    <div class="row">
+        <div class="col-sm-12  ct-with-icon" style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+            <mat-icon class="ct-mat-icon-DetailInfoMessage" >info</mat-icon>
+                <span class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+        </div>
+    </div>
+
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('customerCode')}}*</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                          <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                  <input id="txtcbCode"
+                                  formControlName="cbCode"
+                                  class="form-control-plaintext"
+                                  [ngClass]="{ 'is-invalid': submitted && f.cbCode.errors }"
+                                  />
+                                  <div *ngIf="submitted && f.cbCode.errors" class="invalid-feedback">
+                                          <div *ngIf="f.cbCode.errors.required">{{corrLocalize('codeReq')}}</div>
+                                  </div>
+                          </div>
+                          <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                  <dx-button
+                                      icon="search"
+                                      (click)="ShowLookup('ctrprtyLookup')">
+                                  </dx-button>
+                          </div>
+                      </div>
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('status')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <input id="txtStatusDescr" formControlName="statusDescr" class="form-control-plaintext"
+                [ngClass]="{ 'is-invalid': submitted && f.statusDescr.errors }"
+                readOnly="'readOnly'"/>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('customerName')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <input id="txtcbCode" formControlName="cbName" class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f.cbName.errors }"
+                readOnly="'readOnly'"/>
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3" >{{corrLocalize('limitsareAutoCreated')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3" >
+                <!-- <input
+                type="number"
+                      formControlName=""
+                      class="form-control"
+
+                      valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="100%"
+                      [readonly] = "isReadonly"
+                      /> -->
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('parentcustomerName')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <input id="txtparntCounterPartyName"
+                formControlName="parntCounterPartyName"
+                class="form-control"/>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3"></div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('linkedWithSmallAoutFacility')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-6">
+              <!-- <input
+              type="number"
+                    formControlName=""
+                    class="form-control"
+
+                    valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="100%"
+                    [readonly] = "isReadonly"
+                    /> -->
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3"></div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('expireOn')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <input
+                    type="date"
+                    min="{{rdMinDate| date:'yyyy-MM-dd'}}"
+                    formControlName="expireOn"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.expireOn.errors }"
+                    displayFormat="yyyy-MM-dd"
+                    (blur)="compareTwoDates()"
+                    />
+
+            </div>
+
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('reviewOn')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <input
+                    type="date"
+                    min="{{rdMinDate| date:'yyyy-MM-dd'}}"
+                    formControlName="reviewOn"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.reviewOn.errors }"
+                    displayFormat="yyyy-MM-dd"
+                    (blur)="compareTwoDates()"
+                    />
+
+            </div>
+<div class="col-xs-12 col-sm-12 col-md-12" *ngIf="error.isError" class="invalid-feedback d-block" style="text-align: center">{{ error.errorMessage }}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('unlimitedLimit')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <input
+                type="checkbox"
+                id="txtisUnlmtd"
+                formControlName="isUnlmtd"
+                 />
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('applyAutoLiquidation')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <input
+                type="checkbox"
+                id="txtisAutpLiqd"
+                formControlName="isAutpLiqd"
+                />
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('limitAllocationCurrency')}}*</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                          <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                  <input id="txtccyCode"
+                                  formControlName="ccyCode"
+                                  class="form-control"
+                                  [ngClass]="{ 'is-invalid': submitted && f.ccyCode.errors }"
+                                  />
+                          </div>
+                          <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                  <dx-button
+                                      icon="search"
+                                      (click)="ShowLookup('ccyLookup')">
+                                  </dx-button>
+                          </div>
+                      </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('cbrate')}}</div>
+                <div class="col-xs-12 col-sm-6 col-md-2">
+                    <input
+                    id="txtccyRate"
+                    formControlName="ccyRate"
+                    class="form-control"
+                    />
+                </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('groupLegalEntity')}} *</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                  <!-- <div class="row">
+                          <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                  <input id="txtucrCode"
+                                  formControlName="leCode"
+                                  class="form-control"
+
+                                  />
+                          </div>
+                          <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                  <dx-button
+                                      icon="search"
+                                      (click)="ShowLookup('LELookup')">
+                                  </dx-button>
+                          </div>
+                      </div> -->
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('limitOwnedBy')}} *</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <!-- <input id="txtucrName"
+                formControlName=""
+                class="form-control"
+
+                class="form-control"/> -->
+            </div>
+            <!-- <div *ngIf="submitted && f.invoiceFeeUpon.errors" class="invalid-feedback">
+              <div *ngIf="f.invoiceFeeUpon.errors.required">required</div>
+          </div>  -->
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('uolAllowStp')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <input
+                type="checkbox"
+                id="txtisAutoAppAllow"
+                formControlName="isAutoAppAllow"
+                />
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('restricted')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <input
+                type="checkbox"
+                id="txtisRestrict"
+                formControlName="isRestrict"
+                />
+            </div>
+
+            <div class="col-xs-8 col-sm-3 col-md-3">{{corrLocalize('limitThreshold')}} *</div>
+            <div class="col-xs-8 col-sm-3 col-md-3">
+<!--
+                <dx-select-box
+                    [dataSource]=""
+                    displayExpr="val"
+                    valueExpr="id"
+                    formControlName=""
+                    placeholder="{{corrLocalize('choose')}}"
+                    [showClearButton]="true"
+                    (onValueChanged)="FDependentCombo($event)"
+                ></dx-select-box> -->
+
+            </div>
+        </div> <!-- Form's Container's Row-1 div-->
+
+
+  <div class="row">
+          <div class="col-md-12 ct-with-icon" style="background-color: rgb(231,231,231); padding: 5px; margin: 5px">
+              <span style="font-weight: bold">{{corrLocalize('committedLimit')}}</span>
+          </div>
+  </div>
+
+
+  <div class="row">
+
+          <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('committedLimitCurrencyandAmount')}}</div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="row">
+                        <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                <!-- <input
+                                id="txtucrCode"
+                                type="text"
+                                formControlName=""
+
+
+                                /> -->
+                        </div>
+                        <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                <!-- <dx-button
+
+                                    icon="search"
+                                >
+                                </dx-button> -->
+                        </div>
+                    </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('rateAgainstBaseCurrency')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <!-- <input id="txtucrName"
+                formControlName=""
+                class="form-control"/> -->
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('countervalue')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+              <!-- <input
+              type="number"
+
+                    class="form-control"
+
+                    valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="100%"
+                    [readonly] = "isReadonly"
+                    /> -->
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('limitAllocationCurrency')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-3">
+              <!-- <input
+              type="number"
+
+                    class="form-control"
+
+                    valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="100%"
+                    [readonly] = "isReadonly"
+                    /> -->
+            </div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('comments')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-9">
+                <!-- <textarea  id="txtComments"
+                class="form-control"
+                placeholder="Enter Comments"
+                valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="80%" style="height: 50px"></textarea> -->
+                <!-- <div *ngIf="submitted && f.comments.errors" class="invalid-feedback">
+                      <div *ngIf="f.comments.errors.maxlength">Name must not be more than 1000 characters</div>
+                  </div> -->
+          </div>
+  </div>
+
+
+  <div class="row">
+      <div class="col-md-12 ct-with-icon" style="background-color: rgb(231,231,231); padding: 5px; margin: 5px">
+          <span style="font-weight: bold">{{corrLocalize('comments/Restriction')}}</span>
+      </div>
+  </div>
+
+  <div class="row">
+
+          <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('administratorComments')}}</div>
+          <div class="col-xs-12 col-sm-6 col-md-9">
+              <textarea  id="txtlmtComments" formControlName="lmtComments"
+              class="form-control"
+              placeholder="Enter Comments"
+              valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="80%" style="height: 50px"></textarea>
+              <div *ngIf="submitted && f.lmtComments.errors" class="invalid-feedback">
+                    <div *ngIf="f.lmtComments.errors.maxlength">Name must not be more than 4000 characters</div>
+                </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('generalRestrictions')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-9">
+                <textarea  id="txtlmtGenRestrc" formControlName="lmtGenRestrc"
+                class="form-control"
+                placeholder="Enter Comments"
+                valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="80%" style="height: 50px"></textarea>
+                <div *ngIf="submitted && f.lmtGenRestrc.errors" class="invalid-feedback">
+                      <div *ngIf="f.lmtGenRestrc.errors.maxlength">Name must not be more than 4000 characters</div>
+                  </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('expectationalRestrictions')}}</div>
+            <div class="col-xs-12 col-sm-6 col-md-9">
+                <textarea  id="txtlmtStdRestrc" formControlName="lmtStdRestrc"
+                class="form-control"
+                placeholder="Enter Comments"
+                valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="80%" style="height: 50px"></textarea>
+                <div *ngIf="submitted && f.lmtStdRestrc.errors" class="invalid-feedback">
+                      <div *ngIf="f.lmtStdRestrc.errors.maxlength">Name must not be more than 4000 characters</div>
+                  </div>
+          </div>
+  </div>
+
+</form>

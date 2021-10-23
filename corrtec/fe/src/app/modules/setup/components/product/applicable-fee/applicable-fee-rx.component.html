@@ -1,0 +1,184 @@
+
+<div class="container-fluid">
+
+  <div class="row justify-content-between">
+      <!-- Container's Row-1 div-->
+      <div id='subTab0' name='subTab' class='col-xs-1 col-sm-3  SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+
+      <div id='divActionNav' class="col-xs-10 col-sm-6 ">
+              <div class='d-flex flex-row-reverse'>
+
+                <!-- <input type="button" class='Button' value="{{corrLocalize('clear')}}" (click)="clear()" />
+                <input type="button" class='Button' value="{{corrLocalize('update')}}" [disabled]='!isUpdate'   (click)="update()" />
+                <input type="button" class='Button' value="{{corrLocalize('add')}}" [disabled]='isUpdate' (click)="save()" />
+                <div class='Button'><h5><b><u>    {{corrLocalize('actions')}}   </u></b></h5> </div>
+                <input type="button" class='Button' value="{{corrLocalize('back')}}" (click)="showGrid()" /> -->
+                <dx-select-box
+                id="ActionSelection"
+                #ActionSelection
+                [dataSource]="gActionDS"
+                [(value)]="id"
+                displayExpr="val"
+                valueExpr="id"
+                placeholder="Actions..."
+                [showClearButton]="false"
+                (onItemClick)="onSubmit($event)"
+
+                width="120px" >
+               </dx-select-box>
+
+              </div>
+
+      </div>
+
+    </div>
+
+    <form [formGroup]="gListDetailForm" (ngSubmit)="onSubmit($event)" >
+    <div class="row">
+        <div class="col-xs-2 col-sm-2 col-md-1 ct-Div-Label">{{corrLocalize('feeTypeName')}}</div>
+        <div class="col-xs-1 col-sm-1 col-md-3">
+            <div class="row">
+                <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+
+                    <dx-autocomplete #riskFeeTypeName id="dxAutoCompleteCustCode"
+                        placeholder="Type to search" searchMode="startswith"
+                        [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                        valueExpr="riskFeeTypeName" [(value)]="gLocalListDS.riskFeeTypeName"
+                        (onItemClick)="itemClick($event,'riskfeetypelookup',lookupControlsMAp)"
+                        (onValueChanged)="clearLookupData('riskfeetypelookup',lookupControlsMAp)"
+                        [elementAttr]="{ id: 'dxAutoCompleteCustCode', class: 'form-control' }"
+                        [ngClass]="{ 'is-invalid': submitted && f.riskFeeTypeName.errors }"
+                        [showClearButton]="true" (input)="showAutolookup('riskfeetype',riskFeeTypeName)"
+                        formControlName="riskFeeTypeName">
+                        <div *dxTemplate="let item of 'item'">
+                            {{osama}}
+                            <span> ({{item.riskFeeTypeName}})</span>
+                        </div>
+
+                    </dx-autocomplete>
+                    <div *ngIf="submitted && l.riskFeeTypeName.errors" class="invalid-feedback">
+                        <div *ngIf="l.riskFeeTypeName.errors.required">Required</div>
+                    </div>
+                </div>
+                <!-- <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                        <input id="txtrskfeetypeName"
+                        formControlName="riskFeeTypeName"
+                        class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && l.riskFeeTypeName.errors }"
+                        />
+                        <div *ngIf="submitted && l.riskFeeTypeName.errors" class="invalid-feedback">
+                                <div *ngIf="l.riskFeeTypeName.errors.required">Required</div>
+                            </div>
+                </div> -->
+                <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                        <dx-button
+                            icon="search"
+                            (click)="ShowLookupRiskFee('riskfeetypelookup')">
+                        </dx-button>
+                </div>
+        </div>
+
+        </div>
+
+                <div class="col-xs-6 col-sm-3 col-md-2 ct-Div-Label">{{corrLocalize('interestIncome')}}</div>
+                <div class="col-xs-6 col-sm-3 col-md-1">
+              <input type="checkbox" id="txtisInterestFee" formControlName="isInterestFee"
+              [ngClass]="{ 'is-invalid': submitted && l.isInterestFee.errors }" />
+        </div>
+
+        <div class="col-xs-6 col-sm-3 col-md-2 ct-Div-Label">{{corrLocalize('mandatoryFee')}}</div>
+        <div class="col-xs-6 col-sm-3 col-md-1">
+           <input id="txtisMndtryfee" type="checkbox" formControlName="isMandatory"
+           [ngClass]="{ 'is-invalid': submitted && l.isMandatory.errors }"   (onValueChanged)="mandatoryFee($event)"  />
+        </div>
+                </div>
+</form>
+</div>
+
+
+
+    <dx-data-grid #dxDataList
+    [dataSource]="gListDS"
+
+    [twoWayBindingEnabled]="false"
+    [rowAlternationEnabled]="true"
+    [showColumnLines]="true"
+    [showRowLines]="true"
+    [showBorders]="true"
+    [columnHidingEnabled]="true"
+    [remoteOperations]="false"
+    [allowColumnReordering]="true"
+    [allowColumnResizing]="true"
+    (onCellClick)="loadData($event)"
+
+
+    >
+
+    <dxo-filter-row
+          [visible]="false"
+          [applyFilter]="'auto'">
+    </dxo-filter-row>
+    <dxo-header-filter
+          [visible]="false">
+    </dxo-header-filter>
+
+    <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+    <dxo-pager
+        [showPageSizeSelector]="false"
+        [allowedPageSizes]="gGridPageOptions"
+        [showInfo]="true">
+    </dxo-pager>
+    <dxo-search-panel
+        [visible]="true"
+        [highlightCaseSensitive]="true"
+    ></dxo-search-panel>
+    <dxo-group-panel
+        [visible]="false"
+    ></dxo-group-panel>
+    <dxo-grouping
+        [autoExpandAll]="false"
+    ></dxo-grouping>
+    <dxo-selection mode="single"></dxo-selection>
+
+
+    <dxi-column
+    [allowEditing]="false"
+    [allowSorting]="false"
+    cellTemplate="selectCellTemplate"
+
+    width="50px"></dxi-column>
+
+    <div *dxTemplate="let data of 'selectHeaderCellTemplate'">
+        <a class="dx-link" (click)="deleteAll($event, data.component)">{{corrLocalize('deleteAll')}}</a>
+      </div>
+      <div *dxTemplate="let data of 'selectCellTemplate'">
+        <dx-button  text=""
+        icon="remove"
+        (click)="delete(data)">
+        </dx-button>
+      </div>
+
+
+
+    <dxi-column dataField="riskFeeTypeName" caption="{{corrLocalize('riskFeeTypeName')}}" dataType="string" cellTemplate="codeDataTemplate">
+    </dxi-column>
+    <div *dxTemplate="let cell of 'codeDataTemplate'" >
+        <div style="color:blue; cursor:pointer;">
+            {{cell.text}}</div>
+    </div>
+
+    <dxi-column dataField="isMandatory" caption="{{corrLocalize('mandatoryFee')}}" dataType="number" cellTemplate="checkboxTemplate"></dxi-column>
+    <div *dxTemplate="let cell of 'checkboxTemplate'" >
+        <div >
+            {{displayValue(cell.text)}}</div>
+    </div>
+    <dxo-scrolling
+        mode="standard"> <!-- or "virtual" | "infinite" -->
+    </dxo-scrolling>
+
+</dx-data-grid>
+
+<div  >
+    <ng-template corrLookupHost></ng-template>
+</div>
+

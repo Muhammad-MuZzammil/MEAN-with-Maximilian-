@@ -1,0 +1,26 @@
+
+<dx-tab-panel
+#tabPanel
+
+[dataSource]="detailContainerDS"
+[selectedIndex]="selectedIndex"
+[loop]="false"
+[animationEnabled]="true"
+[swipeEnabled]="false"
+(onTitleClick)="selectTab($event)"
+(onSelectionChanged)="swipeTab($event)"
+>
+<div *dxTemplate="let data of 'title'">
+  <span>{{data.label}}</span>
+</div>
+<div *dxTemplate="let data of 'item'" id='detailTABs'>
+     
+                    
+    
+    <div class="row tabpanel-item"  id={{data.id}}>
+      <div class="col-xs-12 col-sm-12 col-md-12"><router-outlet></router-outlet></div>
+  </div>
+</div>
+
+</dx-tab-panel>
+

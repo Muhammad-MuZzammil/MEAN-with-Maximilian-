@@ -1,0 +1,20 @@
+
+<!-- <div [class.dark-theme]="isDarkTheme" [class.light-theme]="!isDarkTheme">
+	<router-outlet></router-outlet>
+</div> -->
+
+<div id="appContainer" [className]="ct-dark-theme">
+	<router-outlet></router-outlet>
+</div>
+<dx-load-panel
+    #loadPanel
+    shadingColor="rgba(0,0,0,0.4)"
+    [position]="{ of: '#appContainer' }"
+    [(visible)]="isLoadVisible"
+    [showIndicator]="true"
+    [showPane]="true"
+    [shading]="true"
+    [closeOnOutsideClick]="false"
+
+    >
+</dx-load-panel>

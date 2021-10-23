@@ -1,0 +1,193 @@
+
+<div class="container-fluid">
+  <div class="row justify-content-between">
+      <!-- Container's Row-1 div-->
+      <div class="col-xs-12 col-sm-6 col-md-4">
+              <div id='subTab0' name='subTab' class='SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+       </div>
+      <div id='divActionNav' class="col-xs-12 col-sm-6 col-md-8">
+          <div [hidden]="gIsNew">
+              <div class='d-flex flex-row-reverse'>
+                  <corr-detail-navigation [datasource]="'lsGridDS'" (loadDetail)="getDetail()"></corr-detail-navigation>
+                  <dx-select-box
+                  id="ActionSelection"
+                  #ActionSelection
+                  [dataSource]="gActionDS"
+                  displayExpr="action"
+                  valueExpr="action"
+                  [(value)]="gActionSelected"
+                  placeholder="Actions..."
+                  (onItemClick)="detailForm.ngSubmit.emit()"
+                  [showClearButton]="false"
+                  width="120px"
+                       >
+                </dx-select-box>
+              </div>
+          </div>
+          <div [hidden]="!gIsNew">
+              <div class='d-flex flex-row-reverse'>
+                  <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+                  <input type="button" form="ngForm"  class='Button' value="{{corrLocalize('save')}}" (click)="detailForm.ngSubmit.emit('save')" />
+              </div>
+          </div>
+          <!-- [disabled]="!detailForm.form.valid" -->
+      </div>
+  </div> <!-- Container's Row-1 div-->
+  <div class="row">
+      <!-- Container's Row-2 div-->
+
+      <div class="container-fluid" style="height: 550px; overflow-y: auto; overflow-x: hidden;">
+        <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+          <div class="row">
+            <div class="col-sm-12  ct-with-icon"
+                style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                <mat-icon class="ct-mat-icon-DetailInfoMessage">info</mat-icon>
+                <span
+                    class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+            </div>
+           </div>
+              <div id="divSubTab0" *ngIf="selectedSubTab === 'subTab0'">
+
+                   <div class="row">
+
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                                <!-- {{corrLocalize('limitCategory')}} * -->
+                                Deal Actor SysSeq</div>
+                            <div class="col-xs-12 col-sm-6 col-md-9">
+                                <input type="number" formControlName="sysSeq"
+                                        class="form-control"
+                                        [ngClass]="{ 'is-invalid': submitted && f.sysSeq.errors }"
+                                        placeholder="Enter Limit Category SysSeq"
+                                    valueChangeEvent="keyup" onChange="'valueChanged($event)'" width="50%" />
+
+                                <div *ngIf="submitted && f.sysSeq.errors" class="invalid-feedback">
+                                    <div *ngIf="f.sysSeq.errors.required">{{corrLocalize('limitCategoryCode')}} {{corrLocalize('isRequired')}}</div>
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('dealTypeName')}}</div>
+                            <div class="col-xs-12 col-sm-6 col-md-9">
+                                <div class="row">
+                                    <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+
+                                        <dx-autocomplete #dealTypeName id="dxAutoCompleteCustCode"  placeholder="Type to search" searchMode="startswith"
+                                            [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                                            valueExpr="dealTypeName" [(value)]="gDetailDS.dealTypeName"
+                                            (onItemClick)="itemClick($event,'dealTypeLookup',lookupControlsMAp)"
+                                            (change)="clearLookupData('dealTypeLookup',lookupControlsMAp)"
+                                            [elementAttr]="{ id: 'dxAutoCompleteCustCode', class: 'form-control' }"
+                                            [ngClass]="{ 'is-invalid': submitted && f.dealTypeName.errors }"
+                                            [showClearButton]="true" (input)="showAutolookup('dealtype',dealTypeName)"
+                                            formControlName="dealTypeName">
+                                            <div *dxTemplate="let item of 'item'">
+                                                <span>{{item.dealTypeName}} </span>
+                                            </div>
+
+                                        </dx-autocomplete>
+                                        <div *ngIf="submitted && f.dealTypeName.errors" class="invalid-feedback">
+                                            <div *ngIf="f.dealTypeName.errors.required"> {{corrLocalize('dealTypeName')}} {{corrLocalize('isRequired')}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2 lookup-button">
+                                        <dx-button icon="search" (click)="ShowLookup('dealTypeLookup')">
+                                        </dx-button>
+                                    </div>
+                                </div>
+                            </div>
+
+                       <!-- <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('dealTypeName')}} </div>
+                       <div  class="col-xs-12 col-sm-6 col-md-9">
+                          <div class="row">
+                          <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                            <input formControlName="dealTypeName" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.dealTypeName.errors }"
+                            />
+                            <div *ngIf="submitted && f.dealTypeName.errors" class="invalid-feedback">
+                                <div *ngIf="f.dealTypeName.errors.required"> {{corrLocalize('dealTypeName')}} {{corrLocalize('isRequired')}}</div>
+                            </div>
+                          </div>
+                              <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                  <dx-button
+                                      icon="search"
+                                      (click)="ShowLookup('dealTypeLookup')">
+                                  </dx-button>
+                             </div>
+                          </div>
+
+                      </div> -->
+
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('actorName')}} </div>
+                      <div class="col-xs-12 col-sm-6 col-md-9">
+                          <div class="row">
+                              <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+
+                                  <dx-autocomplete #actorName id="dxAutoCompleteCustCode"  placeholder="Type to search" searchMode="startswith"
+                                      [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                                      valueExpr="actorName" [(value)]="gDetailDS.actorName"
+                                      (onItemClick)="itemClick($event,'actorTypeLookup',lookupControlsMAp)"
+                                      (change)="clearLookupData('actorTypeLookup',lookupControlsMAp)"
+                                      [elementAttr]="{ id: 'dxAutoCompleteCustCode', class: 'form-control' }"
+                                      [ngClass]="{ 'is-invalid': submitted && f.actorName.errors }"
+                                      [showClearButton]="true" (input)="showAutolookup('actortype',actorName)"
+                                      formControlName="actorName">
+                                      <div *dxTemplate="let item of 'item'">
+                                          <span>{{item.actorName}} </span>
+                                      </div>
+
+                                  </dx-autocomplete>
+                                  <div *ngIf="submitted && f.actorName.errors" class="invalid-feedback">
+                                    <div *ngIf="f.actorName.errors.required"> {{corrLocalize('actorName')}} {{corrLocalize('isRequired')}}</div>
+                                </div>
+                              </div>
+                              <div class="col-xs-2 col-sm-2 col-md-2 lookup-button">
+                                  <dx-button icon="search" (click)="ShowLookup('actorTypeLookup')">
+                                  </dx-button>
+                              </div>
+                          </div>
+                      </div>
+
+                      <!-- <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('actorName')}} </div>
+                      <div  class="col-xs-12 col-sm-6 col-md-9">
+                         <div class="row">
+                         <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                           <input formControlName="actorName" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.actorName.errors }" />
+                             <div *ngIf="submitted && f.actorName.errors" class="invalid-feedback">
+                                <div *ngIf="f.actorName.errors.required"> {{corrLocalize('actorName')}} {{corrLocalize('isRequired')}}</div>
+                            </div>
+                        </div>
+                             <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                 <dx-button
+                                     icon="search"
+                                     (click)="ShowLookup('actorTypeLookup')">
+                                 </dx-button>
+                            </div>
+                         </div>
+
+                     </div> -->
+
+                     <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('isMand')}} </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <dx-check-box id="isMandatory"
+                            formControlName="isMandatory"
+                            ></dx-check-box>
+                      </div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">{{corrLocalize('isBlockLimit')}} </div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                          <dx-check-box id="isBlockLimit"
+                          formControlName="isBlockLimit"
+                           ></dx-check-box>
+                      </div>
+
+                  </div> <!-- Form's Container's Row-1 div-->
+              </div> <!-- Form's Container's SubTab div-->
+
+          </form>
+      </div> <!-- Form's Container's div-->
+
+  </div> <!-- Container's Row-2 div-->
+</div> <!-- Container's div-->
+
+<div  >
+    <ng-template corrLookupHost></ng-template>
+</div>
+
+

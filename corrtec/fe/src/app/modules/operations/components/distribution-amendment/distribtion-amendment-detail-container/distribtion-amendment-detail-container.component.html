@@ -1,0 +1,97 @@
+<dx-tab-panel #tabPanel [dataSource]="detailContainerDS" [selectedIndex]="selectedIndex" [loop]="false"
+      [animationEnabled]="true" [swipeEnabled]="false" (onTitleClick)="selectTab($event)"
+      (onSelectionChanged)="swipeTab($event)">
+
+      <div *dxTemplate="let data of 'title'">
+            <span>{{data.label}}</span>
+      </div>
+      <div *dxTemplate="let data of 'item'" id='detailTABs'>
+            <div class="row" [hidden]="!showBasicInfo">
+                  <div id="accordion" class="col-xs-12 col-sm-12 col-md-12 corrAccordianPadding">
+                        <dx-accordion #accordion [selectedIndex]="-1" [collapsible]="true" [multiple]="false"
+                              [animationDuration]="300">
+
+                              <dxi-item title="{{corrLocalize('viewBasicInfo')}}">
+                                    <div class="row ct-Div-Label" style="padding: 1%;">
+
+                                          <!-- Distribution Ref No. -->
+                                          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                                {{corrLocalize('distributionRefNo')}} *</div>
+                                          <div class="col-xs-12 col-sm-6 col-md-3">
+                                                <input type="text" id="txtDistRefNo" value="{{gBasicInfoDS.distRefNo}}"
+                                                      [ngClass]="{ 'is-invalid': submitted && f.distRefNo.errors }"
+                                                      readonly class="form-control-plaintext" />
+                                                <div *ngIf="submitted && f.distRefNo.errors" class="invalid-feedback">
+                                                      <div *ngIf="f.distRefNo.errors.required">
+                                                            {{corrLocalize('distrefrequired')}}
+                                                      </div>
+                                                </div>
+                                          </div>
+                                          <!-- Status -->
+                                          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">
+                                                {{corrLocalize('status')}}
+                                          </div>
+                                          <div class="col-xs-12 col-sm-6 col-md-3">
+                                                <input type="text" id="txtStatusDescr" value="{{gBasicInfoDS.statusDescr}}"
+                                                      readonly class="form-control-plaintext">
+                                          </div>
+                                               <!--Distribution Type LIST-->
+                        <!-- <div class="col-xs-12 col-sm-6 col-md-3">  {{corrLocalize('distributionType')}} *</div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <dx-select-box
+                                [dataSource]="DistTypeList"
+                                displayExpr="val"
+                                valueExpr="id"
+                              [value]="gBasicInfoDS.distType"
+                                  class="form-control" [ngClass]="{ 'is-invalid': submitted && f.distType.errors }"
+                                 
+                               style="width: 100%"
+                            ></dx-select-box>
+                        </div> -->
+                      <!-- Distribution Type List  END-->
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >
+                               {{corrLocalize('CounterParty')}}</div>
+                           <div class="col-xs-12 col-sm-6 col-md-3">
+                                 <input type="text"  class="form-control"
+                               id="txtCounterPartyBasicInfo"
+                              value="{{gBasicInfoDS.cpName}}"  readonly
+                              class="form-control-plaintext"
+                                 />
+                           </div>
+                        
+                            <!-- Exposure Date -->
+                            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label"  >
+                              {{corrLocalize('exposureDate')}}    * </div>
+                         <div class="col-xs-12 col-sm-6 col-md-3"  >
+                               <input type="date" id="txtExpDate"
+                                     value="{{gBasicInfoDS.stDate}}"
+                                     class="form-control-plaintext"
+                                     readonly
+                                     />  
+                         </div>
+                             <!-- Maturity Date -->
+                             <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label"  >
+                              {{corrLocalize('maturityDate')}}      * </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3"  >
+                           <input type="date" id="txtMaturityDate"
+                                 class="form-control-plaintext"
+                                 [(value)]="gBasicInfoDS.matDate"
+                        readonly
+                        
+                                 />
+                        </div>
+
+                              </div>
+                              </dxi-item>
+                        </dx-accordion>
+                  </div>
+            </div>
+
+            <div class="row tabpanel-item" id={{data.id}}>
+                  <div class="col-xs-12 col-sm-12 col-md-12">
+                        <router-outlet></router-outlet>
+                  </div>
+            </div>
+      </div>
+
+</dx-tab-panel> 

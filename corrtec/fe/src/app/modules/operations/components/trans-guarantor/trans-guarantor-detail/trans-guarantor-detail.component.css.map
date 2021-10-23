@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "AAAA,AAAA,SAAS,CAAC;EACR,UAAU,EAAE,eAAe;EAC3B,MAAM,EAAE,IAAI;EACZ,OAAO,EAAE,YAAY;EACrB,WAAW,EAAE,iBAAiB;EAC9B,MAAM,EAAE,OAAO;CAChB",
+    "sources": [
+        "trans-guarantor-detail.component.scss"
+    ],
+    "names": [],
+    "file": "trans-guarantor-detail.component.css"
+}

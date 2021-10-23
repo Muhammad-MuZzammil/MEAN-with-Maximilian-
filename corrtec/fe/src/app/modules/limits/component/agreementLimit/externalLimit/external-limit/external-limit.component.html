@@ -1,0 +1,285 @@
+<div id="accordion">
+    <dx-accordion
+        #accordion
+        [dataSource]="dataset1"
+        [selectedIndex]="0"
+        [collapsible]="false"
+        [multiple]="false"
+        [animationDuration]="300"
+        >
+       
+      <!-- <dxi-item title="{{corrLocalize('ExternalLimitAllocationSetup')}}"></dxi-item> -->
+
+          <div *dxTemplate="let company of 'title'" style="background-color: #dfdddd; padding-top: 0px;" class='d-flex flex-row-reverse'>
+                            
+              <dx-select-box
+              
+              id="ActionSelection"
+              #ActionSelection
+              [dataSource]="gActionDS"
+              displayExpr="val"
+              valueExpr="id"
+              (onItemClick)="onSubmit($event)"
+              placeholder="Actions..."                                   
+              [showClearButton]="false"
+              width="120px"
+          >
+             </dx-select-box>
+             <div class="col-xs-8 col-sm-8 col-md-8"></div>
+
+             <div class="col-xs-3 col-sm-3 col-md-3" style="color: black; padding-top: 6px; ">
+                {{corrLocalize('ExternalLimitAllocationSetup')}}
+                
+                
+          </div>
+  
+      </div>
+
+
+      <div *dxTemplate="let company of 'item'">
+          <form [formGroup]="AllocationSetupForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+              
+              <div class="row" style="padding: 1%">
+            
+            <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('underwriter')}}</div>
+              <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                      <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                              <input id="txtcbCode"
+                              formControlName="cbCode"
+                              class="form-control"
+                              [ngClass]="{ 'is-invalid': submitted && e.cbCode.errors }"
+                              readOnly="'readOnly'"
+                              
+
+                              />
+                              <div *ngIf="submitted && e.cbCode.errors" class="invalid-feedback">
+                                      <div *ngIf="e.cbCode.errors.required">{{corrLocalize('codeReq')}}</div>
+                              </div>
+                             
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                              <dx-button
+                                  icon="search"
+                                  (click) = "showlookupCp('counterparty')"
+                                  [disabled]='isLookupLinkEnabledCP'
+                                >
+                              </dx-button>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="col-xs-12 col-sm-6 col-md-6">
+                <input type="button" value= "Rules/Conditions" (click)="showConditionLookup('Condition')" [disabled] = "ruleCondButtonDisable"/>
+              </div>
+
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('externalAgreementAmount')}}</div>
+                          <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                <div class="col-xs-9 col-sm-9 col-md-9 lookup-control">
+                                <input id="txtallocationAmt"
+                                #allocationAmt corrCurrencyDirective precision="2" [inputValue]="allocationAmt.value"
+                                formControlName="allocationAmt"
+                                class="form-control-right"
+                                [ngClass]="{ 'is-invalid': submitted && e.allocationAmt.errors }"
+                                (change)= "allocationAmtCVcalc()"
+                                />
+                                </div>
+                                <div class="col-xs-3 col-sm-3 col-md-3  ct-Div-Label" > [{{agreementLimitCurrency}}] </div>
+                                </div>
+                           </div>  
+
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('countervalue')}}</div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                    <div class="row">
+                                        <div class="col-xs-9 col-sm-9 col-md-9 lookup-control">
+                                        <input id="txtallocationAmtCV"
+                                        #allocationAmtCV corrCurrencyDirective precision="2" [inputValue]="allocationAmtCV.value"
+                                        formControlName="allocationAmtCV"
+                                        class="form-control-plaintext-right"
+                                        [ngClass]="{ 'is-invalid': submitted && e.allocationAmtCV.errors }"
+                                        readOnly="'readOnly'"
+                                        />
+                                      </div>
+                                      <div class="col-xs-3 col-sm-3 col-md-3  ct-Div-Label" > [{{sysCurrency}}] </div>
+                                      </div>
+              </div>
+<!-- 
+              <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('globalAllocationAmount')}}</div>
+                          <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="row">
+                                <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                <input id="txtglobalAllocAmt"
+                                #globalAllocAmt corrCurrencyDirective precision="2" [inputValue]="globalAllocAmt.value"
+                                formControlName="globalAllocAmt"
+                                class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && e.globalAllocAmt.errors }"
+                                (change)= "globalAllocationAmtCVcalc()"
+                                />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2  ct-Div-Label" > {{agreementLimitCurrency}} </div>
+                                </div>
+                           </div> 
+
+               <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('countervalue')}}</div>
+                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                        <input id="txtglobalAllocAmtCV"
+                                        #globalAllocAmtCV corrCurrencyDirective precision="2" [inputValue]="globalAllocAmtCV.value"
+                                        formControlName="globalAllocAmtCV"
+                                        class="form-control"
+                                        [ngClass]="{ 'is-invalid': submitted && e.globalAllocAmtCV.errors }"
+                                        readOnly="'readOnly'"
+                                        />
+              </div> -->
+              
+          </div>
+          </form>
+          </div>
+   </dx-accordion>
+</div>
+
+<div style="height: 47vh; overflow-y: auto; overflow-x: hidden;">
+      <div id="accordion">
+          <dx-accordion
+              #accordion
+              
+              [selectedIndex]="0"
+              [collapsible]="false"
+              [multiple]="true"
+              [animationDuration]="300"
+        
+              >
+      <dxi-item title="{{corrLocalize('externalLimitAllocation')}}">
+          
+        <div style="height: 20vh; overflow-y: auto; overflow-x: hidden;">
+          <dx-data-grid 
+          corrCurrencyDirective precision="2" [inputValue]="this.gexternalLimitAllocationListDS" [name]="amountValues"
+          [dataSource]="gexternalLimitAllocationListDS" [twoWayBindingEnabled]="false" [rowAlternationEnabled]="true"
+          [showColumnLines]="true" [showRowLines]="true" [showBorders]="true" [columnHidingEnabled]="true"
+          [remoteOperations]="false" [allowColumnReordering]="true" [allowColumnResizing]="true"
+          (onCellClick)="loadData($event)"
+          [height]="150"
+          [wordWrapEnabled]="true"
+          [columnAutoWidth]="true">
+  
+          <dxo-filter-row [visible]="false" [applyFilter]="'auto'">
+          </dxo-filter-row>
+          <dxo-header-filter [visible]="false">
+          </dxo-header-filter>
+  
+          <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+          <dxo-pager [showPageSizeSelector]="false" [allowedPageSizes]="gGridPageOptions" [showInfo]="true">
+          </dxo-pager>
+   
+          <dxo-group-panel [visible]="false"></dxo-group-panel>
+          <dxo-grouping [autoExpandAll]="false"></dxo-grouping>
+          <dxo-selection mode="single"></dxo-selection>
+  
+  
+          <dxi-column dataField="cbCode" [width]="280" caption="{{corrLocalize('limitName')}}" dataType="string"
+            cellTemplate="codeDataTemplate">
+          </dxi-column>
+          <div *dxTemplate="let cell of 'codeDataTemplate'">
+            <div *ngIf="cell.text == 'EXTERNALSB'">
+              <div>{{cell.text}}</div>
+            </div>
+            <div *ngIf="cell.text != 'EXTERNALSB'">
+              <div style="color:blue; cursor:pointer;">
+                {{cell.text}}</div>
+            </div>
+            
+          </div>
+          <dxi-column caption=[{{agreementLimitCurrency}}] alignment="center" >
+          <dxi-column dataField="allocationAmt" alignment="right" caption="{{corrLocalize('Allocated')}}" dataType="string"></dxi-column>
+          </dxi-column>
+          <dxi-column caption=[{{sysCurrency}}] alignment="center" >
+          <dxi-column dataField="allocationAmtCV" alignment="right" caption="{{corrLocalize('Allocated')}}" dataType="string"></dxi-column>
+          <dxi-column dataField="blockAmtCV" alignment="right" caption="{{corrLocalize('Blocked')}}" dataType="string"></dxi-column>
+          <dxi-column dataField="utilizeAmtCV" alignment="right" caption="{{corrLocalize('Utilized')}}" dataType="string"></dxi-column>
+          <dxi-column dataField="availableAmt" alignment="right" caption="{{corrLocalize('available')}}" dataType="string"></dxi-column>
+          <dxi-column dataField="submitAmtCV" alignment="right" caption="{{corrLocalize('submitted')}}" dataType="string"></dxi-column>
+          </dxi-column>
+          <dxo-scrolling mode="standard">
+            <!-- or "virtual" | "infinite" -->
+          </dxo-scrolling>
+  
+        </dx-data-grid>
+        </div>
+      </dxi-item>
+      </dx-accordion>
+      </div>
+
+      <div id="accordion">
+        <dx-accordion
+            #accordion
+            
+            [selectedIndex]="0"
+            [collapsible]="false"
+            [multiple]="true"
+            [animationDuration]="300"
+      
+            >
+      <dxi-item title="{{corrLocalize('underwriterlimits')}}">
+
+        <div style="height: 22vh; overflow-y: auto; overflow-x: hidden;">
+          <dx-data-grid
+          corrCurrencyDirective precision="2" [inputValue]="this.ConditionSetGridData" [name]="amountValuescondset"
+          [dataSource]="ConditionSetGridData" [twoWayBindingEnabled]="false" [rowAlternationEnabled]="true"
+          [showColumnLines]="true" [showRowLines]="true" [showBorders]="true" [columnHidingEnabled]="true"
+          [remoteOperations]="false" [allowColumnReordering]="true" [allowColumnResizing]="true"
+          (onCellClick)="loadConditionSetDetail($event, 'Condition')"
+          [height]="150"
+          >
+  
+          <dxo-filter-row [visible]="false" [applyFilter]="'auto'">
+          </dxo-filter-row>
+          <dxo-header-filter [visible]="false">
+          </dxo-header-filter> 
+  
+          <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+          <dxo-pager [showPageSizeSelector]="false" [allowedPageSizes]="gGridPageOptions" [showInfo]="true">
+          </dxo-pager>
+   
+          <dxo-group-panel [visible]="false"></dxo-group-panel>
+          <dxo-grouping [autoExpandAll]="true"></dxo-grouping>
+          <dxo-selection mode="single"></dxo-selection>
+  
+  
+          <dxi-column dataField="underWriterName" caption="{{corrLocalize('underwriter')}}" dataType="string"
+          [autoExpandGroup]="true" [groupIndex]="0">
+          </dxi-column>
+          <!-- groupCellTemplate="selectCellTemplate"  -->
+          <!-- <div *dxTemplate="let cell of 'selectCellTemplate'">
+            <div style="color:blue; ">
+              {{cell.text}}</div>
+          </div> -->
+          <dxi-column dataField="condDescr" [width]="250" caption="{{corrLocalize('limitName')}}" dataType="string" cellTemplate="codeDataTemplate" ></dxi-column>
+          <div *dxTemplate="let cell of 'codeDataTemplate'">
+            <div style="color:blue; ">
+              {{cell.text}}</div>
+          </div>
+          <dxi-column caption=[{{agreementLimitCurrency}}] alignment="center" >
+          <dxi-column dataField="cummAlloc" alignment="right" caption="{{corrLocalize('Allocated')}}" dataType="string"></dxi-column>
+          </dxi-column>
+          <dxi-column caption=[{{sysCurrency}}] alignment="center" >
+          <dxi-column dataField="cummAllocCV" alignment="right" caption="{{corrLocalize('Allocated')}}" dataType="string"></dxi-column>
+          <dxi-column dataField="blkAmtCV" alignment="right" caption="{{corrLocalize('Blocked')}}" dataType="string"></dxi-column>
+          <dxi-column dataField="utlzAmtCV" alignment="right" caption="{{corrLocalize('Utilized')}}" dataType="string"></dxi-column>
+          <dxi-column dataField="availAmtCV" alignment="right" caption="{{corrLocalize('available')}}" dataType="string"></dxi-column>
+          <dxi-column dataField="submitAmtCV" alignment="right" caption="{{corrLocalize('submitted')}}" dataType="string"></dxi-column>
+          </dxi-column>
+          <dxo-scrolling mode="standard">
+            <!-- or "virtual" | "infinite" -->
+          </dxo-scrolling>
+  
+        </dx-data-grid>
+        </div>
+      </dxi-item>
+
+  </dx-accordion>
+</div>
+
+</div>
+<div>
+    <ng-template corrLookupHost></ng-template>
+</div>

@@ -1,0 +1,96 @@
+<div class="container-fluid">
+    <dx-popup #lookupPopUp  [width]="900" [height]="400"  [showTitle]="true" title='Beneficiary - More Detail'
+        [dragEnabled]="true" [closeOnOutsideClick]="true" (onHiding)="closePopup($event)" [resizeEnabled]="true"
+        [(visible)]="dynamicLookupVisible">
+
+        <div class="container">
+
+            
+            <div class="row">
+                <div class="col-sm-4">
+                    <h1 style="font-weight: bold; margin-bottom: 5px">{{corrLocalize('controllingUnit')}}</h1>
+                </div>
+
+
+
+                <div class="col-sm-4">
+                    <h5>
+                        <ng-container *ngIf="detailData && detailData.cuName; else elseTemplate">
+                            {{detailData.cuName}}
+                        </ng-container>
+                        <ng-template #elseTemplate>
+                            {{showNA}}
+                        </ng-template>
+                    </h5>
+                </div>
+            </div>
+
+            
+        <hr>
+            <div class="row">
+                <div class="col-sm-4">
+                    <h1 style="font-weight: bold; margin-bottom: 5px">{{corrLocalize('BookingBranch(Site)')}}</h1>
+                </div>
+
+                <div class="col-sm-4">
+                    <h5>
+                        <ng-container *ngIf="detailData && detailData.siteName; else elseTemplate">
+                            {{detailData.siteName}}
+                        </ng-container>
+                        <ng-template #elseTemplate>
+                            {{showNA}}
+                        </ng-template>
+                    </h5>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-sm-4">
+                    <h1 style="font-weight: bold; margin-bottom: 5px">{{corrLocalize('beneType')}}</h1>
+                </div>
+
+                <div class="col-sm-4">
+                    <h5>
+                        <ng-container *ngIf="detailData &&  detailData.beneType; else elseTemplate">
+                            {{detailData.beneType}}
+                        </ng-container>
+                        <ng-template #elseTemplate>
+                            {{showNA}}
+                        </ng-template>
+                    </h5>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-sm-4">
+                    <h1 style="font-weight: bold; margin-bottom: 5px">{{corrLocalize('riskRating(IG)')}}</h1>
+                </div>
+
+                <div class="col-sm-4">
+                    <h5>
+                        <ng-container *ngIf="detailData &&  detailData.ucrName; else elseTemplate">
+                            {{detailData.ucrName}}
+                        </ng-container>
+                        <ng-template #elseTemplate>
+                            {{showNA}}
+                        </ng-template>
+                    </h5>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-sm-4">
+                    <h1 style="font-weight: bold; margin-bottom: 5px">{{corrLocalize('comments')}}</h1>
+                </div>
+
+                <div class="col-sm-8">
+                    <dx-text-area disabled="true" aria-disabled="false" id="txtComments" [(value)]="detailData.comments"
+                        width="auto%" [height]="75">
+                    </dx-text-area>
+                </div>
+
+            </div>
+
+        </div>
+    </dx-popup>
+</div>

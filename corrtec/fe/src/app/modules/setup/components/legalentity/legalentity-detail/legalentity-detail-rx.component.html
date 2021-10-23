@@ -1,0 +1,123 @@
+<div class="container-fluid">
+  <div class="row justify-content-between">
+      <!-- Container's Row-1 div-->
+      <div id='subTab0' name='subTab' class='col-xs-1 col-sm-3 SubTabSelect' (click)="selectSubTab('subTab0')"></div>
+      <!--<div id='subTab1' name='subTab' class='col-xs-1 col-sm-3 SubTabUnSelect' (click)="selectSubTab('subTab1')">Others</div>-->
+      <div id='divActionNav' class="col-xs-10 col-sm-6">
+
+          <div [hidden]="gIsNew">
+              <div class='d-flex flex-row-reverse'>
+                <corr-detail-navigation [datasource]="'lsGridDS'" (loadDetail)="getDetail()"></corr-detail-navigation>
+                <!-- <input type="button" class='Button' value="{{corrLocalize('go')}}" (click)="goSelectedAction()" /> -->
+                <dx-select-box
+                id="ActionSelection"
+                #ActionSelection
+                [dataSource]="gActionDS"
+                displayExpr="action"
+                valueExpr="action"
+                [(value)]="gActionSelected"
+                placeholder="Actions..."
+                (onItemClick)="detailForm.ngSubmit.emit()"
+                [showClearButton]="false"
+                width="120px"
+            >
+    </dx-select-box>
+                <!-- <input type="button" class='Button' value="{{corrLocalize('verify')}}" (click)="verify()" />
+                <input type="button" form="ngForm" *ngIf="checkPrv(20)" class='Button' value="{{corrLocalize('update')}}" (click)="detailForm.ngSubmit.emit('update')" />
+                    <input type="button" class='Button' value="{{corrLocalize('new')}}" (click)="create()" />
+                    <input type="button" class='Button' value="{{corrLocalize('back')}}" (click)="showGrid()" /> -->
+              </div>
+          </div>
+          <div [hidden]="!gIsNew">
+              <div class='d-flex flex-row-reverse'>
+                <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+                <input type="button" form="ngForm"  class='Button' value="{{corrLocalize('save')}}" (click)="detailForm.ngSubmit.emit('save')" />
+              </div>
+          </div>
+
+   </div>
+
+
+  </div> <!-- Container's Row-1 div-->
+
+  <div class="row">
+      <!-- Container's Row-2 div-->
+
+      <div class="container-fluid" style="height: 67vh; overflow-y: auto; overflow-x: hidden;">
+          <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+
+
+            <div class="row">
+                <div class="col-sm-12  ct-with-icon" style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                    <mat-icon class="ct-mat-icon-DetailInfoMessage" >info</mat-icon>
+                        <span class="ct-Detail-info">{{corrLocalize('pleaseMakeSureYouHaveCompletedAllRequiredFieldsToContinueToNextSectionPressTheNextTabToTheRight')}}</span>
+                </div>
+            </div>
+
+
+
+                <div id="divSubTab0" *ngIf="selectedSubTab === 'subTab0'">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('sysGenId')}}</div>
+                    <div class="col-xs-12 col-sm-6 col-md-3" >
+                        <input  type="text"
+                        formControlName="sysSeq"
+                        class="form-control"
+                        readonly = "true" />
+                    </div>
+                    <div class="col-xs-24 col-sm-12 col-md-6" ></div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('legalEntityCode')}} *</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                            <input id="txtCode"
+                            formControlName="leCode"
+                              class="form-control"
+                              [ngClass]="{ 'is-invalid': submitted && f.leCode.errors }"
+                              maxLength="'16'" placeholder="{{corrLocalize('enterLegalEntityCode')}}"
+                                 />
+                                 <div *ngIf="submitted && f.leCode.errors" class="invalid-feedback">
+                                  <div *ngIf="f.leCode.errors.required">{{corrLocalize('CodeIsRequired')}}</div>
+                                  <div *ngIf="f.leCode.errors.maxlength">{{corrLocalize('codeMustNotBeGreaterThan16Characters')}}</div>
+                                  <div *ngIf="f.leCode.errors.pattern">{{corrLocalize('legalEntityCodeMustContainOnlyAlphabets')}}</div>
+                              </div>
+
+                        </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('status')}}</div>
+                      <div class="col-xs-12 col-sm-6 col-md-3">
+                            <input
+                                id="txtStatusDescr"
+                                formControlName="statusDescr"
+                                class="form-control-plaintext"
+                                readOnly="'readOnly'"
+                                />
+                          </div>
+
+                      <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label">{{corrLocalize('legalEntityName')}} *</div>
+                      <div class="col-xs-12 col-sm-6 col-md-9">
+                            <input
+                                id="txtName"
+                                formControlName="leName"
+                                class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.leName.errors }"
+                                placeholder="{{corrLocalize('enterLegalEntityName')}}"
+                                width="100%" />
+
+                              <div *ngIf="submitted && f.leName.errors" class="invalid-feedback">
+                                  <div *ngIf="f.leName.errors.required">{{corrLocalize('nameisRequired')}}</div>
+                                  <div *ngIf="f.leName.errors.maxlength">{{corrLocalize('nameMustNotBeMoreThan35Characters')}}</div>
+                              </div>
+                          </div>
+
+
+
+                  </div> <!-- Form's Container's Row-1 div-->
+              </div> <!-- Form's Container's SubTab div-->
+
+          </form>
+      </div> <!-- Form's Container's div-->
+
+  </div> <!-- Container's Row-2 div-->
+</div> <!-- Container's div-->
+
+

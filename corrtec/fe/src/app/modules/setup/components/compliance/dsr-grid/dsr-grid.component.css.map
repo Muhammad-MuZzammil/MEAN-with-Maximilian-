@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "",
+    "sources": [
+        "dsr-grid.component.scss"
+    ],
+    "names": [],
+    "file": "dsr-grid.component.css"
+}

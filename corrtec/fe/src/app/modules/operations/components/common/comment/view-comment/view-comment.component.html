@@ -1,0 +1,108 @@
+<div class="container-fluid">
+
+    <dx-popup #lookupPopUp minHeight="600" [showTitle]="true" title='Insert / View Comments'
+        [dragEnabled]="true" [closeOnOutsideClick]="true" (onHiding)="closePopup($event)" [resizeEnabled]="true"
+        [(visible)]="dynamicLookupVisible">
+        <div id="scrollview-demo">
+            <dx-scroll-view #scrollView id="scrollview">
+        <div *ngIf="hideInsertSection">
+            <corr-insert-comment></corr-insert-comment>
+        </div>
+        <div style="height: 25px;"></div>
+        <div class="container-fluid">
+            <div class="row">
+                <dx-data-grid id="gridContainer" #lookupGrid [dataSource]="gLookupDS" [twoWayBindingEnabled]="false"
+                    [rowAlternationEnabled]="true" [showColumnLines]="true" [showRowLines]="true" [showBorders]="true"
+                    [columnHidingEnabled]="false" [remoteOperations]="false" [allowColumnReordering]="true"
+                    [allowColumnResizing]="true" (onContentReady)="contentReady($event)"
+                    (onCellClick)="selectRecord($event)">
+
+                    <dxo-filter-row [visible]="false" [applyFilter]="'auto'">
+                    </dxo-filter-row>
+                    <dxo-header-filter [visible]="false">
+                    </dxo-header-filter>
+
+                    <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+                    <dxo-pager [showPageSizeSelector]="true" [allowedPageSizes]="gGridPageOptions" [showInfo]="true">
+                    </dxo-pager>
+                    <dxo-search-panel [highlightSearchText]="false" [visible]="true" [highlightCaseSensitive]="true">
+                    </dxo-search-panel>
+                    <dxo-group-panel [visible]="false"></dxo-group-panel>
+                    <dxo-grouping [autoExpandAll]="false"></dxo-grouping>
+                    <dxo-selection mode="single"></dxo-selection>
+
+                    <!-- <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel> -->
+
+                    <dxi-column dataField="siteCode" [caption]="corrLocalize('siteCode')" dataType="string"
+                        cellTemplate="codeDataTemplate" (onCellClick)="selectRecord($event)">
+                    </dxi-column>
+
+                    <div *dxTemplate="let cell of 'codeDataTemplate'">
+                        <div style="color:blue; cursor:pointer">
+                            {{cell.text}}</div>
+                    </div>
+
+                    <!-- dataField = user id -->
+                    <dxi-column dataField="commentUserName" [caption]="corrLocalize('userID')" dataType="string">
+                    </dxi-column>
+
+                    <!-- dataField = date/time -->
+                    <dxi-column dataField="commentTimeStamp" [caption]="corrLocalize('actionDatetime')"
+                        dataType="string">
+                    </dxi-column>
+
+                    <!-- dataField = system ref. no -->
+                    <dxi-column dataField="parentDealSysSeq" [caption]="corrLocalize('systemRefNo')" dataType="string">
+                    </dxi-column>
+
+                    <!-- dataField = deal type -->
+                    <dxi-column dataField="parentDealType" [caption]="corrLocalize('DealType')" dataType="string"
+                        cellTemplate="codeDataTemplate2">
+                    </dxi-column>
+
+                    <div *dxTemplate="let cell of 'codeDataTemplate2'">
+                        <div>
+                            {{checkOperationType(cell.data)}}
+                        </div>
+                    </div>
+
+                    <!-- dataField = comment type -->
+                    <dxi-column dataField="commentType" [caption]="corrLocalize('commentType')" dataType="string"
+                        cellTemplate="codeDataTemplate3">
+                    </dxi-column>
+
+                    <div *dxTemplate="let cell of 'codeDataTemplate3'">
+                        <div *ngIf="cell.text == 0">
+                            Standard Comments
+                        </div>
+                        <div *ngIf="cell.text == 1">
+                            Manual Comments
+                        </div>
+                    </div>
+
+                    <!-- dataField = comments -->
+                    <dxi-column dataField="commentText" [caption]="corrLocalize('comments')" dataType="string">
+                    </dxi-column>
+
+                    <!-- dataField = deal status at comments -->
+                    <dxi-column [caption]="corrLocalize('dealStatusAtComments')" dataField="parentDealStatusDescr"
+                        dataType="string">
+                    </dxi-column>
+
+                    <!-- dataField = status at comments  -->
+                    <dxi-column [caption]="corrLocalize('statusAtComments')" dataField="commentStatus" dataType="string">
+                    </dxi-column>
+
+                    <dxo-scrolling mode="standard">
+                        <!-- or "virtual" | "infinite" -->
+                    </dxo-scrolling>
+
+
+                </dx-data-grid>
+            </div><!-- Container's Row-2 div-->
+        </div>
+        </dx-scroll-view>
+        </div>
+    </dx-popup>
+
+</div>

@@ -1,0 +1,85 @@
+
+<div class="container-fluid">
+  <div  class="row">
+    <dx-data-grid
+    [dataSource]="gridDataSource"
+    [showBorders]="true"
+    [allowColumnReordering]="true"
+    [allowColumnResizing]="true"
+    [twoWayBindingEnabled]="false"
+    [showRowLines]="true"
+    (onContentReady)="contentReady($event)"
+    (onRowPrepared)="onRowPrepared($event)"
+    (onToolbarPreparing)="onToolbarPreparing($event)"
+    [columnAutoWidth]="true"
+    [wordWrapEnabled]="true"
+    >
+
+   <dxo-selection mode="single"></dxo-selection>
+   <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+   <dxo-load-panel [enabled]="true"></dxo-load-panel>
+
+   <dxo-filter-row
+   [visible]="false"
+   [applyFilter]="'auto'"></dxo-filter-row>
+   <dxo-header-filter
+
+   [visible]="false"></dxo-header-filter>
+   <dxo-paging [pageSize]="gGridPageSize"></dxo-paging>
+   <dxo-pager
+       [showPageSizeSelector]="false"
+       [allowedPageSizes]="gGridPageOptions"
+       [showInfo]="true">
+   </dxo-pager>
+   <dxo-search-panel
+     [visible]="true" [(text)]="searchText"
+     [highlightCaseSensitive]="true"
+    ></dxo-search-panel>
+
+
+
+    <dxi-column caption="Limit" dataField="codeValueDesc"   >
+
+    </dxi-column>
+     <dxi-column dataField="ctryCodeName" groupCellTemplate="selectCellTemplate" [autoExpandGroup]="true" [groupIndex]="0" >
+    </dxi-column>
+    <dxi-column   alignment="right"  dataField="cummAllocCV" caption="Allocated" ></dxi-column>
+    <dxi-column   alignment="right"  dataField="availableRes"  caption="Available Reserved"></dxi-column>
+    <dxi-column   alignment="right"  dataField="blkAmtCV" caption="Blocked"  ></dxi-column>
+    <dxi-column   alignment="right"  dataField="utlzAmtCV" caption="Utilized"></dxi-column>
+    <dxi-column   alignment="right"  dataField="mtgAmtCv" caption="Mitigated"></dxi-column>
+    <dxi-column   alignment="right"  dataField="totalAlloc"  caption="Total Allocation" [visible]="false"></dxi-column>
+    <dxi-column   alignment="right"  dataField="tempAllocCV" caption="Temp Allocation" [visible]="false" ></dxi-column>
+
+
+    <dxi-column   alignment="right"  dataField="availableAmt" caption="Available" [visible]="false" ></dxi-column>
+    <dxi-column   alignment="right"  dataField="submitAmtCV" caption="Submited" [visible]="false"></dxi-column>
+    <dxi-column   alignment="right"  dataField="nonCummAllocCV"caption="Non-Commulative" [visible]="false" ></dxi-column>
+    <dxi-column   alignment="left"  dataField="status" cellTemplate="cutomcellTemplate"    caption="Status"  ></dxi-column>
+    <dxi-column dataField="statusDescr"        width="0" alignment="left"  ></dxi-column>
+
+  <div *dxTemplate="let data of 'selectCellTemplate'" style="box-align: right">
+    <!-- <div style="color:blue;"> {{(data.row.isExpanded!==true) {data.row.isExpanded=true } else {data.row.isExpanded=false}}} </div>  -->
+    <div  style="color:blue;"> <u style="cursor:pointer" (click)="loadDetail(data)" >{{data.text}} </u> </div>
+
+  </div>
+  <div *dxTemplate="let row of 'cutomcellTemplate'" >
+    <div>   </div>
+  </div>
+  <dxo-summary>
+    <dxi-group-item
+        column="status"
+        summaryType="avg"
+        [customizeText]="customizeTextFun"
+        [showInGroupFooter]="false"
+        [alignByColumn]="true"
+        >
+    </dxi-group-item>
+  </dxo-summary>
+    <dxo-grouping #expand [autoExpandAll]="true"></dxo-grouping>
+    </dx-data-grid>
+
+  </div><!-- Container's Row-2 div-->
+
+  </div>
+

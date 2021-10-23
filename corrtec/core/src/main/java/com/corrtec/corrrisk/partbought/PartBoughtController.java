@@ -1,0 +1,1042 @@
+package com.corrtec.corrrisk.partbought;
+
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
+
+import javax.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Sort.Direction;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.UriComponentsBuilder;
+
+import com.corrtec.core.common.CorrRiskResponse;
+import com.corrtec.core.common.EnmSysStatus;
+import com.corrtec.core.common.GridRequestObject;
+import com.corrtec.core.configuration.params.sysParams.SysParamsModel;
+import com.corrtec.core.configuration.params.sysParams.SysParamsService;
+import com.corrtec.core.exception.CorrCustomException;
+import com.corrtec.corrrisk.autoapprovalrule.AutoApprovalRuleService;
+import com.corrtec.corrrisk.common.AppResrvDtoInterface;
+import com.corrtec.corrrisk.common.CPViewMoreDetailDto;
+import com.corrtec.corrrisk.common.DAAdealRequestModel;
+import com.corrtec.corrrisk.common.DetailScreenCountsDto;
+import com.corrtec.corrrisk.common.EnumDealType;
+import com.corrtec.corrrisk.common.OpGridRequestObject;
+import com.corrtec.corrrisk.common.ValidityOfApprovalDataDto;
+import com.corrtec.corrrisk.common.constants.ConstDealType;
+import com.corrtec.corrrisk.common.dealdistributionrequest.DlDistRequestService;
+import com.corrtec.corrrisk.common.deallock.DealLockDetailDto;
+import com.corrtec.corrrisk.common.deallock.DealLockService;
+import com.corrtec.corrrisk.common.enums.EnumStatusModePolicy;
+import com.corrtec.corrrisk.common.excessapprovalrequest.ExcessApprovalRequestService;
+import com.corrtec.corrrisk.daa.common.DAALimitExposureDto;
+import com.corrtec.corrrisk.dealaction.partbought.DealActionPartBought;
+import com.corrtec.corrrisk.transaction.DealAllCommentRestrictionDto;
+import com.corrtec.corrrisk.transaction.TransLACDto;
+import com.corrtec.corrrisk.transaction.TransactionLookupValChecksDto;
+import com.corrtec.corrrisk.transaction.TransactionBidLookupDto;
+import com.corrtec.corrrisk.transaction.TransactionDetailDto;
+import com.corrtec.corrrisk.transaction.TransactionDistributionDto;
+import com.corrtec.corrrisk.transaction.TransactionGridDto;
+import com.corrtec.corrrisk.partbought.DealLimitGlobalPositionDto;
+import com.corrtec.corrrisk.paymenteffect.EnmPrivType;
+import com.corrtec.corrrisk.paymenteffect.PaymentEffectService;
+import com.corrtec.corrrisk.transaction.TransactionModel;
+import com.corrtec.corrrisk.violations.common.dtos.LimitCheckDetailWindowDto;
+import com.corrtec.corrrisk.violations.common.dtos.LimitCheckWindowDto;
+
+/**
+ * @author abdul hadi
+ *
+ */
+@RestController
+@RequestMapping("/partbought")
+public class PartBoughtController {
+
+	@Autowired
+	private MessageSource messageSource;
+	private PaymentEffectService paymentEffectService; //
+	private PartBoughtService partBoughtService; //
+	private PartBoughtMapper partBoughtMapper; //
+	private DealActionPartBought dealActionPartBought; //
+	private DlDistRequestService dlDistRequestService; //
+	private ExcessApprovalRequestService excessAppReqService; //
+	private DealLockService dealLockService; //
+	
+	private AutoApprovalRuleService autoApprovalService; //
+	private SysParamsService sysParamsService;
+	
+	@Autowired
+	public PartBoughtController(PartBoughtService partBoughtService, PartBoughtMapper partBoughtMapper,
+			DealActionPartBought dealActionPartBought,DlDistRequestService dlDistRequestService,
+			ExcessApprovalRequestService excessAppReqService, AutoApprovalRuleService autoApprovalService, 
+			PaymentEffectService paymentEffectService, DealLockService dlLockService,SysParamsService sysParamsService) {
+
+		this.partBoughtMapper = partBoughtMapper;
+		this.partBoughtService = partBoughtService;
+		this.dealActionPartBought = dealActionPartBought;
+		this.dlDistRequestService= dlDistRequestService;
+		this.excessAppReqService = excessAppReqService;
+		this.autoApprovalService = autoApprovalService;
+		this.paymentEffectService = paymentEffectService;
+		this.dealLockService = dlLockService;
+		this.sysParamsService = sysParamsService;
+	}
+
+	@GetMapping(value = "/{id}")
+	public ResponseEntity<CorrRiskResponse> getDetail(@RequestHeader("locale") Locale locale, @PathVariable long id) {
+
+		dealLockService.releaseAllLocks(EnumDealType.PB.getDealTypeSysSeq());
+
+		PartBoughtModel model = partBoughtService.getDetail(id);
+
+		PartBoughtDetailDto Dto = ConvertPartBoughtModelToPartBoughtDetailDto(model);
+
+		CorrRiskResponse response = new CorrRiskResponse(Dto, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+	}
+
+ 	//This will fill Deal Locked Data into Dto
+	public PartBoughtDetailDto ConvertPartBoughtModelToPartBoughtDetailDto(PartBoughtModel trxPbModel) {
+	
+		PartBoughtDetailDto tempModel = partBoughtMapper.partBoughtModelToPartBoughtDetailDto(trxPbModel);
+		
+		
+		if (partBoughtService.getIsLockExists(trxPbModel.getSysSeq())==1) {
+			
+			DealLockDetailDto tempDealLockDetailDto=  dealLockService.getDealLockDetailDto(trxPbModel.getSysSeq());
+			tempModel.setIsLock(partBoughtService.getIsLockExists(trxPbModel.getSysSeq()));
+			tempModel.setLockBySysSeq( tempDealLockDetailDto.getLockBySysSeq());
+			tempModel.setLockByUsername(tempDealLockDetailDto.getLockByUserName());
+			tempModel.setLockId( tempDealLockDetailDto.getLockId());
+			tempModel.setLockOn( tempDealLockDetailDto.getLockOn());
+			tempModel.setIsExplicitLock(tempDealLockDetailDto.getIsExplicitLock());
+			tempModel.setIsLockByMe(tempDealLockDetailDto.getIsLockByMe());
+			tempModel.setIsLockByOtherUser(tempDealLockDetailDto.getIsLockByOtherUser());
+			tempModel.setName(tempDealLockDetailDto.getName());
+		}
+		tempModel.setDlDistReqCounts(partBoughtService.getIsDlDistRequestExists(trxPbModel.getSysSeq()));
+		
+		
+		return tempModel;
+	}
+
+	@GetMapping(value = "/{id}/exposure")
+	public ResponseEntity<CorrRiskResponse> fetchDealExposures(@PathVariable long id) {
+
+		List<DAALimitExposureDto> dtoExposure = partBoughtService.fetchDealExposureConslidated(id);
+		CorrRiskResponse response = new CorrRiskResponse(dtoExposure, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping(value = "/grid")
+	public ResponseEntity<CorrRiskResponse> getGrid(@RequestHeader("locale") Locale locale,
+			@RequestBody OpGridRequestObject gridRequestObject) {
+
+		Pageable pageable;
+		if (gridRequestObject.getSort() != null)
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize(),
+					Sort.by((gridRequestObject.getSort().isDesc()) ? Direction.DESC : Direction.ASC,
+							getFieldByModelName(gridRequestObject.getSort().getSelector().toString())));
+		else
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize());
+// To disable the paging
+		// TODO: ???? Do we need to disable paging in the Transaction (and Other
+		// Operations Module)
+		pageable = Pageable.unpaged();
+		// TODO: Do we have to pass folder ID ??
+		Page<PartBoghtGridDto> grid;  
+		
+		if(gridRequestObject.getMenuSysSeq() == null)
+		{
+			grid = partBoughtService.getGridLookup(pageable,gridRequestObject.getUserSysSeq(),gridRequestObject.getDealSysSeq());
+		}else {
+			grid = partBoughtService.getGrid(pageable, gridRequestObject.getMenuSysSeq(),gridRequestObject.getUserSysSeq(), gridRequestObject.getDealSysSeq());
+			if(gridRequestObject.getTrxSysSeq() != null)
+			{
+				if(partBoughtService.getIsLockExists(gridRequestObject.getDealSysSeq()) == 1)
+				{
+					dealLockService.releaseAutoLock(gridRequestObject.getDealSysSeq(), gridRequestObject.getUserSysSeq());
+				}
+			}
+		}
+		
+		Page<PartBoghtGridDto> pagedResponse = new PageImpl<>(grid.stream().distinct().collect(Collectors.toList()), pageable, grid.getTotalElements());
+		
+		CorrRiskResponse response = new CorrRiskResponse(pagedResponse, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping(value = "/parentlookupgrid/grid")
+	public ResponseEntity<CorrRiskResponse> getLinkToBidDeals(@RequestHeader("locale") Locale locale,
+			@RequestBody OpGridRequestObject gridRequestObject) {
+
+		Pageable pageable;
+		if (gridRequestObject.getSort() != null)
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize(),
+					Sort.by((gridRequestObject.getSort().isDesc()) ? Direction.DESC : Direction.ASC,
+							getFieldByModelName(gridRequestObject.getSort().getSelector().toString())));
+		else
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize());
+// To disable the paging
+		// TODO: ???? Do we need to disable paging in the Transaction (and Other
+		// Operations Module)
+		pageable = Pageable.unpaged();
+		// TODO: Do we have to pass folder ID ??
+		Page<PartBoghtGridDto> grid;  
+		
+		int isDetached = (int) gridRequestObject.getLookupArgs().get("isDetached");
+		grid = partBoughtService.getParentLookupGrid(pageable,gridRequestObject.getUserSysSeq(),gridRequestObject.getDealSysSeq(),isDetached);
+		
+		
+		Page<PartBoghtGridDto> pagedResponse = new PageImpl<>(grid.stream().distinct().collect(Collectors.toList()), pageable, grid.getTotalElements());
+		
+		CorrRiskResponse response = new CorrRiskResponse(pagedResponse, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping(value = "/lookup")
+	public ResponseEntity<CorrRiskResponse> getlookup(@RequestHeader("locale") Locale locale,
+			@RequestBody GridRequestObject gridRequestObject) {
+		Pageable pageable;
+		if (gridRequestObject.getSort() != null)
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize(),
+					Sort.by((gridRequestObject.getSort().isDesc()) ? Direction.DESC : Direction.ASC,
+							getFieldByModelName(gridRequestObject.getSort().getSelector().toString())));
+		else
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize());
+
+		pageable = Pageable.unpaged();
+		Long leSysSeq;
+
+		if (((gridRequestObject.getLookupArgs().get("leSysSeq").toString()) == null)
+				| (gridRequestObject.getLookupArgs().get("leSysSeq").toString().length() == 0))
+			leSysSeq = null;
+		else
+			leSysSeq = Long.parseLong(gridRequestObject.getLookupArgs().get("leSysSeq").toString());
+
+		Page<PartBoughtLookupDto> pagedResponse = partBoughtService.fillPartBoughtLookupDto(leSysSeq, pageable);
+
+		CorrRiskResponse response = new CorrRiskResponse(pagedResponse, HttpStatus.OK);
+		return ResponseEntity.ok(response);
+
+	}
+	
+	////////////////////////////TRANS LOOKUP BASED ON NATIVE SQL //////////////////////////
+	///////////////////////////////////////////////////////////////////////////////////////
+	@PostMapping(value = "/validation/lookup")
+	public ResponseEntity<CorrRiskResponse> lookupvalidationchecks(@RequestHeader("locale") Locale locale,
+			@RequestBody GridRequestObject gridRequestObject) {
+		Pageable pageable;
+		if (gridRequestObject.getSort() != null)
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize(),
+					Sort.by((gridRequestObject.getSort().isDesc()) ? Direction.DESC : Direction.ASC,
+							getFieldByModelName(gridRequestObject.getSort().getSelector().toString())));
+		else
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize());
+
+		pageable = Pageable.unpaged();
+		Long leSysSeq;
+
+		if (((gridRequestObject.getLookupArgs().get("leSysSeq").toString()) == null)
+				| (gridRequestObject.getLookupArgs().get("leSysSeq").toString().length() == 0))
+			leSysSeq = null;
+		else
+			leSysSeq = Long.parseLong(gridRequestObject.getLookupArgs().get("leSysSeq").toString());
+
+		List<TransactionLookupValChecksDto> pagedResponse = partBoughtService.lookupvalidationchecks(leSysSeq,EnumStatusModePolicy.ApproveAndBookedDeals.getStatusModePolicyCode());
+
+		CorrRiskResponse response = new CorrRiskResponse(pagedResponse, HttpStatus.OK);
+		return ResponseEntity.ok(response);
+
+	}
+	/////////////////////// end of trans lookup based on native sql ////////////////////////
+	
+
+	@GetMapping(value = "/distribution/{id}")
+	public ResponseEntity<CorrRiskResponse> getDetailPartBoughtDistribution(@RequestHeader("locale") Locale locale,
+			@PathVariable long id) {
+
+		PartBoughtDistributionDto partBoughtDistributionDto = partBoughtService.fillPartBoughtDistributionDto(id);
+//		if(transactionDistributionDto.getIsFunded() == 1)
+//		{
+//			transactionDistributionDto.setProdCategory("Unfunded");
+//		}
+//		else if (transactionDistributionDto.getIsFunded() == 2)
+//		{
+//			transactionDistributionDto.setProdCategory("Funded");;
+//		}
+		CorrRiskResponse response = new CorrRiskResponse(partBoughtDistributionDto, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+
+	}
+	
+	@GetMapping(value = "/distributionamend/{id}")
+	public ResponseEntity<CorrRiskResponse> getDetailPartBoughtDistributionAmnd(@RequestHeader("locale") Locale locale,
+			@PathVariable long id) {
+
+		PartBoughtDistributionDto partBoughtDistributionDto = partBoughtService.fillPartBoughtDistributionAmndDto(id);
+//		if(transactionDistributionDto.getIsFunded() == 1)
+//		{
+//			transactionDistributionDto.setProdCategory("Unfunded");
+//		}
+//		else if (transactionDistributionDto.getIsFunded() == 2)
+//		{
+//			transactionDistributionDto.setProdCategory("Funded");;
+//		}
+		CorrRiskResponse response = new CorrRiskResponse(partBoughtDistributionDto, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+
+	}
+	
+	
+
+	@PostMapping("")
+	public ResponseEntity<CorrRiskResponse> add(@RequestHeader("locale") Locale locale,
+			@RequestBody @Valid PartBoughtDetailDto model, UriComponentsBuilder ucb) {
+
+		PartBoughtModel modelobj = null;
+		modelobj = partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		modelobj = partBoughtService.add(modelobj);
+
+		CorrRiskResponse response;
+		if (modelobj == null) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskAdd", null, locale);
+			response = new CorrRiskResponse(modelobj.getSysSeq(), HttpStatus.CREATED, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PutMapping("")
+
+	public ResponseEntity<CorrRiskResponse> update(@RequestHeader("locale") Locale locale,
+			@RequestBody @Valid PartBoughtDetailDto model, UriComponentsBuilder ucb) {
+
+		PartBoughtModel modelobj = null;
+		modelobj = partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		modelobj = partBoughtService.update(modelobj);
+
+		CorrRiskResponse response;
+		if (modelobj == null) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskModify", null, locale);
+			response = new CorrRiskResponse(modelobj.getSysSeq(), HttpStatus.OK, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+	}
+
+	@GetMapping(value = "/cpviewmore/{id}/{branchid}")
+	public ResponseEntity<CorrRiskResponse> getCPViewMoreDetail(@RequestHeader("locale") Locale locale,
+			@PathVariable long id, @PathVariable long branchid) {
+
+		CPViewMoreDetailDto trxCPViewMoreDetailDto = partBoughtService.getCPViewMoreDetail(id, branchid);
+
+		CorrRiskResponse response = new CorrRiskResponse(trxCPViewMoreDetailDto, HttpStatus.OK);
+		return ResponseEntity.ok(response);
+
+	}
+
+	@DeleteMapping("/{id}")
+	public ResponseEntity<CorrRiskResponse> delete(@RequestHeader("locale") Locale locale, @PathVariable long id,
+			@RequestParam("versionNo") int versionNo) {
+		dealLockService.releaseAllLocks(EnumDealType.PB.getDealTypeSysSeq());
+		partBoughtService.delete(id, versionNo);
+		String message = messageSource.getMessage("Object.tskDelete", null, locale);
+		return ResponseEntity.ok(new CorrRiskResponse("", HttpStatus.OK, message, false));
+	}
+
+	private String getFieldByModelName(String fieldobj) {
+
+		String FieldCheck = fieldobj;
+
+		// TODO: More to be added because Transaction's Grid has other <Name> fields
+		// from
+		// other parent objects
+		if (FieldCheck.equals("statusDescr"))
+			return "statusModel.statusDescr";
+		else
+			return FieldCheck;
+	}
+
+	@GetMapping(value = "/{id}/lac")
+	public ResponseEntity<CorrRiskResponse> getPartBoughtLAC(@PathVariable long id) {
+
+		List<TransLACDto> lacDtos = partBoughtService.getTransLAC(id);
+
+		CorrRiskResponse response = new CorrRiskResponse(lacDtos, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+
+	}
+
+	//@GetMapping(value = "/{id}/commitedrestrictions")
+	@GetMapping(value = "/{id}/commitedrestrictions/{leSysSeq}")
+	public ResponseEntity<CorrRiskResponse> getDealLimitCommentRestriction(@RequestHeader("locale") Locale locale, @PathVariable long id, @PathVariable long leSysSeq) {
+
+		List<DealAllCommentRestrictionDto> commentRestrictionDtos = partBoughtService.getDealLimitCommentRestriction(id,leSysSeq);
+
+		CorrRiskResponse response = new CorrRiskResponse(commentRestrictionDtos, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+
+	}
+	
+	@GetMapping(value = "/{id}/lacglobalposition")
+	public ResponseEntity<CorrRiskResponse> getLimitGlobalPosition(@RequestHeader("locale") Locale locale, @PathVariable long id) {
+
+		List<DealLimitGlobalPositionDto> dealLimitGlobalPositionDtos = partBoughtService.getLimitGlobalPosition(id);
+
+		CorrRiskResponse response = new CorrRiskResponse(dealLimitGlobalPositionDtos, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+
+	}	
+
+	@GetMapping(value = "/{id}/limitcheck")
+	public ResponseEntity<CorrRiskResponse> getLimitCheck(@RequestHeader("locale") Locale locale,
+			@PathVariable long id) {
+
+		LimitCheckWindowDto limitCheckWindowDto = partBoughtService.getLimitCheck(id, null, false);
+
+		CorrRiskResponse response = new CorrRiskResponse(limitCheckWindowDto, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+
+	}
+	
+	@GetMapping(value = "/{id}/appviolations/{dealViolationSysSeq}")
+	public ResponseEntity<CorrRiskResponse> getLimitCheck(@RequestHeader("locale") Locale locale,
+			@PathVariable long id, @PathVariable Long dealViolationSysSeq) {
+
+		LimitCheckWindowDto limitCheckWindowDto = partBoughtService.getLimitCheck(id, dealViolationSysSeq, false);
+
+		CorrRiskResponse response = new CorrRiskResponse(limitCheckWindowDto, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+
+	}
+
+
+//	@PostMapping("/submit")
+//	public ResponseEntity<CorrRiskResponse> submit(@RequestHeader("locale") Locale locale,
+//			@RequestBody @Valid PartBoughtDetailDto model, UriComponentsBuilder ucb) {
+//
+//		PartBoughtModel retModel = null;
+//		PartBoughtModel modelobj = partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+//
+//		retModel = partBoughtService.submit(modelobj);
+//
+//		CorrRiskResponse response;
+//		if (retModel == null) {
+//			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+//		} else {
+//			String message = messageSource.getMessage("Object.tskSubmit", null, locale);
+//			response = new CorrRiskResponse(retModel.getSysSeq(), HttpStatus.CREATED, message, false);
+//		}
+//
+//		return ResponseEntity.ok(response);
+//
+//	}
+
+	@PostMapping("/submit")
+	public ResponseEntity<CorrRiskResponse> submit(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+	
+		boolean bSuccess = false;
+		boolean bAutoApprovalSuccess = false;
+		long recId;
+		int isBidDeal;
+		int dealTypeSysSeq = ConstDealType.PB; //always PB for Participation Bought
+		Long bidTrxSysSeq = null;
+		
+		CorrRiskResponse response;
+		DAAdealRequestModel model = null;
+		
+		recId = daaDealRequestModel.getLongData().get("sysSeq");
+		bidTrxSysSeq = daaDealRequestModel.getLongData().get("bidTrxSysSeq");
+		
+		isBidDeal = daaDealRequestModel.getIntData().get("isBidDeal");
+		
+		// Execute STP workflow for normal Transaction (which is NOT a bid deal) and a Credit deal as well
+		// For credit deals, almost all STP steps are skipped except the Status change and Detached workflow
+		if (isBidDeal == 0) 
+		{
+			PartBoughtModel pbTrxModel = partBoughtService.getDetail2(recId);
+		
+			bAutoApprovalSuccess = autoApprovalService.executeAutoApprovalWorkflow(dealTypeSysSeq, 
+					daaDealRequestModel, pbTrxModel);
+		}
+		
+		//The Submit action should be called in either of the two scenarios
+		// 1) If it is a Bid deal (because STP / Auto Approval would never get executed on a bid deal)
+		// 2) If it is not a Bid deal and the Auto Approval / STP could not get through successfully.
+		if (isBidDeal == 1 || !bAutoApprovalSuccess ) {
+			model = partBoughtService.submit(recId,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+		}		
+		
+	
+		String message = null; 
+		
+		if (!bAutoApprovalSuccess) {
+			message = messageSource.getMessage("Object.tskSubmit", null, locale);
+		}
+		else // if (bAutoApprovalSuccess)
+		{
+			message = messageSource.getMessage("Object.tskSubmitAndApprove", null, locale);
+		}
+				
+		response = new CorrRiskResponse(bSuccess, HttpStatus.CREATED, message, false);
+		return ResponseEntity.ok(response);	
+	
+	}
+
+	@PostMapping("/approve")
+	public ResponseEntity<CorrRiskResponse> approve(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		boolean retModel = true;
+		System.out.println("inside participation bought controller");
+//		retModel = dealActionPartBought.approve(model.getLongData().get("sysSeq"),
+//				EnumDealType.PB , model.getLongData().get("leSysSeq"),
+//				model.getIntData().get("versionNo"));
+		DAAdealRequestModel model = partBoughtService.approve(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+		System.out.println("after approve");
+		CorrRiskResponse response;
+
+		if (model.getLimitCheckWindowDto() != null) {
+			System.out.println("LV-APPROVE Controller");
+			String message = messageSource.getMessage("lc.limitsViolated", null, locale);
+			response = new CorrRiskResponse(model, HttpStatus.CREATED, message, false);
+			return ResponseEntity.ok(response);
+		}
+
+		if (!model.getAppResrvDtos().isEmpty()) {
+			System.out.println("LV-APPROVE Controller");
+			String message = messageSource.getMessage("res.reservationFound", null, locale);
+			response = new CorrRiskResponse(model, HttpStatus.CREATED, message, false);
+			return ResponseEntity.ok(response);
+		}
+
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = "";
+			if (daaDealRequestModel.getLongData().get("secStatus") == (int) EnmSysStatus.First_Approve.getStatusId())
+				message = "Object.tskApproved";
+			else
+				message = "Object.tskFirstApproved";
+			message = messageSource.getMessage(message , null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping("/book")
+	public ResponseEntity<CorrRiskResponse> book(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		boolean retModel = true;
+		System.out.println("inside participation bought controller");
+//		retModel = dealActionPartBought.book(model.getLongData().get("sysSeq"),
+//				EnumDealType.PB , model.getLongData().get("leSysSeq"),
+//				model.getIntData().get("versionNo"));
+//		System.out.println("after book");
+		DAAdealRequestModel model = partBoughtService.book(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+//		
+//		SysParamsModel sysParam =  sysParamsService.getDetail(1);
+//		
+//		if(sysParam.getIsAllowAutoBookDist() != null && sysParam.getIsAllowAutoBookDist().equals(1))
+//		{
+//			partBoughtService.bookActionOnChilds(partBoughtModel);
+//		}
+		
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskBooked", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping("/resubmit")
+	public ResponseEntity<CorrRiskResponse> resubmit(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		boolean retModel = true;
+		boolean bSuccess = false;
+		boolean bAutoApprovalSuccess = false;
+		long recId;
+		int isBidDeal;
+		int dealTypeSysSeq = ConstDealType.PB; //always PB for Participation Bought
+		Long bidTrxSysSeq = null;
+		
+//		CorrRiskResponse response;
+		DAAdealRequestModel model = null;
+		
+		recId = daaDealRequestModel.getLongData().get("sysSeq");
+		bidTrxSysSeq = daaDealRequestModel.getLongData().get("bidTrxSysSeq");
+		
+		isBidDeal = daaDealRequestModel.getIntData().get("isBidDeal");
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.submit(recId,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		// CorrRiskResponse response;
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskReSubmitted", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping("/decline")
+	public ResponseEntity<CorrRiskResponse> decline(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.decline(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskDecline", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+
+	}
+
+	@PostMapping("/decline/{violationSysSeq}")
+	public ResponseEntity<CorrRiskResponse> decline(@RequestHeader("locale") Locale locale,
+			@PathVariable long violationSysSeq, @RequestBody DAAdealRequestModel partBoughtModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		partBoughtModel = partBoughtService.declineAndDeleteViolation(partBoughtModel, violationSysSeq);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskDecline", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+
+	}
+
+	
+	@PostMapping("/cancel")
+	public ResponseEntity<CorrRiskResponse> cancel(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.cancel(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel,false/* pvbIsCallFromBatch */);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskCancel", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+
+	}
+
+	@PostMapping("/pullback")
+	public ResponseEntity<CorrRiskResponse> pullback(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.pullback(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskPulledBack", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+
+	}
+
+	@PostMapping("/rebound")
+	public ResponseEntity<CorrRiskResponse> rebound(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.rebound(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskRebound", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+		return ResponseEntity.ok(response);
+
+	}
+	
+	@PostMapping("/matured")
+	public ResponseEntity<CorrRiskResponse> paid(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel transModel, UriComponentsBuilder ucb) {
+
+		boolean retModel = true;
+		transModel.getIntData().put("CallFromMature", 1);// when call matured at FE
+		
+		PartBoughtOptimizedDetailDto objPartBoughtOptDto = partBoughtService.getPartBoughtOptimizedDetail(transModel.getLongData().get("sysSeq"));
+		if(objPartBoughtOptDto == null || objPartBoughtOptDto.getVersionNo() != transModel.getIntData().get("versionNo"))
+		{
+			throw new CorrCustomException("generic.ConcurrencyException",null);
+		}
+
+		EnmPrivType enmPrivType = paymentEffectService.paid(objPartBoughtOptDto.getSysSeq(),EnumDealType.PB,objPartBoughtOptDto.getLeSysSeq(),objPartBoughtOptDto.getVersionNo(),false/*pvbIsCallFromBatch*/);
+		
+		String message = messageSource.getMessage("Object.tskPaid", null, locale);
+		if(enmPrivType.getTaskID() == EnmPrivType.INPROCESSDU.getTaskID())
+		{
+			message = messageSource.getMessage("payment.VerifyPayment", null, locale);
+		}
+		/// Release DlDistRequest //////////////
+		this.dlDistRequestService.releaseDlDistReqstWithoutChangeStatusOfDeal(transModel.getLongData().get("sysSeq"));
+				 
+		CorrRiskResponse response;
+//		String message = messageSource.getMessage("Object.tskPaid", null, locale);
+		response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		return ResponseEntity.ok(response);
+	}
+
+	@PostMapping("/rollback")
+	public ResponseEntity<CorrRiskResponse> rollback(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.rollback(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskRollback", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+		return ResponseEntity.ok(response);
+
+	}
+
+	@PostMapping("/unbound")
+	public ResponseEntity<CorrRiskResponse> unbound(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.unbound(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskUnbounded", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+		return ResponseEntity.ok(response);
+
+	}
+
+	@PostMapping("/reboundwithreserve")
+	public ResponseEntity<CorrRiskResponse> reboundwithreserve(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.reboundWithReserve(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		
+		if(daaDealRequestModel == null)
+		{
+			retModel = false;
+		}
+		else if (daaDealRequestModel.getLimitCheckWindowDto() != null) {
+			System.out.println("LV-RESERVE Controller");
+			String message = messageSource.getMessage("lc.limitsViolated", null, locale);
+			response = new CorrRiskResponse(daaDealRequestModel, HttpStatus.CREATED, message, false);
+			return ResponseEntity.ok(response);
+		}
+
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskReboundWithReserve", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+		return ResponseEntity.ok(response);
+
+	}
+
+	@PostMapping("/unboundwithunreserve")
+	public ResponseEntity<CorrRiskResponse> unboundWithUnReserve(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		boolean retModel = true;
+
+		DAAdealRequestModel distModel = partBoughtService.unboundWithUnReserve(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskUnboundWithUnReserve", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+
+		return ResponseEntity.ok(response);
+
+	}
+
+	@PostMapping("/reserve")
+	public ResponseEntity<CorrRiskResponse> reserve(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.reserve(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		if(daaDealRequestModel == null)
+		{
+			retModel = false;
+		}
+		else if (daaDealRequestModel.getLimitCheckWindowDto() != null) {
+			System.out.println("LV-RESERVE Controller");
+			String message = messageSource.getMessage("lc.limitsViolated", null, locale);
+			response = new CorrRiskResponse(daaDealRequestModel, HttpStatus.CREATED, message, false);
+			return ResponseEntity.ok(response);
+		}
+
+//		if (!partBoughtModel.getAppResrvDtos().isEmpty()) {
+//			String message = messageSource.getMessage("res.reservationFound", null, locale);
+//			response = new CorrRiskResponse(partBoughtModel, HttpStatus.CREATED, message, false);
+//			return ResponseEntity.ok(response);
+//		}
+
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskReservePartBought", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+		return ResponseEntity.ok(response);
+
+	}
+
+	@PostMapping("/unreserve")
+	public ResponseEntity<CorrRiskResponse> unreserve(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		Boolean retModel = true;
+		// PartBoughtModel modelobj =
+		// partBoughtMapper.partBoughtDetailDtoToPartBoughtModel(model);
+
+		daaDealRequestModel = partBoughtService.unreserve(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+
+		CorrRiskResponse response;
+		if (retModel == false) {
+			response = new CorrRiskResponse("API ERROR OBJECT", HttpStatus.NO_CONTENT, "", true);
+		} else {
+			String message = messageSource.getMessage("Object.tskUnReservePartBought", null, locale);
+			response = new CorrRiskResponse(retModel, HttpStatus.CREATED, message, false);
+		}
+		return ResponseEntity.ok(response);
+
+	}
+	
+	@GetMapping("/bidsummary/{id}")
+	public ResponseEntity<CorrRiskResponse> getBidSummary(@RequestHeader("locale") Locale locale, @PathVariable long id) {
+	
+		
+		PartBoughtBidLookupDto partBoughtBidLookupDto  = partBoughtService.getPartboughtBidLookupDto(id);
+
+		CorrRiskResponse response = new CorrRiskResponse(partBoughtBidLookupDto, HttpStatus.OK);
+
+		return ResponseEntity.ok(response);
+	}
+	/////deal Permit///////////////////////////////
+	@PostMapping("/permit")
+	public ResponseEntity<CorrRiskResponse> dealPermit(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		DAAdealRequestModel model = partBoughtService.dealPermitted(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+		CorrRiskResponse response;
+		String message = messageSource.getMessage("Object.tskPermitted", null, locale);
+		return ResponseEntity.ok(new CorrRiskResponse("", HttpStatus.OK, message, false));
+
+
+	}
+	//deal Decline from awaiting permission
+	@PostMapping("/dealdecline")
+	public ResponseEntity<CorrRiskResponse> dealDecline(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+		DAAdealRequestModel model = partBoughtService.dealDecline(daaDealRequestModel.getLongData().get("sysSeq") ,EnumDealType.PB,daaDealRequestModel.getIntData().get("versionNo"),daaDealRequestModel);
+		CorrRiskResponse response;
+		String message = messageSource.getMessage("Object.tskDeclined", null, locale);
+		return ResponseEntity.ok(new CorrRiskResponse("", HttpStatus.OK, message, false));
+
+
+	}
+
+	///////////////Locking Mechanism///////////////////////////
+	//unlock manual deal lock 
+	@PostMapping("/releaselock")
+	public ResponseEntity<CorrRiskResponse> releaseDealLock(@RequestHeader("locale") Locale locale,
+			@RequestBody DAAdealRequestModel daaDealRequestModel, UriComponentsBuilder ucb) {
+
+	    dealLockService.releaseLock(daaDealRequestModel,EnumDealType.PB);
+		String message = messageSource.getMessage("Object.tskUnlock", null, locale);
+		return ResponseEntity.ok(new CorrRiskResponse("", HttpStatus.OK, message, false));
+
+
+	}
+	
+	@GetMapping(value = "/{id}/childcountdetails")
+	public ResponseEntity<CorrRiskResponse> getDetailScreenCountsTrxPb(@RequestHeader("locale") Locale locale, @PathVariable long id) {
+
+		DetailScreenCountsDto detailScreenCountsDto = partBoughtService.getDetailScreenCountsTrxPb(id);
+
+		CorrRiskResponse response = new CorrRiskResponse(detailScreenCountsDto, HttpStatus.OK);
+		return ResponseEntity.ok(response);
+
+	}
+ 
+	@GetMapping(value = "/{dealSysSeq}/reservations/{leSysSeq}")
+	public ResponseEntity<CorrRiskResponse> getApplicableReservations(@RequestHeader("locale") Locale locale, @PathVariable long dealSysSeq, @PathVariable long leSysSeq) {
+		List<AppResrvDtoInterface> resrv = partBoughtService.getApplicableReservations(dealSysSeq, leSysSeq);
+
+		CorrRiskResponse response = new CorrRiskResponse(resrv, HttpStatus.OK);
+		return ResponseEntity.ok(response);
+
+	}
+	
+	@PutMapping(value = "/{sysSeq}/updatevaliditydate")
+	public ResponseEntity<CorrRiskResponse> updateValidityOfApproval(@RequestHeader("locale") Locale locale,
+			@PathVariable long sysSeq, @RequestBody @Valid ValidityOfApprovalDataDto approvalData,
+			UriComponentsBuilder ucb) {
+
+		partBoughtService.updateValidityDate(sysSeq, approvalData);
+
+		String message = messageSource.getMessage("Object.tskValiditydate", null, locale);
+		return ResponseEntity.ok(new CorrRiskResponse(message, HttpStatus.OK, message, false));
+
+	}
+
+	@PutMapping("/{pbId}/updateValueDate")
+	public ResponseEntity<CorrRiskResponse> updateValueDate(@RequestHeader("locale") Locale locale,
+			@PathVariable long pbId,  UriComponentsBuilder ucb,
+			@RequestParam("valueDate") Date valueDate)
+	{
+		partBoughtService.updateValueDate(pbId, valueDate);
+
+		String message = messageSource.getMessage("Object.tskAddValueDate", null, locale);
+		return ResponseEntity.ok(new CorrRiskResponse(message, HttpStatus.OK, message, false));
+	}
+
+	@PostMapping(value = "/bidlookupvalidationchecks")
+	public ResponseEntity<CorrRiskResponse> bidlookupvalidationchecks(@RequestHeader("locale") Locale locale,
+			@RequestBody GridRequestObject gridRequestObject) {
+		Pageable pageable;
+		if (gridRequestObject.getSort() != null)
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize(),
+					Sort.by((gridRequestObject.getSort().isDesc()) ? Direction.DESC : Direction.ASC,
+							getFieldByModelName(gridRequestObject.getSort().getSelector().toString())));
+		else
+			pageable = PageRequest.of(gridRequestObject.getPage(), gridRequestObject.getSize());
+
+		pageable = Pageable.unpaged();
+		Long leSysSeq;
+
+		if (((gridRequestObject.getLookupArgs().get("leSysSeq").toString()) == null)
+				| (gridRequestObject.getLookupArgs().get("leSysSeq").toString().length() == 0))
+			leSysSeq = null;
+		else
+			leSysSeq = Long.parseLong(gridRequestObject.getLookupArgs().get("leSysSeq").toString());
+
+		List<PartBoughtBidLookupValChecksDto> pagedResponse = partBoughtService.bidlookupvalidationchecks(leSysSeq,EnumStatusModePolicy.ApproveAndBookedDeals.getStatusModePolicyCode());
+
+		CorrRiskResponse response = new CorrRiskResponse(pagedResponse, HttpStatus.OK);
+		return ResponseEntity.ok(response);
+
+	}
+}

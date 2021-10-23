@@ -1,0 +1,43 @@
+<!-- <div [hidden]="hide" [class]="!hideAccordianHtml ? 'card' : 'onlyHtml'">
+  <div
+    [class]="!hideAccordianHtml ? 'card-header bg-color pointerCursor' : 'onlyHtml'"
+    (click)="accordianClicked($event)" 
+  >
+  <span [hidden]="hideAccordianHtml">{{ title  }}</span>
+    
+    <span class="material-icons alignment upArrow" *ngIf="!isExpand" [hidden]="hideAccordianHtml">
+      expand_less
+    </span>
+    <span class="material-icons alignment downArrow" *ngIf="isExpand" [hidden]="hideAccordianHtml">
+      expand_more
+    </span>
+  </div>
+  <div  [class]="!hideAccordianHtml ? 'card-body' : 'onlyHtml'" [hidden]="isHidden" >
+    <ng-content select=".myPanelBody"></ng-content>
+  </div>
+  <div  [hidden]="isHidden" *ngIf="!hideAccordianHtml">
+    <ng-content select=".myPanelFooter"></ng-content>
+  </div>
+</div> -->
+
+<div [hidden]="hide" [class]="getClass() ? 'card' : 'onlyHtml'">
+  <div
+    [class]="getClass() ? 'card-header bg-color pointerCursor' : 'onlyHtml'"
+    (click)="accordianClicked($event)" 
+  >
+  <span [hidden]="!getClass()">{{ title  }}</span>
+    
+    <span class="material-icons alignment upArrow" *ngIf="isExpand" [hidden]="!getClass()">
+      expand_less
+    </span>
+    <span class="material-icons alignment downArrow" *ngIf="!isExpand" [hidden]="!getClass()">
+      expand_more
+    </span>
+  </div>
+  <div  [class]="getClass() ? 'card-body' : 'onlyHtml'" [hidden]="isHidden" >
+    <ng-content select=".myPanelBody"></ng-content>
+  </div>
+  <div  [hidden]="isHidden" *ngIf="getClass()">
+    <ng-content select=".myPanelFooter"></ng-content>
+  </div>
+</div> 

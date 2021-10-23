@@ -1,0 +1,352 @@
+<div class="container-fluid">
+
+                <div class='d-flex flex-row-reverse'>
+                        <dx-select-box id="ActionSelection" #ActionSelection [dataSource]="gActionDS" displayExpr="action"
+                        valueExpr="action" [(value)]="gActionSelected" placeholder="Actions..."
+                        (onItemClick)="detailForm.ngSubmit.emit()" [showClearButton]="false" width="120px">
+                        </dx-select-box>
+                </div>
+
+  <div class="row">
+        
+      <form [formGroup]="gDetailFormSlac" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+
+        <div class="row" style="padding: 1%">
+          
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >
+                <input type="radio" id="actorType" formControlName="actorType" [value]="1010" (change) = "onRadioSelection($event)">
+                {{corrLocalize('countryName')}}
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="row">
+                        <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+
+                                        <dx-autocomplete #countryid id="dxAutoCompletecountry"
+                                        placeholder="Type to search" searchMode="startswith"
+                                        [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                                        valueExpr="ctryName" [(value)]="gDetailDSSlac.ctryactorName"
+                                        (onItemClick)="[itemClickAutolookup($event,'actorctry',lookupControlsMAp), onctryactorLookupSelection()]"
+                                        (change)="clearLookupData('actorctry',lookupControlsMAp)"
+                                        [elementAttr]="{ id: 'dxAutoCompletecountry', class: 'form-control' }"
+                                        [ngClass]="{ 'is-invalid': submitted && s.ctryactorName.errors }"
+                                        [showClearButton]="true" (input)="showAutolookup('country', countryid)"
+                                        formControlName="ctryactorName"
+                                        [disabled]="iscust">
+                                        <div *dxTemplate="let item of 'item'">
+                                            <span>{{item.ctryName}} </span>
+                                        </div>
+                    
+                                        </dx-autocomplete>
+                                
+  
+                                <!-- <input id="txtctryactorName"
+                                formControlName="ctryactorName"
+                                class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && s.ctryactorName.errors }"
+                                [readonly]="iscust"
+                             
+                                /> -->
+                                <div *ngIf="submitted && s.ctryactorName.errors" class="invalid-feedback">
+                                  <div *ngIf="s.ctryactorName.errors.required">{{corrLocalize('codeReq')}}</div>
+                        </div>
+                        </div>
+                        <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                              <dx-button
+                                    icon="search"
+                                    (click)="ShowLookupCountry('country')"
+                                    [disabled] = "iscust">
+                                </dx-button>
+                        </div>
+                </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-12 col-md-6"></div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >{{corrLocalize('LimitType')}}</div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                  <select class=" form-control" (change)="onselectLimitTYpe($event)"  style=" height: 80px; overflow-y: auto; "   multiple [disabled] = "iscust">
+
+                        <option *ngFor="let val of ctryLimitTYpe" value="{{val.lmtTypeCode}}" [selected]="defaultSelection" >{{val.lmtTypeName}}</option>
+          
+                  </select>
+          </div>
+
+          <div class="col-xs-6 col-sm-6 col-md-6"></div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >
+                        <dx-check-box formControlName="isShowRelatedActors" [disabled] = "iscust" [readOnly]="gDetailFormSlac.controls['actorSysSeq'].value == ''? true : false"></dx-check-box>
+                        <!-- <input type="checkbox" id="isShowRelatedActors" formControlName="isShowRelatedActors" [disabled] = "iscust"  > -->
+                        {{corrLocalize('dispalyCustomerLimitsAsWell')}}
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-select-box
+                  class="form-control"
+                  [dataSource]="AsWellLimitData"
+                  displayExpr="val"
+                  valueExpr="id"
+                  formControlName="isShowOnlyAvailable"
+                  [disabled] = "iscust"
+                  [readOnly]="gDetailFormSlac.controls['actorSysSeq'].value == ''? true : false || gDetailFormSlac.controls['isShowRelatedActors'].value == 0 ? true : false">
+                  </dx-select-box>
+          </div>
+
+          <div class="col-xs-6 col-sm-6 col-md-6"></div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >
+                  <input type="radio" id="actorType" formControlName="actorType" [value]="1020" (change) = "onRadioSelection($event)">
+                  {{corrLocalize('counterParty/CustomerName')}}
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                              <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                        <dx-autocomplete #counterpartyid id="dxAutoCompletecounterparty"
+                                        placeholder="Type to search" searchMode="startswith"
+                                        [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                                        valueExpr="cbname" [(value)]="gDetailDSSlac.custactorName"
+                                        (onItemClick)="[itemClickAutolookup($event,'actorcust',lookupControlsMAp), oncustactorLookupSelection()]"
+                                        (change)="clearLookupData('actorcust',lookupControlsMAp)"
+                                        [elementAttr]="{ id: 'dxAutoCompletecounterparty', class: 'form-control' }"
+                                        [ngClass]="{ 'is-invalid': submitted && s.custactorName.errors }"
+                                        [showClearButton]="true" (input)="showAutolookup('counterparty', counterpartyid)"
+                                        formControlName="custactorName"
+                                        [disabled]="!iscust">
+                                        <div *dxTemplate="let item of 'item'">
+                                            <span>{{item.cbname}} </span>
+                                        </div>
+                    
+                                        </dx-autocomplete>
+
+                                      <!-- <input id="txtcustactorName"
+                                      formControlName="custactorName"
+                                      class="form-control"
+                                      [ngClass]="{ 'is-invalid': submitted && s.custactorName.errors }"
+                                     
+                                      [readonly]="!iscust"
+                                      /> -->
+                                      <div *ngIf="submitted && s.custactorName.errors" class="invalid-feedback">
+                                        <div *ngIf="s.custactorName.errors.required">{{corrLocalize('codeReq')}}</div>
+                              </div>
+                              </div>
+                              <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                    <dx-button
+                                          icon="search"
+                                          (click)="ShowLookupCP('counterparty')"
+                                          [disabled] = "!iscust">
+                                      </dx-button>
+                              </div>
+                  </div>
+          </div>
+
+          <div class="col-xs-6 col-sm-6 col-md-6"></div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >{{corrLocalize('LimitType')}}</div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                  <select class=" form-control" (change)="onselectLimitTYpe($event)"  style=" height: 80px; overflow-y: auto; "   multiple [disabled] = "!iscust">
+
+                              <option *ngFor="let val of cpLimitTYpe" value="{{val.lmtTypeCode}}" [selected]="defaultSelectioncp">{{val.lmtTypeName}}</option>
+                
+                  </select>
+          </div>
+
+          <div class="col-xs-6 col-sm-6 col-md-6"></div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >
+                        <dx-check-box formControlName="isShowRelatedActors" [disabled] = "!iscust" [readOnly]="gDetailFormSlac.controls['actorSysSeq'].value == ''? true : false"></dx-check-box>
+                <!-- <input type="checkbox" id="isShowRelatedActors" formControlName="isShowRelatedActors" [disabled] = "!iscust"  > -->
+                  {{corrLocalize('dispalyCountryLimitsAsWell')}}
+                </div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                  <dx-select-box
+                  class="form-control"
+                  [dataSource]="AsWellLimitData"
+                  displayExpr="val"
+                  valueExpr="id"
+                  formControlName="isShowOnlyAvailable"
+                  [disabled] = "!iscust"
+                  [readOnly]="gDetailFormSlac.controls['actorSysSeq'].value == ''? true : false || gDetailFormSlac.controls['isShowRelatedActors'].value == 0 ? true : false">
+                  </dx-select-box>
+          </div>
+
+          <div class="col-xs-6 col-sm-6 col-md-6"></div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >{{corrLocalize('portfolioCapName')}}</div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                              <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                        <dx-autocomplete #portfolioid id="dxAutoCompleteportfolio"
+                                        placeholder="Type to search" searchMode="startswith"
+                                        [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                                        valueExpr="portfolioName" [(value)]="gDetailDSSlac.pfName"
+                                        (onItemClick)="[itemClickAutolookup($event,'portfolio',lookupControlsMAp)]"
+                                        (change)="clearLookupData('portfolio',lookupControlsMAp)"
+                                        [elementAttr]="{ id: 'dxAutoCompleteportfolio', class: 'form-control' }"
+                                        [ngClass]="{ 'is-invalid': submitted && s.pfName.errors }"
+                                        [showClearButton]="true" (input)="showAutolookup('portfoliolimit', portfolioid)"
+                                        formControlName="pfName"
+                                        >
+                                        <div *dxTemplate="let item of 'item'">
+                                            <span>{{item.portfolioName}} </span>
+                                        </div>
+                    
+                                        </dx-autocomplete>
+                                      <!-- <input id="txtpfName"
+                                      formControlName="pfName"
+                                      class="form-control"
+                                      [ngClass]="{ 'is-invalid': submitted && s.portfolioSysSeq.errors }"
+      
+                                      /> -->
+                                     
+                              </div>
+                              <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                    <dx-button
+                                          icon="search"
+                                          (click)="ShowLookupPf('portfoliocaps')">
+                                      </dx-button>
+                              </div>
+                  </div>
+          </div>
+
+          <div class="col-xs-6 col-sm-6 col-md-6"></div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >{{corrLocalize('CCYandAmount')}}</div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                        <div class="row">
+                                        <div class="col-xs-2 col-sm-2 col-md-4 lookup-control" >
+                                                        <dx-autocomplete #currencyid id="dxAutoCompletecurrency"
+                                                        placeholder="Type to search" searchMode="startswith"
+                                                        [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                                                        valueExpr="ccyCode" [(value)]="gDetailDSSlac.slacCcy"
+                                                        (onItemClick)="[itemClickAutolookup($event,'slacccy',lookupControlsMAp)]"
+                                                        (change)="clearLookupData('slacccy',lookupControlsMAp)"
+                                                        [elementAttr]="{ id: 'dxAutoCompletecurrency', class: 'form-control' }"
+                                                        [ngClass]="{ 'is-invalid': submitted && s.slacCcy.errors }"
+                                                        [showClearButton]="true" (input)="showAutolookup('currency', currencyid)"
+                                                        formControlName="slacCcy"
+                                                        >
+                                                        <div *dxTemplate="let item of 'item'">
+                                                            <span>{{item.ccyCode}} </span>
+                                                        </div>
+                                    
+                                                        </dx-autocomplete>
+                                                
+                                                        <!-- <input id="txtslacCcy" 
+                                                        formControlName="slacCcy"
+                                                        class="form-control"
+                                                        [ngClass]="{ 'is-invalid': submitted && s.slacCcy.errors }"
+                                                        (change)="amountCVcalc()"
+                                                        /> -->
+                                                <!-- <div *ngIf="submitted && s.slacCcy.errors" class="invalid-feedback">
+                                                        <div *ngIf="f.slacCcy.errors.required">{{corrLocalize('required')}}</div>
+                                                </div> -->
+
+                                        </div>
+                                        <div class="col-xs-10 col-sm-10 col-md-6"  style="margin: 0%; padding: 0%">
+                                                        <input
+                                                        #amount corrCurrencyDirective precision="2" [inputValue]="amount.value"
+                                                        formControlName="amount"
+                                                        class="form-control-right"
+                                                        [ngClass]="{ 'is-invalid': submitted && s.amount.errors }"
+                                                        (change)="amountCVcalc()"
+                                                        />
+                                                        <!-- <div *ngIf="submitted && s.amount.errors" class="invalid-feedback">
+                                                                <div *ngIf="s.amount.errors.required">{{corrLocalize('required')}}</div>
+                                                        </div> -->
+                                                        </div>
+                                                        <div class="col-xs-2 col-sm-2 col-md-2 lookup-button">
+                                                                        <dx-button
+                                                                        class="form-control"
+                                                                        icon="search"
+                                                                        (click) = "ShowLookupccy('ccyLookup')"
+                                                                      >
+                                                                    </dx-button>
+                                                        </div>
+                                    </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >{{corrLocalize('countervalue')}}</div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                <input id="txtamountCV"
+                #amountCV corrCurrencyDirective precision="2" [inputValue]="amountCV.value"
+                 formControlName="amountCV" class="form-control-plaintext"
+                readOnly="'readOnly'"/>
+          </div>
+
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >{{corrLocalize('agreementName')}}</div>
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                              <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+
+                                        <dx-autocomplete #agreementlimitid id="dxAutoCompleteagreementlimit"
+                                        placeholder="Type to search" searchMode="startswith"
+                                        [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                                        valueExpr="agreementName" [(value)]="gDetailDSSlac.agreementName"
+                                        (onItemClick)="[itemClickAutolookup($event,'agrmnt',lookupControlsMAp), onagractorLookupSelection()]"
+                                        (change)="clearLookupData('agrmnt',lookupControlsMAp)"
+                                        [elementAttr]="{ id: 'dxAutoCompleteagreementlimit', class: 'form-control' }"
+                                        [ngClass]="{ 'is-invalid': submitted && s.agreementName.errors }"
+                                        [showClearButton]="true" (input)="showAutolookup('agreementlimit', agreementlimitid, '/Agrlookup')"
+                                        formControlName="agreementName"
+                                        >
+                                        <div *dxTemplate="let item of 'item'">
+                                            <span>{{item.agreementName}} </span>
+                                        </div>
+                    
+                                        </dx-autocomplete>
+                                
+
+                                      <!-- <input id="txtagreementName"
+                                      formControlName="agreementName"
+                                      class="form-control"
+                                      [ngClass]="{ 'is-invalid': submitted && s.agreementName.errors }"
+      
+                                      /> -->
+                                     
+                              </div>
+                              <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                    <dx-button
+                                          icon="search"
+                                          (click)="ShowLookupAgr('agreement')">
+                                      </dx-button>
+                              </div>
+                  </div>
+          </div>
+
+
+          <div class="col-xs-12 col-sm-6 col-md-3 ct-Div-Label" >{{corrLocalize('underwriter')}}</div>
+
+          <div class="col-xs-12 col-sm-6 col-md-3">
+                <select class=" form-control" (change)="onUnderWriter($event)"  style=" height: 80px; overflow-y: auto; "   multiple >
+
+                            <option *ngFor="let val of underwriterList" value="{{val.uwSysSeq}}" [selected]="defaultSelectionagr">{{val.cbname}}</option>
+              
+                </select>
+        </div>
+         
+          <!-- <div class="col-xs-12 col-sm-6 col-md-3">
+                  <div class="row">
+                              <div class="col-xs-10 col-sm-10 col-md-10 lookup-control">
+                                      <input id="txtuwName"
+                                      formControlName="uwName"
+                                      class="form-control"
+                                      [ngClass]="{ 'is-invalid': submitted && s.uwName.errors }"
+      
+                                      />
+                                     
+                              </div>
+                              <div class="col-xs-2 col-sm-2 col-md-2 lookup-button" >
+                                    <dx-button
+                                          icon="search"
+                                          (click)="ShowLookupUw('underwriter')">
+                                      </dx-button>
+                              </div>
+                  </div>
+          </div> -->
+
+        </div>
+      </form>
+  </div>
+</div>
+<div>
+    <ng-template corrLookupHost></ng-template>
+</div>

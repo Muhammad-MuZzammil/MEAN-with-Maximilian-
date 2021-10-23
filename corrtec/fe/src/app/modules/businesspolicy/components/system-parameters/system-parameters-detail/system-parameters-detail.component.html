@@ -1,0 +1,1372 @@
+<div class="container-fluid">
+    <div >
+          <!-- Container's Row-1 div-->
+           <div id='divActionNav' class="col-xs-10 col-sm-6" class="row justify-content-end" style="padding-right: 3%;">
+    
+                  <dx-select-box
+                  id="ActionSelection"
+                  #ActionSelection
+                  [dataSource]="localActions"
+                  displayExpr="action"
+                  valueExpr="action"
+                  [(value)]="gActionSelected"
+                  placeholder="Actions..."
+                  (onItemClick)="detailForm.ngSubmit.emit()"
+                  [showClearButton]="false"
+                  width="120px"
+                       >
+                </dx-select-box>
+              <!-- <div [hidden]="gIsNew">
+                  <div class='d-flex flex-row-reverse'>
+                      <input type="button" class='Button' value="{{corrLocalize('cancel')}}" (click)="cancel()" />
+                      <input type="button" form="ngForm"  class='Button' value="{{corrLocalize('save')}}" (click)="detailForm.ngSubmit.emit('save')" />
+                  </div>
+              </div> -->
+    
+          </div>
+    
+    
+      </div> <!-- Container's Row-1 div-->
+      <div class="row">
+          <!-- Container's Row-2 div-->
+         
+        <div class="container-fluid" style="height: 70vh; overflow-y: auto; overflow-x: hidden;">
+              <form [formGroup]="gDetailForm" (ngSubmit)="onSubmit($event)" id="ngForm" #detailForm="ngForm">
+                  <!-- <div class="row">
+                      <div class="col-sm-12  ct-with-icon" style="background-color: rgb(204,244,235); padding: 5px; margin-bottom: 15px;margin-left: 5px;">
+                              <mat-icon style="font-size:30px ;color:white; border-radius: 20; box-shadow: unset">info</mat-icon>
+                              <span style="padding-left: 10px; font-weight: bold">Please make sure you have completed all required fields. To continue to next section press the next tab to the right</span>
+                      </div>
+                  </div> -->
+  
+                  <div id="divSubTab0" *ngIf="selectedSubTab === 'subTab0'">
+    
+                      <div class="row">
+
+                        <div class="col-xs-6 col-sm-6 col-md-6 ct-Div-Label">{{corrLocalize('sbc')}}*</div>
+                        <div class="col-xs-8 col-sm-3 col-md-2">
+                            <div class="row">
+                                <div class="col-xs-9 col-sm-9 col-md-9 lookup-control">
+    
+                                    <dx-autocomplete #sbcName id="dxAutoCompleteCustCode"  placeholder="Type to search" searchMode="startswith"
+                                        [minSearchLength]="2" [searchTimeout]="500" [dataSource]="autoLookupDS"
+                                        valueExpr="ccyName" [(value)]="gDetailDS.sbcName"
+                                        (onItemClick)="itemClick($event,'sbcLookup',lookupControlsMAp)"
+                                        (change)="clearLookupData('sbcLookup',lookupControlsMAp)"
+                                        [elementAttr]="{ id: 'dxAutoCompleteCustCode', class: 'form-control' }"
+                                        [ngClass]="{ 'is-invalid': submitted && f.sbcName.errors }"
+                                        [showClearButton]="true" (input)="showAutolookup('currency',sbcName)"
+                                        formControlName="sbcName">
+                                        <div *dxTemplate="let item of 'item'">
+                                            <span>{{item.ccyName}} </span>
+                                        </div>
+    
+                                    </dx-autocomplete>
+                                    
+                                </div>
+                                <div class="col-xs-3 col-sm-3 col-md-3  lookup-button">
+                                    <dx-button icon="search" (click)="ShowLookupCurrency('sbcLookup')">
+                                    </dx-button>
+                                </div>
+                            </div>
+                        </div>
+  
+                            
+                        <!-- <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('sbc')}}*</div>
+                        <div class="col-xs-8 col-sm-3 col-md-2">
+                              <div class="row">
+                                      <div class="col-xs-9 col-sm-9 col-md-9 lookup-control">
+                                              <input id="txtsbc"
+                                              formControlName="sbcName" 
+                                              class="form-control" 
+                                              [ngClass]="{ 'is-invalid': submitted && f.sbcName.errors }"
+                                              />
+                                      </div>
+                                      <div class="col-xs-3 col-sm-3 col-md-3 lookup-button" >
+                                              <dx-button
+                                                  class="form-control"
+                                                  icon="search"
+                                                  (click)="ShowLookupCurrency('sbcLookup')">
+                                              </dx-button>
+                                      </div>
+                              </div>  
+                              <div *ngIf="submitted && f.sbcName.errors" class="invalid-feedback">
+                                  <div *ngIf="f.sbcName.errors.required">required</div>
+                              </div>        
+                        </div>     -->
+                              <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                              <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                           <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('defaultDaysForLimitAutoCreation')}}</div>
+                                  <div class="col-xs-2 col-sm-2 col-md-2">
+                                          <input
+                                          type="text"
+                                          formControlName="defaultDaysForLimitAutoCreation"
+                                          class="form-control"
+                                          [ngClass]="{ 'is-invalid': submitted && f.defaultDaysForLimitAutoCreation.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultDaysForLimitAutoCreation')}}"
+                                          id="txtdefaultDaysForLimitAutoCreation"
+                                          valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                          (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                          (onPaste)="onPasteFunctions($event)"
+                                          [readonly] = "true"
+                                          />         
+                                      </div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2">
+                                          <input
+                                          type="text"
+                                          formControlName="tenor"
+                                          class="form-control"
+                                          [ngClass]="{ 'is-invalid': submitted && f.tenor.errors }" maxLength="'16'" placeholder="{{corrLocalize('entertenor')}}"
+                                          id="txttenor"
+                                          valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                          (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                          (onPaste)="onPasteFunctions($event)"
+                                          type="number"
+                                          (blur)="concatenateValuedefaultDaysForLimitAutoCreation($event)"
+                                          />         
+                                      </div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2">
+                                          <dx-select-box
+                                              [dataSource]="tenorType"
+                                              displayExpr="val"
+                                              valueExpr="id"
+                                              formControlName="tenorType" class="form-control"
+                                              [ngClass]="{ 'is-invalid': submitted && f.tenorType.errors }"
+                                              placeholder="{{corrLocalize('tenorType')}}"
+                                              [showClearButton]="false"
+                                              (onValueChanged)="concatenateValuedefaultDaysForLimitAutoCreation($event)"
+                                               >
+                                          </dx-select-box>
+                                    </div>
+
+                                      <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('defaultAmountForLimitAutoCreation')}}</div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2">
+                                              <input
+                                              type="text"
+                                               #defaultAmountForLimitAutoCreation
+                                              corrCurrencyDirective [precision]="2" [inputValue]="defaultAmountForLimitAutoCreation.value"
+                                              formControlName="defaultAmountForLimitAutoCreation"
+                                              class="form-control-right"
+                                              [ngClass]="{ 'is-invalid': submitted && f.defaultAmountForLimitAutoCreation.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultAmountForLimitAutoCreation')}}"
+                                              id="txtdefaultAmountForLimitAutoCreation"
+                                              valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                              (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                              (onPaste)="onPasteFunctions($event)"
+                                              />         
+                                          </div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                          <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('allowSelectionOfCounterParty')}}</div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2">
+                                            <input type="checkBox" id ="chkallowSelectionOfCounterParty"
+                                            formControlName="allowSelectionOfCounterParty"
+                                                  [ngClass]="{ 'is-invalid': submitted && f.allowSelectionOfCounterParty.errors }"
+                                            (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                          </div>                        
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>                
+                                          
+                                          <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isAllowAutoSubmit')}}</div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2">
+                                            <input type="checkBox" id ="chkisAllowAutoSubmit"
+                                            formControlName="isAllowAutoSubmit"
+                                                  [ngClass]="{ 'is-invalid': submitted && f.isAllowAutoSubmit.errors }"
+                                            (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                          </div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                          <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('restrictDealCancelationIfUnApprovedChildExist')}}</div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2">
+                                            <input type="checkBox" id ="chkrestrictDealCancelationIfUnApprovedChildExist"
+                                            formControlName="restrictDealCancelationIfUnApprovedChildExist"
+                                                  [ngClass]="{ 'is-invalid': submitted && f.restrictDealCancelationIfUnApprovedChildExis.errors }"
+                                            (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                          </div>                       
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>                                                             
+
+                                          <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isAutoBookTransaction')}}</div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2">
+                                            <input type="checkBox" id ="chkisAutoBookTransaction"
+                                            formControlName="isAutoBookTransaction"
+                                                  [ngClass]="{ 'is-invalid': submitted && f.isAutoBookTransaction.errors }"
+                                            (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                          </div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                          <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                          <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('basisForTransValueDate')}}</div>                      
+                                          <div class="col-xs-2 col-sm-2 col-md-2">
+                                            <dx-select-box
+                                                [dataSource]="basisForTransValueDate"
+                                                displayExpr="val"
+                                                valueExpr="id"
+                                                formControlName="basisForTransValueDate" class="form-control"
+                                                [ngClass]="{ 'is-invalid': submitted && f.basisForTransValueDate.errors }"
+                                                placeholder="{{corrLocalize('choosebasisForTransValueDate')}}"
+                                                [showClearButton]="false"
+                                                  >
+                                            </dx-select-box>
+                                        </div>
+                                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isAutoBookDistribution')}}</div>
+                                        <div class="col-xs-2 col-sm-2 col-md-2">
+                                          <input type="checkBox" id ="chkisAutoBookDistribution"
+                                          formControlName="isAutoBookDistribution"
+                                                [ngClass]="{ 'is-invalid': submitted && f.isAutoBookDistribution.errors }"
+                                          (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                        </div>                  
+                                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('basisForDistValueDate')}}</div>                      
+                                        <div class="col-xs-2 col-sm-2 col-md-2">
+                                          <dx-select-box
+                                              [dataSource]="basisForDistValueDate"
+                                              displayExpr="val"
+                                              valueExpr="id"
+                                              formControlName="basisForDistValueDate" class="form-control"
+                                              [ngClass]="{ 'is-invalid': submitted && f.basisForDistValueDate.errors }"
+                                              placeholder="{{corrLocalize('choosebasisForDistValueDate')}}"
+                                              [showClearButton]="false"
+                                                >
+                                          </dx-select-box>
+                                      </div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                      <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('allowAutoBookForAmendment')}}</div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2">
+                                        <input type="checkBox" id ="chkallowAutoBookForAmendment"
+                                        formControlName="allowAutoBookForAmendment"
+                                              [ngClass]="{ 'is-invalid': submitted && f.allowAutoBookForAmendmen.errors }"
+                                        (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                      </div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                
+                                      <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('basisForTransAmendValueDate')}}</div>                      
+                                      <div class="col-xs-2 col-sm-2 col-md-2">
+                                        <dx-select-box
+                                            [dataSource]="basisForTransAmendValueDate"
+                                            displayExpr="val"
+                                            valueExpr="id"
+                                            formControlName="basisForTransAmendValueDate" class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.basisForTransAmendValueDate.errors }"
+                                            placeholder="{{corrLocalize('choosebasisForTransAmendValueDate')}}"
+                                            [showClearButton]="false"
+                                              >
+                                        </dx-select-box>
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                    <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('autoBookForDistAmend')}}</div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2">
+                                      <input type="checkBox" id ="chkautoBookForDistAmend"
+                                      formControlName="autoBookForDistAmend"
+                                            [ngClass]="{ 'is-invalid': submitted && f.autoBookForDistAmend.errors }"
+                                      (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                    <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('basisForDistAmendValueDate')}}</div>                      
+                                    <div class="col-xs-2 col-sm-2 col-md-2">
+                                      <dx-select-box
+                                          [dataSource]="basisForDistAmendValueDate"
+                                          displayExpr="val"
+                                          valueExpr="id"
+                                          formControlName="basisForDistAmendValueDate" class="form-control"
+                                          [ngClass]="{ 'is-invalid': submitted && f.basisForDistAmendValueDate.errors }"
+                                          placeholder="{{corrLocalize('choosebasisForDistAmendValueDate')}}"
+                                          [showClearButton]="false"
+                                            >
+                                      </dx-select-box>
+                                  </div>
+                                  <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                  <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                  
+                                  <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('defaultVOADateForDealBasedOn')}}</div>                      
+                                  <div class="col-xs-2 col-sm-2 col-md-2">
+                                    <dx-select-box
+                                        [dataSource]="defaultVOADateForDealBasedOn"
+                                        displayExpr="val"
+                                        valueExpr="id"
+                                        formControlName="defaultVOADateForDealBasedOn" class="form-control"
+                                        [ngClass]="{ 'is-invalid': submitted && f.defaultVOADateForDealBasedOn.errors }"
+                                        placeholder="{{corrLocalize('choosedefaultVOADateForDealBasedOn')}}"
+                                        [showClearButton]="false"
+                                          >
+                                    </dx-select-box>
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isShowValidityOfApprovalOnInquiry')}}</div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <input type="checkBox" id ="chkisShowValidityOfApprovalOnInquiry"
+                                  formControlName="isShowValidityOfApprovalOnInquiry"
+                                        [ngClass]="{ 'is-invalid': submitted && f.isShowValidityOfApprovalOnInquiry.errors }"
+                                  (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isShowApprovalValidityUponApprovalOnDeals')}}</div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <input type="checkBox" id ="chkisShowApprovalValidityUponApprovalOnDeals"
+                                  formControlName="isShowApprovalValidityUponApprovalOnDeals"
+                                        [ngClass]="{ 'is-invalid': submitted && f.isShowApprovalValidityUponApprovalOnDeals.errors }"
+                                  (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('validityOfApprovalDaysForIquiries')}}</div>                      
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                    <dx-select-box
+                                    [dataSource]="defaultVOADateForInquirryBasedOn"
+                                    displayExpr="val"
+                                    valueExpr="id"
+                                    formControlName="defaultVOADateForInquirryBasedOn" class="form-control"
+                                    [ngClass]="{ 'is-invalid': submitted && f.defaultVOADateForInquirryBasedOn.errors }"
+                                    placeholder="{{corrLocalize('choosedefaultVOADateForInquirryBasedOn')}}"
+                                    [showClearButton]="false"
+                                     >
+                                </dx-select-box>
+                              </div>
+                              <div class="col-xs-2 col-sm-2 col-md-2">
+                                      <input
+                                      type="text"
+                                      formControlName="validityOfApprovalDaysForIquiries"
+                                      class="form-control"
+                                      [ngClass]="{ 'is-invalid': submitted && f.validityOfApprovalDaysForIquiries.errors }" maxLength="'16'" placeholder="{{corrLocalize('entervalidityOfApprovalDaysForIquiries')}}"
+                                      id="txtvalidityOfApprovalDaysForIquiries"
+                                      valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                      (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                      (onPaste)="onPasteFunctions($event)"
+                                      type="number"/>         
+                                  </div>
+                                  <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                  <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('validityOfApprovalDaysForDeal')}}</div>                      
+                                  <div class="col-xs-2 col-sm-2 col-md-2">
+                                    <dx-select-box
+                                        [dataSource]="validityOfApprovalDaysForDealOptions"
+                                        displayExpr="val"
+                                        valueExpr="id"
+                                        formControlName="validityOfApprovalDaysForDealOptions" class="form-control"
+                                        [ngClass]="{ 'is-invalid': submitted && f.validityOfApprovalDaysForDealOptions.errors }"
+                                        placeholder="{{corrLocalize('choosevalidityOfApprovalDaysForDealOptions')}}"
+                                        [showClearButton]="false"
+                                          >
+                                    </dx-select-box>
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                        <input
+                                        type="text"
+                                        formControlName="validityOfApprovalDaysForDeal"
+                                        class="form-control"
+                                        [ngClass]="{ 'is-invalid': submitted && f.validityOfApprovalDaysForDeal.errors }" maxLength="'16'" placeholder="{{corrLocalize('entervalidityOfApprovalDaysForDeal')}}"
+                                        id="txtvalidityOfApprovalDaysForDeal"
+                                        valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                        (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                        (onPaste)="onPasteFunctions($event)"
+                                        type = "number"/>         
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                
+                                    <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('validityofApprovalDaysForOpenEndedInquiries')}}</div>                      
+                                    <div class="col-xs-2 col-sm-2 col-md-2">
+                                            <input
+                                            type="text"
+                                            formControlName="defaultValidityofApprovalDaysForOpenEndedInquiries"
+                                            class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.defaultValidityofApprovalDaysForOpenEndedInquiries.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultValidityofApprovalDaysForOpenEndedInquiries')}}"
+                                            id="txtdefaultValidityofApprovalDaysForOpenEndedInquiries"
+                                            valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                            (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                            (onPaste)="onPasteFunctions($event)" [readonly] = "true"/>         
+                                        </div>
+                                        <div class="col-xs-4 col-sm-2 col-md-1">
+                                            <input
+                                            type="text"
+                                            formControlName="validityofApprovalDaysForOpenEndedInquiries"
+                                            class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.validityofApprovalDaysForOpenEndedInquiries.errors }" maxLength="'16'" placeholder="{{corrLocalize('entervalidityofApprovalDaysForOpenEndedInquiries')}}"
+                                            id="txtvalidityofApprovalDaysForOpenEndedInquiries"
+                                            valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                            (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                            (onPaste)="onPasteFunctions($event)"
+                                            type="number" (blur)="concatenateValuedefaultValidityofApprovalDaysForOpenEndedInquiries($event)"/>         
+                                        </div>
+                                      <div class="col-xs-2 col-sm-2 col-md-2">
+                                      <dx-select-box
+                                          [dataSource]="validityofApprovalDaysForOpenEndedInquiriesOptions"
+                                          displayExpr="val"
+                                          valueExpr="id"
+                                          formControlName="validityofApprovalDaysForOpenEndedInquiriesOptions" class="form-control"
+                                          [ngClass]="{ 'is-invalid': submitted && f.validityofApprovalDaysForOpenEndedInquiriesOptions.errors }"
+                                          placeholder="{{corrLocalize('choosevalidityofApprovalDaysForOpenEndedInquiriesOptions')}}"
+                                          [showClearButton]="false" (onValueChanged)="concatenateValuedefaultValidityofApprovalDaysForOpenEndedInquiries($event)"
+                                            >
+                                      </dx-select-box>
+                                  </div>
+                                  <div class="col-xs-4 col-sm-2 col-md-1"></div>
+
+                                  <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('validityofApprovalDaysForOpenEndedDeals')}}</div>                                                        
+                                  <div class="col-xs-2 col-sm-2 col-md-2">
+                                      <input
+                                      type="text"
+                                      formControlName="defaultValidityofApprovalDaysForOpenEndedDeals"
+                                      class="form-control"
+                                      [ngClass]="{ 'is-invalid': submitted && f.defaultValidityofApprovalDaysForOpenEndedDeals.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultValidityofApprovalDaysForOpenEndedDeals')}}"
+                                      id="txtdefaultValidityofApprovalDaysForOpenEndedDeals"
+                                      valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                      (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                      (onPaste)="onPasteFunctions($event)" [readonly] = "true"/>         
+                                  </div>
+                                  <div class="col-xs-4 col-sm-2 col-md-1">
+                                          <input
+                                          type="text"
+                                          formControlName="validityofApprovalDaysForOpenEndedDeals"
+                                          class="form-control"
+                                          [ngClass]="{ 'is-invalid': submitted && f.validityofApprovalDaysForOpenEndedDeals.errors }" maxLength="'16'" placeholder="{{corrLocalize('entervalidityofApprovalDaysForOpenEndedDeals')}}"
+                                          id="txtvalidityofApprovalDaysForOpenEndedDeals"
+                                          valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                          (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                          (onPaste)="onPasteFunctions($event)"
+                                          type="number" (blur)="concatenateValuedefaultValidityofApprovalDaysForOpenEndedDeals($event)"/>         
+                                      </div>
+                                  <div class="8 col-sm-4 col-md-2">
+                                    <dx-select-box
+                                        [dataSource]="validityofApprovalDaysForOpenEndedDealsOptions"
+                                        displayExpr="val"
+                                        valueExpr="id"
+                                        formControlName="validityofApprovalDaysForOpenEndedDealsOptions" class="form-control"
+                                        [ngClass]="{ 'is-invalid': submitted && f.validityofApprovalDaysForOpenEndedDealsOptions.errors }"
+                                        placeholder="{{corrLocalize('choosevalidityofApprovalDaysForOpenEndedDealsOptions')}}"
+                                        [showClearButton]="false" (onValueChanged)="concatenateValuedefaultValidityofApprovalDaysForOpenEndedDeals($event)"
+                                          >
+                                    </dx-select-box>
+                                </div>
+                                <div class="col-xs-4 col-sm-2 col-md-1"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('showReservationSelectionOnSubmit')}}</div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <input type="checkBox" id ="chkshowReservationSelectionOnSubmit"
+                                  formControlName="showReservationSelectionOnSubmit"
+                                        [ngClass]="{ 'is-invalid': submitted && f.showReservationSelectionOnSubmi.errors }"
+                                  (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('showReservationSelectionOnPendingDeal')}}</div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <input type="checkBox" id ="chkshowReservationSelectionOnPendingDeal"
+                                  formControlName="showReservationSelectionOnPendingDeal"
+                                        [ngClass]="{ 'is-invalid': submitted && f.showReservationSelectionOnPendingDeal.errors }"
+                                  (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('showReservationSelectionOnReboundWithReserve')}}</div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <input type="checkBox" id ="chkshowReservationSelectionOnReboundWithReserve"
+                                  formControlName="showReservationSelectionOnReboundWithReserve"
+                                        [ngClass]="{ 'is-invalid': submitted && f.showReservationSelectionOnReboundWithReserve.errors }"
+                                  (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('showReservationSelectionOnFirstApprove')}}</div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <input type="checkBox" id ="chkshowReservationSelectionOnFirstApprove"
+                                  formControlName="showReservationSelectionOnFirstApprove"
+                                        [ngClass]="{ 'is-invalid': submitted && f.showReservationSelectionOnFirstApprove.errors }"
+                                  (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('showReservationSelectionOnApprove')}}</div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <input type="checkBox" id ="chkshowReservationSelectionOnApprove"
+                                  formControlName="showReservationSelectionOnApprove"
+                                        [ngClass]="{ 'is-invalid': submitted && f.showReservationSelectionOnApprove.errors }"
+                                  (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isDomainMode')}}</div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <input type="checkBox" id ="chkisDomainMode"
+                                  formControlName="isDomainMode"
+                                        [ngClass]="{ 'is-invalid': submitted && f.isDomainMode.errors }"
+                                  (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                                </div>                            
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>   
+
+                              <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('defaultScreenAfterLogON')}}</div>                      
+                              <div class="col-xs-2 col-sm-2 col-md-2">
+                                <dx-select-box
+                                    [dataSource]="defaultScreenAfterLogON"
+                                    displayExpr="val"
+                                    valueExpr="id"
+                                    formControlName="defaultScreenAfterLogON" class="form-control"
+                                    [ngClass]="{ 'is-invalid': submitted && f.defaultScreenAfterLogON.errors }"
+                                    placeholder="{{corrLocalize('choosedefaultScreenAfterLogON')}}"
+                                    [showClearButton]="false"
+                                      >
+                                </dx-select-box>
+                            </div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('noOfRecordsInGrid')}}</div>
+                            <div class="col-xs-2 col-sm-2 col-md-2">
+                                    <input
+                                    type="text"
+                                    formControlName="noOfRecordsInGrid"
+                                    class="form-control"
+                                    [ngClass]="{ 'is-invalid': submitted && f.noOfRecordsInGrid.errors }" maxLength="'16'" placeholder="{{corrLocalize('enternoOfRecordsInGrid')}}"
+                                    id="txtnoOfRecordsInGrid"
+                                    valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                    (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                    (onPaste)="onPasteFunctions($event)"
+                                    type="number"/>         
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                          <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('linesDecimalDigits')}}</div>                      
+                          <div class="col-xs-2 col-sm-2 col-md-2">
+                              <input
+                              type="text"
+                              formControlName="linesDecimalDigits"
+                              class="form-control"
+                              [ngClass]="{ 'is-invalid': submitted && f.linesDecimalDigits.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterlinesDecimalDigits')}}"
+                              id="txtlinesDecimalDigits"
+                              valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                              (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                              (onPaste)="onPasteFunctions($event)"
+                              type="number"/>  
+                            <!-- <dx-select-box
+                                [dataSource]="linesDecimalDigits"
+                                displayExpr="val"
+                                valueExpr="id"
+                                formControlName="linesDecimalDigits" class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.linesDecimalDigits.errors }"
+                                placeholder="{{corrLocalize('chooselinesDecimalDigits')}}"
+                                [showClearButton]="false"
+                                  >
+                            </dx-select-box> -->
+                        </div>
+                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('dealsDecimalDigits')}}</div>                      
+                        <div class="col-xs-2 col-sm-2 col-md-2">
+                            <input
+                            type="text"
+                            formControlName="dealsDecimalDigits"
+                            class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.dealsDecimalDigits.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdealsDecimalDigits')}}"
+                            id="txtdealsDecimalDigits"
+                            valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                            (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                            (onPaste)="onPasteFunctions($event)"
+                            type="number"/>  
+                          <!-- <dx-select-box
+                              [dataSource]="dealsDecimalDigits"
+                              displayExpr="val"
+                              valueExpr="id"
+                              formControlName="dealsDecimalDigits" class="form-control"
+                              [ngClass]="{ 'is-invalid': submitted && f.dealsDecimalDigits.errors }"
+                              placeholder="{{corrLocalize('choosedealsDecimalDigits')}}"
+                              [showClearButton]="false"
+                                >
+                          </dx-select-box> -->
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                      <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                      <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('feeBPSDecimalDigits')}}</div>                      
+                      <div class="col-xs-2 col-sm-2 col-md-2">
+                          <input
+                          type="text"
+                          formControlName="feeBPSDecimalDigits"
+                          class="form-control"
+                          [ngClass]="{ 'is-invalid': submitted && f.feeBPSDecimalDigits.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterfeeBPSDecimalDigits')}}"
+                          id="txtfeeBPSDecimalDigits"
+                          valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                          (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                          (onPaste)="onPasteFunctions($event)"
+                          type="number"/>  
+                        <!-- <dx-select-box
+                            [dataSource]="feeBPSDecimalDigits"
+                            displayExpr="val"
+                            valueExpr="id"
+                            formControlName="feeBPSDecimalDigits" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.feeBPSDecimalDigits.errors }"
+                            placeholder="{{corrLocalize('choosefeeBPSDecimalDigits')}}"
+                            [showClearButton]="false"
+                              >
+                        </dx-select-box> -->
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                    <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('pcntDecimalDigits')}}</div>                      
+                    <div class="col-xs-2 col-sm-2 col-md-2">
+                        <input
+                        type="text"
+                        formControlName="pcntDecimalDigits"
+                        class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && f.pcntDecimalDigits.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterpcntDecimalDigits')}}"
+                        id="txtpcntDecimalDigits"
+                        valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                        (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                        (onPaste)="onPasteFunctions($event)"
+                        type="number"/>         
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                  <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('ccyRateDecimalDigits')}}</div>                      
+                  <div class="col-xs-2 col-sm-2 col-md-2">
+                      <input
+                      type="text"
+                      formControlName="ccyRateDecimalDigits"
+                      class="form-control"
+                      [ngClass]="{ 'is-invalid': submitted && f.ccyRateDecimalDigits.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterccyRateDecimalDigits')}}"
+                      id="txtccyRateDecimalDigits"
+                      valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                      (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                      (onPaste)="onPasteFunctions($event)"
+                      type="number"/>         
+                  </div>
+                  <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                  <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('dashBoardURL')}}</div>
+        <div class="col-xs-2 col-sm-2 col-md-2">
+                <input
+                type="text"
+                formControlName="dashBoardURL"
+                class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f.dashBoardURL.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdashBoardURL')}}"
+                id="txtdashBoardURL"
+                valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                (onPaste)="onPasteFunctions($event)"/>         
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('serverGMT')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                    <input
+                    type="text"
+                    formControlName="serverGMT"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.serverGM.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterserverGMT')}}"
+                    id="txtserverGMT"
+                    valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                    (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                    (onPaste)="onPasteFunctions($event)"/>         
+                </div>
+                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('minLen4GoodOrCommCommentAndApplicantField')}}</div>
+                <div class="col-xs-2 col-sm-2 col-md-2">
+                        <input
+                        type="text"
+                        formControlName="minLen4GoodOrCommCommentAndApplicantField"
+                        class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && f.minLen4GoodOrCommCommentAndApplicantField.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterminLen4GoodOrCommCommentAndApplicantField')}}"
+                        id="txtminLen4GoodOrCommCommentAndApplicantField"
+                        valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                        (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                        (onPaste)="onPasteFunctions($event)"
+                        type="number"/>         
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                    <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('systemLevelThresholdforCustomerLimits')}}</div>
+                    <div class="col-xs-2 col-sm-2 col-md-2">
+                            <input
+                            type="text"
+                            formControlName="systemLevelThresholdforCustomerLimits"
+                            class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.systemLevelThresholdforCustomerLimits.errors }" maxLength="'16'" placeholder="{{corrLocalize('entersystemLevelThresholdforCustomerLimits')}}"
+                            id="txtsystemLevelThresholdforCustomerLimits"
+                            valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                            (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                            (onPaste)="onPasteFunctions($event)"
+                            type="number"/>       
+                        </div>
+                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('systemLevelThresholdforCountryLimits')}}</div>
+                        <div class="col-xs-2 col-sm-2 col-md-2">
+                                <input
+                                type="text"
+                                formControlName="systemLevelThresholdforCountryLimits"
+                                class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.systemLevelThresholdforCountryLimits.errors }" maxLength="'16'" placeholder="{{corrLocalize('entersystemLevelThresholdforCountryLimits')}}"
+                                id="txtsystemLevelThresholdforCountryLimits"
+                                valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                (onPaste)="onPasteFunctions($event)"
+                                type="number"/>      
+                            </div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('hideDeactivatedRecordsFromTheirLookupLists')}}</div>
+                            <div class="col-xs-2 col-sm-2 col-md-2">
+                              <input type="checkBox" id ="chkhideDeactivatedRecordsFromTheirLookupLists"
+                              formControlName="hideDeactivatedRecordsFromTheirLookupLists"
+                                    [ngClass]="{ 'is-invalid': submitted && f.hideDeactivatedRecordsFromTheirLookupLists.errors }"
+                              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+                            </div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                                  
+
+<div><p>===============================================================================================================================================</p></div>
+<div><p>===============================================================================================================================================</p></div>
+<div><p>===============================================================================================================================================</p></div>
+
+
+    <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('autoLiquidateAfter')}}</div>
+    <div class="col-xs-2 col-sm-2 col-md-2">
+            <input
+            type="text"
+            formControlName="autoLiquidateAfter"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': submitted && f.autoLiquidateAfter.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterautoLiquidateAfter')}}"
+            id="txtautoLiquidateAfter"
+            valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+            (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+            (onPaste)="onPasteFunctions($event)"
+            type="number"/>         
+        </div>
+        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('defaultDaysForLimitAutoCreationForNonRiskCountry')}}</div>                                                        
+                <div class="col-xs-2 col-sm-2 col-md-2">
+                    <input
+                    type="text"
+                    formControlName="defaultDaysForLimitAutoCreationForNonRiskCountry"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.defaultDaysForLimitAutoCreationForNonRiskCountry.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultDaysForLimitAutoCreationForNonRiskCountry')}}"
+                    id="txtdefaultDaysForLimitAutoCreationForNonRiskCountry"
+                    valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                    (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                    (onPaste)="onPasteFunctions($event)" [readonly] = "true"/>         
+                </div>
+                <div class="col-xs-4 col-sm-2 col-md-1">
+                        <input
+                        type="text"
+                        formControlName="tenorNonRiskCountry"
+                        class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && f.tenorNonRiskCountry.errors }" maxLength="'16'" placeholder="{{corrLocalize('entertenorNonRiskCountry')}}"
+                        id="txttenorNonRiskCountry"
+                        valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                        (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                        (onPaste)="onPasteFunctions($event)" (blur)="concatenateValuedefaultDaysForLimitAutoCreationForNonRiskCountry($event)"
+                        type="number"/>         
+                    </div>
+                <div class="8 col-sm-4 col-md-2">
+                  <dx-select-box
+                      [dataSource]="tenorNonRiskCountryOptions"
+                      displayExpr="val"
+                      valueExpr="id"
+                      formControlName="tenorNonRiskCountryOptions" class="form-control"
+                      [ngClass]="{ 'is-invalid': submitted && f.tenorNonRiskCountryOptions.errors }"
+                      placeholder="{{corrLocalize('choosetenorNonRiskCountryOptions')}}"
+                      [showClearButton]="false" (onValueChanged)="concatenateValuedefaultDaysForLimitAutoCreationForNonRiskCountry($event)"
+                        >
+                  </dx-select-box>
+              </div>
+              <div class="col-xs-4 col-sm-2 col-md-1"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('defaultAmountForLimitAutoCreationForNonRiskCountry')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                    <input
+                    type="text"
+                    formControlName="defaultAmountForLimitAutoCreationForNonRiskCountry"
+                    class="form-control-right"
+                    [ngClass]="{ 'is-invalid': submitted && f.defaultAmountForLimitAutoCreationForNonRiskCountry.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultAmountForLimitAutoCreationForNonRiskCountry')}}"
+                    id="txtdefaultAmountForLimitAutoCreationForNonRiskCountry"
+                    valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                    (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                    (onPaste)="onPasteFunctions($event)"
+                    type="number"/>         
+                </div>               
+                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('defaultDaysForLimitAutoCreationForNonRiskCustomer')}}</div>
+                <div class="col-xs-2 col-sm-2 col-md-2">
+                        <input
+                        type="text"
+                        formControlName="defaultDaysForLimitAutoCreationForNonRiskCustomer"
+                        class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && f.defaultDaysForLimitAutoCreationForNonRiskCustomer.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultDaysForLimitAutoCreationForNonRiskCustomer')}}"
+                        id="txtdefaultDaysForLimitAutoCreationForNonRiskCustomer"
+                        valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                        (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                        (onPaste)="onPasteFunctions($event)"
+                        type="number"/>         
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                    <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('defaultAmountForLimitAutoCreationForNonRiskCustomer')}}</div>
+                    <div class="col-xs-2 col-sm-2 col-md-2">
+                            <input
+                            type="text"
+                            formControlName="defaultAmountForLimitAutoCreationForNonRiskCustomer"
+                            class="form-control-right"
+                            [ngClass]="{ 'is-invalid': submitted && f.defaultAmountForLimitAutoCreationForNonRiskCustomer.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultAmountForLimitAutoCreationForNonRiskCustomer')}}"
+                            id="txtdefaultAmountForLimitAutoCreationForNonRiskCustomer"
+                            valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                            (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                            (onPaste)="onPasteFunctions($event)"
+                            type="number"/>         
+                        </div>
+                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('tolerenceForAmtCompare')}}</div>
+                        <div class="col-xs-2 col-sm-2 col-md-2">
+                                <input
+                                type="checkbox"
+                                formControlName="tolerenceForAmtCompare"
+                                [ngClass]="{ 'is-invalid': submitted && f.tolerenceForAmtCompare.errors }" maxLength="'16'" placeholder="{{corrLocalize('entertolerenceForAmtCompare')}}"
+                                id="txttolerenceForAmtCompare"
+                                valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                (onPaste)="onPasteFunctions($event)"/>         
+                            </div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('maxTenor')}}</div>
+                            <div class="col-xs-2 col-sm-2 col-md-2">
+                                    <input
+                                    type="text"
+                                    formControlName="maxTenor"
+                                    class="form-control"
+                                    [ngClass]="{ 'is-invalid': submitted && f.maxTenor.errors }" maxLength="'16'" placeholder="{{corrLocalize('entermaxTenor')}}"
+                                    id="txtmaxTenor"
+                                    valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                    (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                    (onPaste)="onPasteFunctions($event)"
+                                    type="number"/>         
+                                </div>
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <dx-select-box
+                                      [dataSource]="maxTenorOptions"
+                                      displayExpr="val"
+                                      valueExpr="id"
+                                      formControlName="maxTenorOptions" class="form-control"
+                                      [ngClass]="{ 'is-invalid': submitted && f.maxTenorOptions.errors }"
+                                      placeholder="{{corrLocalize('choosemaxTenorOptions')}}"
+                                      [showClearButton]="false"
+                                       >
+                                  </dx-select-box>
+                              </div>
+                              <div class="col-xs-2 col-sm-2 col-md-2"></div>
+    
+                                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('userLanguage')}}</div>                      
+                                <div class="col-xs-2 col-sm-2 col-md-2">
+                                  <dx-select-box
+                                      [dataSource]="userLanguage"
+                                      displayExpr="val"
+                                      valueExpr="id"
+                                      formControlName="userLanguage" class="form-control"
+                                      [ngClass]="{ 'is-invalid': submitted && f.userLanguage.errors }"
+                                      placeholder="{{corrLocalize('chooseuserLanguage')}}"
+                                      [showClearButton]="false"
+                                       >
+                                  </dx-select-box>
+                              </div>             
+                              <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                              <div class="col-xs-2 col-sm-2 col-md-2"></div>                                       
+    
+                        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('showLinesAmountIn')}}</div>                      
+                        <div class="col-xs-2 col-sm-2 col-md-2">
+                          <dx-select-box
+                              [dataSource]="showLinesAmountIn"
+                              displayExpr="val"
+                              valueExpr="id"
+                              formControlName="showLinesAmountIn" class="form-control-right"
+                              [ngClass]="{ 'is-invalid': submitted && f.showLinesAmountIn.errors }"
+                              placeholder="{{corrLocalize('chooseshowLinesAmountIn')}}"
+                              [showClearButton]="false"
+                               >
+                          </dx-select-box>
+                      </div>
+                      <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                      <div class="col-xs-2 col-sm-2 col-md-2"></div>
+  
+                      <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('userTheme')}}</div>                      
+                      <div class="col-xs-2 col-sm-2 col-md-2">
+                        <dx-select-box
+                            [dataSource]="userTheme"
+                            displayExpr="val"
+                            valueExpr="id"
+                            formControlName="userTheme" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.userTheme.errors }"
+                            placeholder="{{corrLocalize('chooseuserTheme')}}"
+                            [showClearButton]="false"
+                             >
+                        </dx-select-box>
+                    </div>  
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+              <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('authenticationType')}}</div>                        
+              <div class="col-xs-2 col-sm-2 col-md-2">
+                <dx-select-box
+                    [dataSource]="authenticationType"
+                    displayExpr="val"
+                    valueExpr="id"
+                    formControlName="authenticationType" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.authenticationType.errors }"
+                    placeholder="{{corrLocalize('chooseauthenticationType')}}"
+                    [showClearButton]="false"
+                     >
+                </dx-select-box>
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('allowSelectionOfCustomer')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkallowSelectionOfCustomer"
+              formControlName="allowSelectionOfCustomer"
+                    [ngClass]="{ 'is-invalid': submitted && f.allowSelectionOfCustomer.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('allowSelectionOfCustomer')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkallowSelectionOfCustomer"
+              formControlName="allowSelectionOfCustomer"
+                    [ngClass]="{ 'is-invalid': submitted && f.allowSelectionOfCustomer.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('autoLiquidateWithDrawDown')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkautoLiquidateWithDrawDown"
+              formControlName="autoLiquidateWithDrawDown"
+                    [ngClass]="{ 'is-invalid': submitted && f.autoLiquidateWithDrawDown.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('autoLiquidateWithDrawDown')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkautoLiquidateWithDrawDown"
+              formControlName="autoLiquidateWithDrawDown"
+                    [ngClass]="{ 'is-invalid': submitted && f.autoLiquidateWithDrawDown.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('restrictAmendApprovalwhenUnapprovedpaymentexistthatCreateNegativeexposure')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkrestrictAmendApprovalwhenUnapprovedpaymentexistthatCreateNegativeexposure"
+              formControlName="restrictAmendApprovalwhenUnapprovedpaymentexistthatCreateNegativeexposure"
+                    [ngClass]="{ 'is-invalid': submitted && f.restrictAmendApprovalwhenUnapprovedpaymentexistthatCreateNegativeexposure.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isRestrictPaymentPostingIfChildGotNegative')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisRestrictPaymentPostingIfChildGotNegative"
+              formControlName="isRestrictPaymentPostingIfChildGotNegative"
+                    [ngClass]="{ 'is-invalid': submitted && f.isRestrictPaymentPostingIfChildGotNegative.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isRestrictPaymentPostingIfChildGotNegative')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisRestrictPaymentPostingIfChildGotNegative"
+              formControlName="isRestrictPaymentPostingIfChildGotNegative"
+                    [ngClass]="{ 'is-invalid': submitted && f.isRestrictPaymentPostingIfChildGotNegative.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isRestrictPaymentPostingIfChildGotNegative')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisRestrictPaymentPostingIfChildGotNegative"
+              formControlName="isRestrictPaymentPostingIfChildGotNegative"
+                    [ngClass]="{ 'is-invalid': submitted && f.isRestrictPaymentPostingIfChildGotNegative.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isSendTransAmendNotificationToDistUnit')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisSendTransAmendNotificationToDistUnit"
+              formControlName="isSendTransAmendNotificationToDistUnit"
+                    [ngClass]="{ 'is-invalid': submitted && f.isSendTransAmendNotificationToDistUnit.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isAllowToApproveDealForRestrictedProduct')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisAllowToApproveDealForRestrictedProduct"
+              formControlName="isAllowToApproveDealForRestrictedProduct"
+                    [ngClass]="{ 'is-invalid': submitted && f.isAllowToApproveDealForRestrictedProduct.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isSendTransAmendNotificationToDistUnit')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisSendTransAmendNotificationToDistUnit"
+              formControlName="isSendTransAmendNotificationToDistUnit"
+                    [ngClass]="{ 'is-invalid': submitted && f.isSendTransAmendNotificationToDistUnit.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isDisplaySingleNotificationQueue')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisDisplaySingleNotificationQueue"
+              formControlName="isDisplaySingleNotificationQueue"
+                    [ngClass]="{ 'is-invalid': submitted && f.isDisplaySingleNotificationQueue.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isAllowAppOfDistAgainstUnAppAmend')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisAllowAppOfDistAgainstUnAppAmend"
+              formControlName="isAllowAppOfDistAgainstUnAppAmend"
+                    [ngClass]="{ 'is-invalid': submitted && f.isAllowAppOfDistAgainstUnAppAmend.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isAllowUWLimitSetup4CPBranch')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisAllowUWLimitSetup4CPBranch"
+              formControlName="isAllowUWLimitSetup4CPBranch"
+                    [ngClass]="{ 'is-invalid': submitted && f.isAllowUWLimitSetup4CPBranch.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isAllowUWBankLimitSetup4CPBranch')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisAllowUWBankLimitSetup4CPBranch"
+              formControlName="isAllowUWBankLimitSetup4CPBranch"
+                    [ngClass]="{ 'is-invalid': submitted && f.isAllowUWBankLimitSetup4CPBranch.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isAllowDealApprovalAfterLimitExpiry')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisAllowDealApprovalAfterLimitExpiry"
+              formControlName="isAllowDealApprovalAfterLimitExpiry"
+                    [ngClass]="{ 'is-invalid': submitted && f.isAllowDealApprovalAfterLimitExpiry.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('displayCooperateCBTypeForReport')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkdisplayCooperateCBTypeForReport"
+              formControlName="displayCooperateCBTypeForReport"
+                    [ngClass]="{ 'is-invalid': submitted && f.displayCooperateCBTypeForReport.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('allowUpdateLGDLRSIfMannuallyChangedInDeal')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkallowUpdateLGDLRSIfMannuallyChangedInDeal"
+              formControlName="allowUpdateLGDLRSIfMannuallyChangedInDeal"
+                    [ngClass]="{ 'is-invalid': submitted && f.allowUpdateLGDLRSIfMannuallyChangedInDeal.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('allowUpdateRWFIfMannuallyChangedInDeal')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkallowUpdateRWFIfMannuallyChangedInDeal"
+              formControlName="allowUpdateRWFIfMannuallyChangedInDeal"
+                    [ngClass]="{ 'is-invalid': submitted && f.allowUpdateRWFIfMannuallyChangedInDeal.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isShowOtherInfoTab')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisShowOtherInfoTab"
+              formControlName="isShowOtherInfoTab"
+                    [ngClass]="{ 'is-invalid': submitted && f.isShowOtherInfoTab.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isWriteExceptionInDB')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisWriteExceptionInDB"
+              formControlName="isWriteExceptionInDB"
+                    [ngClass]="{ 'is-invalid': submitted && f.isWriteExceptionInDB.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isWriteExceptionInFile')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisWriteExceptionInFile"
+              formControlName="isWriteExceptionInFile"
+                    [ngClass]="{ 'is-invalid': submitted && f.isWriteExceptionInFile.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('allowHOInSeller')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkallowHOInSeller"
+              formControlName="allowHOInSeller"
+                    [ngClass]="{ 'is-invalid': submitted && f.allowHOInSeller.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('allowBOInSeller')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkallowBOInSeller"
+              formControlName="allowBOInSeller"
+                    [ngClass]="{ 'is-invalid': submitted && f.allowBOInSeller.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isApplyGreaterOpeningDateBizns')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisApplyGreaterOpeningDateBizns"
+              formControlName="isApplyGreaterOpeningDateBizns"
+                    [ngClass]="{ 'is-invalid': submitted && f.isApplyGreaterOpeningDateBizns.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('dueOverDuePrPymnt')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                    <input
+                    type="text"
+                    formControlName="dueOverDuePrPymnt"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.dueOverDuePrPymnt.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdefaultAmountForLimitAutoCreationForNonRiskCountry')}}"
+                    id="txtdueOverDuePrPymnt"
+                    valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                    (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                    (onPaste)="onPasteFunctions($event)"
+                    type="number"/>         
+                </div>               
+                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+    
+                <!-- <div><p>===============================================================================================================================================</p></div>
+                <div><p>===============================================================================================================================================</p></div>
+                <div><p>===============================================================================================================================================</p></div>
+                <br>
+                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('dashBoardURL')}}</div>
+        <div class="col-xs-2 col-sm-2 col-md-2">
+                <input
+                type="text"
+                formControlName="dashBoardURL"
+                class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f.dashBoardURL.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdashBoardURL')}}"
+                id="txtdashBoardURL"
+                valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                (onPaste)="onPasteFunctions($event)"/>         
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('dashBoardURL')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+                    <input
+                    type="text"
+                    formControlName="dashBoardURL"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.dashBoardURL.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdashBoardURL')}}"
+                    id="txtdashBoardURL"
+                    valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                    (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                    (onPaste)="onPasteFunctions($event)"/>         
+                </div>
+                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('dashBoardURL')}}</div>
+                <div class="col-xs-2 col-sm-2 col-md-2">
+                        <input
+                        type="text"
+                        formControlName="dashBoardURL"
+                        class="form-control"
+                        [ngClass]="{ 'is-invalid': submitted && f.dashBoardURL.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdashBoardURL')}}"
+                        id="txtdashBoardURL"
+                        valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                        (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                        (onPaste)="onPasteFunctions($event)"/>         
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                    <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                    <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('dashBoardURL')}}</div>
+                    <div class="col-xs-2 col-sm-2 col-md-2">
+                            <input
+                            type="text"
+                            formControlName="dashBoardURL"
+                            class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && f.dashBoardURL.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdashBoardURL')}}"
+                            id="txtdashBoardURL"
+                            valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                            (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                            (onPaste)="onPasteFunctions($event)"/>         
+                        </div>
+                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                        <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+                        <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('dashBoardURL')}}</div>
+                        <div class="col-xs-2 col-sm-2 col-md-2">
+                                <input
+                                type="text"
+                                formControlName="dashBoardURL"
+                                class="form-control"
+                                [ngClass]="{ 'is-invalid': submitted && f.dashBoardURL.errors }" maxLength="'16'" placeholder="{{corrLocalize('enterdashBoardURL')}}"
+                                id="txtdashBoardURL"
+                                valueChangeEvent="keyup" (onValueChanged)="onChangeFunctions($event);validateValue($event)"
+                                (onFocusOut)="onFocusOutFunctions($event)" (onKeyPress)="onKeyPressFunctions($event)"
+                                (onPaste)="onPasteFunctions($event)"/>         
+                            </div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+                            
+               <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isApplyGreaterOpeningDateBizns')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisApplyGreaterOpeningDateBizns"
+              formControlName="isApplyGreaterOpeningDateBizns"
+                    [ngClass]="{ 'is-invalid': submitted && f.isApplyGreaterOpeningDateBizns.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isApplyGreaterOpeningDateBizns')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisApplyGreaterOpeningDateBizns"
+              formControlName="isApplyGreaterOpeningDateBizns"
+                    [ngClass]="{ 'is-invalid': submitted && f.isApplyGreaterOpeningDateBizns.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isApplyGreaterOpeningDateBizns')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisApplyGreaterOpeningDateBizns"
+              formControlName="isApplyGreaterOpeningDateBizns"
+                    [ngClass]="{ 'is-invalid': submitted && f.isApplyGreaterOpeningDateBizns.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isApplyGreaterOpeningDateBizns')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisApplyGreaterOpeningDateBizns"
+              formControlName="isApplyGreaterOpeningDateBizns"
+                    [ngClass]="{ 'is-invalid': submitted && f.isApplyGreaterOpeningDateBizns.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">{{corrLocalize('isApplyGreaterOpeningDateBizns')}}</div>
+            <div class="col-xs-2 col-sm-2 col-md-2">
+              <input type="checkBox" id ="chkisApplyGreaterOpeningDateBizns"
+              formControlName="isApplyGreaterOpeningDateBizns"
+                    [ngClass]="{ 'is-invalid': submitted && f.isApplyGreaterOpeningDateBizns.errors }"
+              (onValueChanged)="updateColReduceFromTransAmount($event);"  />
+            </div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div>
+            <div class="col-xs-2 col-sm-2 col-md-2"></div> -->
+            
+                      </div> <!-- Form's Container's Row-1 div-->
+                  </div> <!-- Form's Container's SubTab div-->
+    
+              </form>
+          </div> <!-- Form's Container's div-->
+         
+      </div> <!-- Container's Row-2 div-->
+    </div> <!-- Container's div-->
+  
+  <div>
+      <ng-template corrLookupHost></ng-template>
+  </div>
+    
+    

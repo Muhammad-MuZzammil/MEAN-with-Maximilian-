@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "",
+    "sources": [
+        "distribution-grid.component.scss"
+    ],
+    "names": [],
+    "file": "distribution-grid.component.css"
+}
