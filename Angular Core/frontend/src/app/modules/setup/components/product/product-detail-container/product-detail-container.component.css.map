@@ -1,9 +1,0 @@
-{
-    "version": 3,
-    "mappings": "",
-    "sources": [
-        "product-detail-container.component.scss"
-    ],
-    "names": [],
-    "file": "product-detail-container.component.css"
-}

@@ -1,9 +1,0 @@
-{
-    "version": 3,
-    "mappings": "",
-    "sources": [
-        "limit-detail-grid.component.scss"
-    ],
-    "names": [],
-    "file": "limit-detail-grid.component.css"
-}
